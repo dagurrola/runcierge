@@ -312,7 +312,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 
 <header class="in arriba">
   <a class="logo" href="#inicio">Runcierge</a>
-  <nav class="nav" aria-label="Principal"><a href="#herramientas">Pruébalo gratis</a><button class="inv" type="button" data-abre="invi">Tengo invitación</button></nav>
+  <nav class="nav" aria-label="Principal"><a href="#herramientas">Pruébalo gratis</a><button class="inv" type="button" data-abre="estado" data-entrar>Entrar</button></nav>
 </header>
 
 <main>
@@ -553,7 +553,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
     <p class="err" id="eWl" aria-live="polite"></p>
     <footer>
       <span>Runcierge · Morelia, México</span>
-      <nav aria-label="Pie"><a href="privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a><button class="liga" type="button" data-abre="invi">Tengo invitación</button><button class="liga" type="button" data-abre="estado">Mi estado</button></nav>
+      <nav aria-label="Pie"><a href="privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a><button class="liga" type="button" data-abre="estado" data-entrar>Entrar</button></nav>
     </footer>
   </div>
 </section>
@@ -563,7 +563,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
   <div class="fl-top"><div class="in">
     <span class="logo">Runcierge</span>
     <div class="prog" aria-hidden="true"><i id="flBar"></i></div>
-    <span class="chip">Prototipo</span>
     <button class="cerrar" type="button" id="flX">Cerrar</button>
   </div></div>
 
@@ -698,7 +697,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
     <h2>Entra a tu cuenta.</h2>
     <p class="lead" id="enCaduco" hidden>Tu sesión caducó.</p>
     <div class="fila-btn"><button class="btn" type="button" data-ir="entrarCorreo">Entrar con un código por Telegram</button></div>
-    <p class="nota">¿Primera vez? <button class="liga" type="button" data-ir="codigo">Tengo invitación</button></p>
+    <div class="fila-btn"><button class="btn sec" type="button" data-ir="codigo">Tengo invitación</button></div>
   </div>
   <form class="paso" data-paso="entrarCorreo" novalidate hidden>
     <p class="hora">Mi estado</p>
@@ -726,7 +725,9 @@ const $=id=>document.getElementById(id);
 const API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?(new URLSearchParams(location.search).get("api")||"http://127.0.0.1:8031"):"https://api.runcierge.me";
 const AVISO="2026-11-13", LLAVE="rc_sesion"; /* AVISO = fecha de "Última actualización" de privacidad.html */
 const tok={ get(){ if(S.token) return S.token; try{ return localStorage.getItem(LLAVE); }catch(e){ return null; } },
-  set(v){ S.token=v||""; try{ v?localStorage.setItem(LLAVE,v):localStorage.removeItem(LLAVE); }catch(e){} } };
+  set(v){ S.token=v||""; try{ v?localStorage.setItem(LLAVE,v):localStorage.removeItem(LLAVE); }catch(e){} pintaEntrar(); } };
+/* «Entrar» sin sesión, «Mi estado» con sesión (menú y pie) */
+function pintaEntrar(){ const t=tok.get()?"Mi estado":"Entrar"; document.querySelectorAll("[data-entrar]").forEach(b=>b.textContent=t); }
 async function api(metodo,ruta,cuerpo){ const h={}, t=tok.get(); if(cuerpo) h["Content-Type"]="application/json"; if(t) h.Authorization="Bearer "+t;
   let r; try{ r=await fetch(API+ruta,{method:metodo,headers:h,body:cuerpo?JSON.stringify(cuerpo):undefined}); }
   catch(e){ return {ok:false,status:0,mensaje:"No pude conectar. Revisa tu internet y vuelve a intentar."}; }
@@ -738,7 +739,7 @@ async function cargar(){ if(!tok.get()) return false; const r=await api("GET","/
   const u=r.setup||{}; S.mail=r.email; S.garmin=!!r.garmin; S.garminAbierto=!!r.garmin_abierto; S.telegram=!!r.telegram; S.telegramAbierto=!!r.telegram_abierto; S.reloj=u.reloj||""; S.ritmo=u.ritmo||""; S.tenis=u.tenis||""; S.km=u.km!=null?String(u.km):""; S.obj=u.objetivo||""; S.plan=u.plan_tiene||""; S.planTxt=u.plan_texto||"";
   $("fReloj").value=S.reloj; $("fRitmo").value=S.ritmo; $("fTenis").value=S.tenis; $("fKm").value=S.km; $("fPlan").value=S.planTxt; return true; }
 function ver(nombre,push=true){ const cur=pasos.find(p=>!p.hidden); if(push&&cur&&cur.dataset.paso!==nombre) hist.push(cur.dataset.paso);
-  pasos.forEach(p=>p.hidden=p.dataset.paso!==nombre); bar.style.width=Math.round((orden.indexOf(nombre)+1)/orden.length*100)+"%"; fl.scrollTop=0;
+  pasos.forEach(p=>p.hidden=p.dataset.paso!==nombre); bar.parentElement.style.visibility=/^entrar/.test(nombre)?"hidden":""; bar.style.width=Math.round((orden.indexOf(nombre)+1)/orden.length*100)+"%"; fl.scrollTop=0;
   const f=pasos.find(p=>p.dataset.paso===nombre).querySelector("input,button.btn"); if(f) setTimeout(()=>f.focus({preventScroll:true}),30);
   if(nombre==="estado") pintaEstado(); if(nombre==="listo") pintaBien(); }
 function abrir(nombre){ const habia=!!tok.get(); $("enCaduco").hidden=true; fl.hidden=false; document.body.style.overflow="hidden"; hist=[]; ver(nombre==="estado"&&!habia?"entrar":(nombre||"codigo"),false); try{ history.replaceState(null,"","#"+(nombre==="estado"?"mi-estado":"entrar")); }catch(e){}
@@ -749,6 +750,7 @@ function abrir(nombre){ const habia=!!tok.get(); $("enCaduco").hidden=true; fl.h
     if(cur==="estado") pintaEstado(); else if(cur==="codigo") ver(S.obj&&S.plan?"estado":"setup",false); }); }
 function cerrar(){ fl.hidden=true; document.body.style.overflow=""; try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
 document.querySelectorAll("[data-abre]").forEach(b=>b.addEventListener("click",()=>abrir(b.dataset.abre==="estado"?"estado":"codigo")));
+pintaEntrar();
 $("flX").addEventListener("click",cerrar);
 fl.querySelectorAll("[data-cierra]").forEach(a=>a.addEventListener("click",cerrar));
 fl.querySelectorAll("[data-atras]").forEach(b=>b.addEventListener("click",()=>{ const prev=hist.pop(); if(prev) ver(prev,false); }));
