@@ -506,7 +506,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
       <div class="tn-lado" id="tnLado" aria-live="polite"></div>
     </div>
     <div class="marco" id="wPanel" hidden><iframe id="wFrame" title="Nutrición ideal" loading="lazy"></iframe></div>
-    <div class="marco-pie" id="wPie" hidden><span>Es la herramienta publicada, tal cual.</span><a class="liga" id="wAbrir" href="nutricion/" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a></div>
+    <div class="marco-pie" id="wPie" hidden><span id="wPieT">Es la herramienta publicada, tal cual.</span><a class="liga" id="wAbrir" href="nutricion/" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a></div>
   </div>
 </section>
 
@@ -1542,7 +1542,9 @@ function recomendarTenis(p){
     hbK.textContent=k==="tenis"?"Tenis ideal":"Nutrición ideal";
     hbT.textContent=k==="tenis"?"¿Qué tenis de trail te conviene?":"¿Qué llevar en la sesión de mañana?";
     hbC.textContent=k==="tenis"?"Cambiar a Nutrición ideal":"Cambiar a Tenis ideal";
-    panelT.hidden=k!=="tenis"; panelN.hidden=k!=="nutricion"; pie.hidden=k!=="nutricion";
+    panelT.hidden=k!=="tenis"; panelN.hidden=k!=="nutricion"; pie.hidden=false;
+    document.getElementById("wPieT").textContent=k==="tenis"?"También está en su propia página.":"Es la herramienta publicada, tal cual.";
+    document.getElementById("wAbrir").href=k==="tenis"?"tenis/":"nutricion/";
     if(k==="nutricion" && !fr.src){ fr.src="nutricion/"; }
   }
   const sube=()=>hBarra.scrollIntoView({behavior:"smooth",block:"start"});
