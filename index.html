@@ -580,7 +580,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
   <form class="paso" data-paso="correo" novalidate hidden>
     <p class="hora">1 · Acceso por invitación · código válido</p>
     <h2>Tu correo es tu cuenta.</h2>
-    <p class="lead">Sin contraseña. Cuando quieras entrar a tu estado, te mando un enlace por Telegram.</p>
+    <p class="lead">Sin contraseña. Para volver a entrar te mando un código por Telegram.</p>
     <div class="campo"><label for="fMail">Tu correo</label><input id="fMail" type="email" maxlength="254" inputmode="email" autocomplete="email" placeholder="tú@correo.com"></div>
     <p class="err" id="eMail" aria-live="polite"></p>
     <div class="fila-btn"><button class="btn" type="submit">Seguir</button><button class="atras" type="button" data-atras>Atrás</button></div>
@@ -691,6 +691,29 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
     </div>
     <p class="ok" id="borrado" hidden>Listo. Tu cuenta y tus datos están borrados.</p>
   </div>
+
+  <!-- Volver a entrar (R-172): código de un solo uso por Telegram. Google se suma después. -->
+  <div class="paso" data-paso="entrar" hidden>
+    <p class="hora">Mi estado</p>
+    <h2>Entra a tu cuenta.</h2>
+    <p class="lead" id="enCaduco" hidden>Tu sesión caducó.</p>
+    <div class="fila-btn"><button class="btn" type="button" data-ir="entrarCorreo">Entrar con un código por Telegram</button></div>
+    <p class="nota">¿Primera vez? <button class="liga" type="button" data-ir="codigo">Tengo invitación</button></p>
+  </div>
+  <form class="paso" data-paso="entrarCorreo" novalidate hidden>
+    <p class="hora">Mi estado</p>
+    <h2>Te mando un código por Telegram.</h2>
+    <div class="campo"><label for="fEnMail">Tu correo</label><input id="fEnMail" type="email" maxlength="254" inputmode="email" autocomplete="email" placeholder="tú@correo.com"></div>
+    <p class="err" id="eEnMail" aria-live="polite"></p>
+    <div class="fila-btn"><button class="btn" type="submit">Mandar código</button><button class="atras" type="button" data-atras>Atrás</button></div>
+  </form>
+  <form class="paso" data-paso="entrarCodigo" novalidate hidden>
+    <p class="hora">Mi estado</p>
+    <h2>Escribe el código.</h2>
+    <div class="campo"><label for="fEnCod">Código de 6 dígitos</label><input id="fEnCod" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000" style="letter-spacing:.2em;font-variant-numeric:tabular-nums"></div>
+    <p class="err" id="eEnCod" aria-live="polite"></p>
+    <div class="fila-btn"><button class="btn" type="submit">Entrar</button><button class="atras" type="button" id="bEnOtro">No me llegó</button></div>
+  </form>
 </div>
 
 <script>
@@ -718,9 +741,11 @@ function ver(nombre,push=true){ const cur=pasos.find(p=>!p.hidden); if(push&&cur
   pasos.forEach(p=>p.hidden=p.dataset.paso!==nombre); bar.style.width=Math.round((orden.indexOf(nombre)+1)/orden.length*100)+"%"; fl.scrollTop=0;
   const f=pasos.find(p=>p.dataset.paso===nombre).querySelector("input,button.btn"); if(f) setTimeout(()=>f.focus({preventScroll:true}),30);
   if(nombre==="estado") pintaEstado(); if(nombre==="listo") pintaBien(); }
-function abrir(nombre){ fl.hidden=false; document.body.style.overflow="hidden"; hist=[]; ver(nombre||"codigo",false); try{ history.replaceState(null,"","#"+(nombre==="estado"?"mi-estado":"entrar")); }catch(e){}
+function abrir(nombre){ const habia=!!tok.get(); $("enCaduco").hidden=true; fl.hidden=false; document.body.style.overflow="hidden"; hist=[]; ver(nombre==="estado"&&!habia?"entrar":(nombre||"codigo"),false); try{ history.replaceState(null,"","#"+(nombre==="estado"?"mi-estado":"entrar")); }catch(e){}
   /* con cuenta en este dispositivo: "Mi estado" muestra lo real y "Tengo invitación" retoma donde se quedó (el código ya se usó) */
-  cargar().then(hay=>{ if(!hay||fl.hidden) return; const cur=pasos.find(p=>!p.hidden).dataset.paso;
+  cargar().then(hay=>{ if(fl.hidden) return; const cur=pasos.find(p=>!p.hidden).dataset.paso;
+    /* sin respuesta buena: si el servidor ya no reconoce la sesión (la borró cargar), toca volver a entrar */
+    if(!hay){ if(cur==="estado"&&!tok.get()){ $("enCaduco").hidden=!habia; ver("entrar",false); } return; }
     if(cur==="estado") pintaEstado(); else if(cur==="codigo") ver(S.obj&&S.plan?"estado":"setup",false); }); }
 function cerrar(){ fl.hidden=true; document.body.style.overflow=""; try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
 document.querySelectorAll("[data-abre]").forEach(b=>b.addEventListener("click",()=>abrir(b.dataset.abre==="estado"?"estado":"codigo")));
@@ -739,6 +764,21 @@ form("codigo").addEventListener("submit",e=>{ e.preventDefault(); const c=$("fCo
 form("correo").addEventListener("submit",e=>{ e.preventDefault(); const m=$("fMail"), v=m.value.trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ m.setAttribute("aria-invalid","true"); $("eMail").textContent="Escribe un correo completo, como nombre@correo.com."; return; }
   m.removeAttribute("aria-invalid"); $("eMail").textContent=""; S.mail=v; ver("garmin"); });
+/* volver a entrar (R-172): el bot manda un código de 6 dígitos al Telegram ligado a la cuenta */
+form("entrarCorreo").addEventListener("submit",e=>{ e.preventDefault(); const m=$("fEnMail"), v=m.value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ m.setAttribute("aria-invalid","true"); $("eEnMail").textContent="Escribe un correo completo, como nombre@correo.com."; return; }
+  ocupado(e.target.querySelector("button.btn"),async()=>{ const r=await api("POST","/api/entrar/codigo",{email:v});
+    if(!r.ok){ $("eEnMail").textContent=r.mensaje; return; }
+    m.removeAttribute("aria-invalid"); $("eEnMail").textContent=""; S.enMail=v; S.enPedido=Date.now(); $("fEnCod").value=""; $("fEnCod").removeAttribute("aria-invalid"); $("eEnCod").textContent=""; ver("entrarCodigo"); }); });
+form("entrarCodigo").addEventListener("submit",e=>{ e.preventDefault(); const c=$("fEnCod"), v=c.value.replace(/\D/g,"");
+  if(v.length!==6){ c.setAttribute("aria-invalid","true"); $("eEnCod").textContent="Son 6 dígitos."; return; }
+  ocupado(e.target.querySelector("button.btn"),async()=>{ const r=await api("POST","/api/entrar",{email:S.enMail,code:v});
+    if(!r.ok){ c.setAttribute("aria-invalid","true"); $("eEnCod").textContent=r.mensaje; return; }
+    c.removeAttribute("aria-invalid"); $("eEnCod").textContent=""; c.value=""; tok.set(r.token); await cargar(); hist=[]; ver("estado",false); }); });
+$("bEnOtro").addEventListener("click",()=>ocupado($("bEnOtro"),async()=>{ const falta=60-Math.floor((Date.now()-(S.enPedido||0))/1000);
+  if(falta>0){ $("eEnCod").textContent="Revisa que sea el correo de tu cuenta. Puedo mandar otro en "+falta+" segundos."; return; }
+  const r=await api("POST","/api/entrar/codigo",{email:S.enMail}); if(!r.ok){ $("eEnCod").textContent=r.mensaje; return; }
+  S.enPedido=Date.now(); $("eEnCod").textContent="Te mandé otro. El anterior ya no sirve."; }));
 const cons=[...fl.querySelectorAll(".cons")];
 cons.forEach(c=>c.addEventListener("change",()=>{ $("bGarmin").disabled=!cons.every(x=>x.checked); }));
 /* el alta ocurre aquí: código + correo + los 3 permisos. La conexión oficial con Garmin es el paso que sigue. */
