@@ -175,6 +175,23 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 .estm{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ambar);margin-left:.4rem}
 .est3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:760px){ .est3{grid-template-columns:minmax(0,1fr)} }
+/* paso del historial (borrador 3.3) */
+.pasos-h{list-style:none;margin:0;padding:0;display:grid;gap:1rem;counter-reset:ph}
+.pasos-h > li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.4rem .9rem;align-items:start}
+.pasos-h > li::before{counter-increment:ph;content:counter(ph);width:2rem;height:2rem;border-radius:50%;border:1.5px solid var(--lima);color:var(--lima);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.pasos-h > li > *{grid-column:2}
+.esq{background:var(--card);border:1px solid var(--borde);border-radius:12px;padding:.8rem;display:grid;gap:.45rem;overflow:hidden;position:relative;height:178px;align-content:start}
+.esq .bar{display:flex;gap:.5rem;align-items:center;font-size:.72rem;color:var(--dim);font-family:var(--mono);position:relative;z-index:1;background:var(--card)}
+.esq .bar b{margin-left:auto;color:var(--texto);border:1px solid var(--borde);border-radius:6px;padding:.15rem .45rem;font-weight:400;animation:esqBoton 8s infinite}
+.esq .filas{display:grid;gap:.35rem;animation:esqBaja 8s infinite}
+.esq .filas i{display:block;height:12px;border-radius:4px;background:var(--borde)}
+@keyframes esqBaja{0%,30%{transform:translateY(0)}45%,100%{transform:translateY(-70px)}}
+@keyframes esqBoton{0%,60%{border-color:var(--borde);color:var(--texto)}70%,100%{border-color:var(--lima);color:var(--lima)}}
+@media (prefers-reduced-motion:reduce){ .esq .filas{animation:none;transform:translateY(-70px)} .esq .bar b{animation:none} }
+.suelta{border:1.5px dashed var(--borde);border-radius:14px;padding:1.4rem 1rem;display:grid;gap:.7rem;justify-items:center;text-align:center;cursor:pointer;position:relative}
+.suelta.sobre{border-color:var(--lima);background:var(--wash)}
+.suelta input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.suelta .nota{margin:0}
 .barras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;align-items:end;border-bottom:1px solid var(--borde);padding-top:1rem}
 .barras div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.3rem}
 .barras i{display:block;width:100%;max-width:56px;background:var(--lima-d);border-radius:6px 6px 0 0}
@@ -571,6 +588,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
     <p class="hora">1 · Acceso por invitación</p>
     <h2 id="flT">¿Tienes código de invitación?</h2>
     <p class="lead">Voy abriendo de a cinco o diez corredores. Sin código, apúntate en la lista y te escribo cuando se abra tu lugar.</p>
+    <p class="nota">Vas a necesitar una computadora una vez, para traer tu historial.</p>
     <div class="campo"><label for="fCod">Tu código</label><input id="fCod" type="text" autocomplete="off" placeholder="RUN-XXXX-XXXX" maxlength="20" style="text-transform:uppercase;letter-spacing:.08em"></div>
     <p class="err" id="eCod" aria-live="polite"></p>
     <div class="fila-btn"><button class="btn" type="submit">Validar</button><a class="atras" href="#cierre" data-cierra>No tengo código</a></div>
@@ -601,6 +619,39 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
     <p class="err" id="eGar" aria-live="polite"></p>
     <div class="fila-btn"><button class="btn" type="button" id="bGarmin" disabled>Acepto, crear mi cuenta</button><button class="btn" type="submit" id="bGarminSig" hidden>Seguir</button><button class="atras" type="button" data-atras>Atrás</button></div>
   </form>
+
+  <!-- 2 · Tu historial (borrador 3.3): A computadora · B teléfono · C confirmación · D cuando el archivo no sirve -->
+  <div class="paso" data-paso="historial" hidden>
+    <p class="hora">2 · Tu historial</p>
+    <div id="hA" style="display:grid;gap:1.15rem">
+      <h2>Tráeme lo que ya entrenaste.</h2>
+      <ol class="pasos-h">
+        <li><div class="esq" aria-hidden="true"><div class="bar">Actividades <b>Exportar a CSV</b></div><div class="filas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <p class="nota" id="hMes">Baja hasta agosto y toca Exportar a CSV.</p></li>
+        <li><a class="btn" id="hAbrir" href="https://connect.garmin.com/modern/activities" target="_blank" rel="noopener" style="justify-self:start">Abrir Garmin</a></li>
+        <li><label class="suelta" id="hSuelta"><span>Suelta aquí Activities.csv</span><span class="btn sec">Elegir archivo</span><input type="file" id="hArchivo" accept=".csv,text/csv"><span class="nota">No lo vendo ni entrena ningún modelo.</span></label></li>
+      </ol>
+      <p class="err" id="hErr" aria-live="polite"></p>
+      <div class="fila-btn"><button class="atras" type="button" id="hDespues">Lo hago después</button><button class="atras" type="button" id="hAyuda" aria-expanded="false">¿Te atoraste?</button></div>
+      <div class="pg" id="hAyudaTxt" hidden><p>¿No ves el botón? Agranda la ventana.</p><p><a id="hAyudaTel" target="_blank" rel="noopener" hidden>Escríbeme por Telegram.</a><span id="hAyudaTelSin">Escríbeme por Telegram.</span></p></div>
+    </div>
+    <div id="hB" hidden style="display:grid;gap:1.15rem">
+      <h2>Esto va en computadora.</h2>
+      <p class="lead">Sin tu historial todavía no te escribo. Te lo dejo pendiente en Mi estado.</p>
+      <div class="fila-btn"><button class="btn" type="button" id="hBSeguir">Seguir con mi setup</button></div>
+    </div>
+    <div id="hC" hidden style="display:grid;gap:1.15rem">
+      <h2 id="hC1"></h2>
+      <p class="lead" id="hC2"></p>
+      <p>Ahora te escribo por Telegram lo que vi.</p>
+      <p class="nota">Lo nuevo me llega solo.</p>
+      <div class="fila-btn"><button class="btn" type="button" id="hCSeguir">Seguir</button></div>
+    </div>
+    <div id="hD" hidden style="display:grid;gap:1.15rem">
+      <h2 id="hDTxt"></h2>
+      <div class="fila-btn" id="hDBotones"></div>
+    </div>
+  </div>
 
   <!-- 2 · Setup -->
   <form class="paso" data-paso="setup" novalidate hidden>
@@ -658,8 +709,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
     <div class="est">
       <div><span class="k">Conexión</span><span class="v" id="eCon">[tu Garmin]</span><span class="s" id="eConS">Entra con tu invitación para ver tu estado.</span><button class="atras" type="button" id="bCon" style="justify-self:start" hidden></button></div>
       <div><span class="k">Objetivo</span><span class="v" id="eObj">[objetivo]</span><span class="s" id="ePlan">[plan]</span></div>
-      <div><span class="k">Esta semana</span><span class="v">Aún sin sesiones</span><span class="s">Tu primera sesión aparece aquí en cuanto la termines.</span></div>
-      <div><span class="k" id="eMsgK">Último mensaje</span><span class="v" id="eMsg">Bienvenida</span><span class="s" id="eMsgS">El próximo llega la noche antes de tu siguiente sesión.</span><button class="atras" type="button" id="bTel" style="justify-self:start" hidden>Conectar Telegram</button><a class="btn" id="aTel" style="justify-self:start" target="_blank" rel="noopener" hidden>Abrir Telegram</a></div>
+      <div><span class="k" id="eHisK">Historial</span><span class="v" id="eHis">[historial]</span><span class="s" id="eHisS"></span><button class="atras" type="button" id="bHis" style="justify-self:start" hidden>Traer mi historial</button></div>
+      <div><span class="k" id="eMsgK">Último mensaje</span><span class="v" id="eMsg">[último mensaje]</span><span class="s" id="eMsgS"></span><button class="atras" type="button" id="bTel" style="justify-self:start" hidden>Conectar Telegram</button><a class="btn" id="aTel" style="justify-self:start" target="_blank" rel="noopener" hidden>Abrir Telegram</a></div>
     </div>
     <div class="probe">
       <p class="q">Así se verá tu resumen. Ejemplo con los largos de octubre del corredor de arriba, en minutos:</p>
@@ -736,12 +787,13 @@ async function api(metodo,ruta,cuerpo){ const h={}, t=tok.get(); if(cuerpo) h["C
 async function ocupado(boton,fn){ if(boton.dataset.ocupado) return; boton.dataset.ocupado="1"; boton.setAttribute("aria-busy","true"); try{ await fn(); } finally{ delete boton.dataset.ocupado; boton.removeAttribute("aria-busy"); } }
 /* si este dispositivo ya tiene cuenta, trae su estado real */
 async function cargar(){ if(!tok.get()) return false; const r=await api("GET","/api/yo"); if(r.status===401){ tok.set(null); return false; } if(!r.ok) return false;
+  S.historial=r.historial||null; S.req=r.requisitos||{}; S.bot=r.telegram_bot||""; S.estadoCuenta=r.estado||""; S.ultimo=r.ultimo_mensaje||null;
   const u=r.setup||{}; S.mail=r.email; S.garmin=!!r.garmin; S.garminAbierto=!!r.garmin_abierto; S.telegram=!!r.telegram; S.telegramAbierto=!!r.telegram_abierto; S.reloj=u.reloj||""; S.ritmo=u.ritmo||""; S.tenis=u.tenis||""; S.km=u.km!=null?String(u.km):""; S.obj=u.objetivo||""; S.plan=u.plan_tiene||""; S.planTxt=u.plan_texto||"";
   $("fReloj").value=S.reloj; $("fRitmo").value=S.ritmo; $("fTenis").value=S.tenis; $("fKm").value=S.km; $("fPlan").value=S.planTxt; return true; }
 function ver(nombre,push=true){ const cur=pasos.find(p=>!p.hidden); if(push&&cur&&cur.dataset.paso!==nombre) hist.push(cur.dataset.paso);
   pasos.forEach(p=>p.hidden=p.dataset.paso!==nombre); bar.parentElement.style.visibility=/^entrar/.test(nombre)?"hidden":""; bar.style.width=Math.round((orden.indexOf(nombre)+1)/orden.length*100)+"%"; fl.scrollTop=0;
   const f=pasos.find(p=>p.dataset.paso===nombre).querySelector("input,button.btn"); if(f) setTimeout(()=>f.focus({preventScroll:true}),30);
-  if(nombre==="estado") pintaEstado(); if(nombre==="listo") pintaBien(); }
+  if(nombre==="estado") pintaEstado(); if(nombre==="listo") pintaBien(); if(nombre==="historial") pintaHistorial(); if(nombre==="setup") pintaSetup(); }
 function abrir(nombre){ const habia=!!tok.get(); $("enCaduco").hidden=true; fl.hidden=false; document.body.style.overflow="hidden"; hist=[]; ver(nombre==="estado"&&!habia?"entrar":(nombre||"codigo"),false); try{ history.replaceState(null,"","#"+(nombre==="estado"?"mi-estado":"entrar")); }catch(e){}
   /* con cuenta en este dispositivo: "Mi estado" muestra lo real y "Tengo invitación" retoma donde se quedó (el código ya se usó) */
   cargar().then(hay=>{ if(fl.hidden) return; const cur=pasos.find(p=>!p.hidden).dataset.paso;
@@ -788,7 +840,7 @@ $("bGarmin").addEventListener("click",()=>ocupado($("bGarmin"),async()=>{ $("eGa
   const r=await api("POST","/api/alta",{code:S.code,email:S.mail,version_aviso:AVISO,consentimientos:{lectura_datos:$("c1").checked,ia:$("c2").checked,borrado:$("c3").checked}});
   if(!r.ok){ $("eGar").textContent=r.mensaje; return; }
   tok.set(r.token); await cargar(); panelGarmin(); ($("pgCon").hidden?$("pgOk"):$("pgCon")).focus(); }));
-$("pgOk").addEventListener("click",()=>ver("setup"));
+$("pgOk").addEventListener("click",()=>ver("historial"));
 /* conexión oficial: el servidor arma la URL de Garmin, el corredor autoriza allá y Garmin lo regresa aquí */
 async function irGarmin(err){ err.textContent=""; const r=await api("POST","/api/garmin/iniciar"); if(!r.ok){ err.textContent=r.mensaje; return; } location.href=r.url; }
 $("pgCon").addEventListener("click",()=>ocupado($("pgCon"),()=>irGarmin($("eGar"))));
@@ -804,7 +856,7 @@ async function regresoGarmin(){ const q=new URLSearchParams(location.search), co
   if(!await cargar()){ ver("codigo",false); $("eCod").textContent=msg; return true; }
   if(S.obj&&S.plan){ ver("estado",false); if(msg) $("eConS").textContent=msg; return true; }
   panelGarmin(); ver("garmin",false); $("eGar").textContent=msg; return true; }
-form("garmin").addEventListener("submit",e=>{ e.preventDefault(); if(tok.get()) ver("setup"); });
+form("garmin").addEventListener("submit",e=>{ e.preventDefault(); if(tok.get()) ver("historial"); });
 sel("sComp",v=>S.comp=v); sel("sCanal",v=>S.canal=v||"Telegram");
 form("setup").addEventListener("submit",e=>{ e.preventDefault(); S.reloj=$("fReloj").value; S.ritmo=$("fRitmo").value.trim(); S.tenis=$("fTenis").value.trim(); S.km=$("fKm").value.trim();
   if(S.km&&!/^\d{1,5}$/.test(S.km)){ $("eSet").textContent="Los km van solo con números, como 300. Si no sabes, déjalo en blanco."; return; }
@@ -828,10 +880,11 @@ function pintaEstado(){ const hay=!!tok.get();
   $("bCon").hidden=!hay||(!S.garmin&&!S.garminAbierto); $("bCon").textContent=S.garmin?"Desconectar Garmin":"Conectar mi Garmin";
   /* Telegram: sin chat ligado no hay por dónde escribirle; la tarjeta lo dice y lo conecta */
   const faltaTel=hay&&S.telegramAbierto&&!S.telegram, hayLink=!$("aTel").hidden&&faltaTel;
-  $("eMsgK").textContent=faltaTel?"Mensajes":"Último mensaje"; $("eMsg").textContent=faltaTel?"Telegram sin conectar":"Bienvenida";
-  if(!hayLink) $("eMsgS").textContent=faltaTel?"Conéctalo para que pueda escribirte.":"El próximo llega la noche antes de tu siguiente sesión.";
+  $("eMsgK").textContent=faltaTel?"Mensajes":"Último mensaje"; $("eMsg").textContent=faltaTel?"Telegram sin conectar":"[último mensaje]";
+  if(!hayLink) $("eMsgS").textContent=faltaTel?"Conéctalo para que pueda escribirte.":"";
   $("bTel").hidden=!faltaTel||hayLink; if(!faltaTel) $("aTel").hidden=true;
   $("eObj").textContent=S.obj||"[objetivo]"; $("ePlan").textContent=S.plan==="si"?"Con plan: lo subo a tu reloj.":S.plan==="no"?"Sin plan: comparo contra ti mismo.":"[plan]";
+  pintaHistorialYMensajes(hay,faltaTel,hayLink);
   $("eTen").textContent=S.tenis||"[tenis]"; $("eTenS").textContent=S.km?S.km+" km estimados. Los voy sumando con cada sesión.":"[km] · los voy sumando con cada sesión."; $("eHola").textContent=S.mail?"Tu estado, "+S.mail.split("@")[0]:"Tu estado"; }
 $("bCon").addEventListener("click",()=>ocupado($("bCon"),async()=>{ if(!S.garmin){ await irGarmin($("eConS")); return; }
   const r=await api("DELETE","/api/garmin"); if(!r.ok){ $("eConS").textContent=r.mensaje; return; } S.garmin=false; pintaEstado(); }));
@@ -854,6 +907,65 @@ $("bBorrar").addEventListener("click",()=>ocupado($("bBorrar"),async()=>{ $("eBo
   const r=await api("DELETE","/api/yo"); if(!r.ok&&r.status!==401){ $("eBor").textContent=r.mensaje; return; }
   tok.set(null); Object.keys(S).forEach(k=>delete S[k]); S.canal="Telegram"; fl.querySelectorAll("form").forEach(f=>f.reset()); cons.forEach(c=>c.disabled=false); $("bGarmin").disabled=true; $("bGarmin").hidden=false; $("pgGarmin").hidden=true; $("gOk").hidden=true; $("bGarminSig").hidden=true;
   $("borrar").hidden=true; $("ayuda").hidden=true; $("borrado").textContent="Listo. Tu cuenta y tus datos están borrados."; $("borrado").hidden=false; pintaEstado(); }));
+/* 2 · Tu historial (borrador 3.3). El archivo se manda tal cual; el servidor lo lee y no lo guarda. */
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+/* ancho de la PANTALLA del aparato, no de la ventana: una laptop con la ventana angosta no queda fuera */
+const esTelefono=()=>{ try{ return screen.width<1024; }catch(e){ return false; } };
+const sigue=()=>S.obj&&S.plan?"estado":"setup";
+const yaMandado={};
+function evento(nombre){ api("POST","/api/historial/evento",{evento:nombre}); }
+function eventoUnaVez(nombre){ if(yaMandado[nombre]) return; yaMandado[nombre]=1; evento(nombre); }
+function hMuestra(cual){ ["hA","hB","hC","hD"].forEach(id=>$(id).hidden=id!==cual); }
+function pintaHistorial(){ $("hErr").textContent=""; $("hAyudaTxt").hidden=true; $("hAyuda").setAttribute("aria-expanded","false");
+  const tel=S.bot?"https://t.me/"+S.bot:""; $("hAyudaTel").hidden=!tel; $("hAyudaTelSin").hidden=!!tel; if(tel) $("hAyudaTel").href=tel;
+  if(S.historial){ $("hC1").textContent="Listo. "+S.historial.entrenamientos+" entrenamientos desde el "+S.historial.desde_texto+"."; $("hC2").textContent=S.historial.grupos; hMuestra("hC"); return; }
+  if(esTelefono()){ hMuestra("hB"); return; }
+  const d=new Date(); d.setMonth(d.getMonth()-3); $("hMes").textContent="Baja hasta "+MESES[d.getMonth()]+" y toca Exportar a CSV.";
+  hMuestra("hA"); if(tok.get()) eventoUnaVez("entro_computadora"); }
+$("hAbrir").addEventListener("click",()=>evento("empezo"));
+$("hDespues").addEventListener("click",()=>{ evento("lo_dejo"); ver(sigue()); });
+$("hBSeguir").addEventListener("click",()=>{ evento("lo_dejo"); ver(sigue()); });
+$("hCSeguir").addEventListener("click",()=>ver(sigue()));
+$("hAyuda").addEventListener("click",()=>{ const on=$("hAyuda").getAttribute("aria-expanded")==="true"; $("hAyuda").setAttribute("aria-expanded",on?"false":"true"); $("hAyudaTxt").hidden=on; if(!on) evento("pidio_ayuda"); });
+function hBoton(texto,clase,fn){ const b=document.createElement(fn?"button":"a"); b.className=clase; b.textContent=texto; if(fn){ b.type="button"; b.addEventListener("click",fn); } return b; }
+function hRechazo(r){ $("hDTxt").textContent=r.mensaje; const caja=$("hDBotones"); caja.textContent="";
+  (r.botones||["Exportarlo otra vez"]).forEach((t,i)=>{ const clase=i===0?"btn":"atras";
+    if(t==="Escríbeme por Telegram"&&S.bot){ const a=hBoton(t,clase); a.href="https://t.me/"+S.bot; a.target="_blank"; a.rel="noopener"; caja.appendChild(a); return; }
+    if(t==="Es todo lo que tengo"){ caja.appendChild(hBoton(t,clase,()=>ocupado(caja,async()=>{ const x=await api("POST","/api/historial/evento",{evento:"todo_lo_que_tengo"});
+      if(!x.ok){ $("hDTxt").textContent=x.mensaje; return; } $("hDTxt").textContent=x.texto; caja.textContent=""; caja.appendChild(hBoton(x.boton||"Entendido","btn",()=>ver(sigue()))); }))); return; }
+    caja.appendChild(hBoton(t,clase,()=>{ $("hArchivo").value=""; hMuestra("hA"); })); });
+  hMuestra("hD"); const f=caja.querySelector("a,button"); if(f) f.focus(); }
+async function subirHistorial(archivo){ if(!archivo) return; $("hErr").textContent="";
+  if(!tok.get()){ $("hErr").textContent="Entra a tu cuenta para traer tu historial."; return; }
+  await ocupado($("hSuelta"),async()=>{ let r, d={};
+    try{ r=await fetch(API+"/api/historial",{method:"POST",headers:{"Content-Type":"text/csv",Authorization:"Bearer "+tok.get()},body:archivo}); }
+    catch(e){ $("hErr").textContent="No pude conectar. Revisa tu internet y vuelve a intentar."; return; }
+    try{ d=await r.json(); }catch(e){}
+    if(r.ok){ S.historial=d.historial; await cargar(); pintaHistorial(); return; }
+    if(r.status===409){ await cargar(); pintaHistorial(); return; }
+    if(r.status===422&&d.botones){ hRechazo(d); return; }
+    $("hErr").textContent=d.mensaje||"Algo falló de mi lado. Vuelve a intentar en un momento."; }); }
+$("hArchivo").addEventListener("change",e=>subirHistorial(e.target.files[0]));
+["dragenter","dragover"].forEach(t=>$("hSuelta").addEventListener(t,e=>{ e.preventDefault(); $("hSuelta").classList.add("sobre"); }));
+["dragleave","drop"].forEach(t=>$("hSuelta").addEventListener(t,e=>{ e.preventDefault(); $("hSuelta").classList.remove("sobre"); }));
+$("hSuelta").addEventListener("drop",e=>subirHistorial(e.dataTransfer&&e.dataTransfer.files[0]));
+/* el texto del setup cambia cuando ya tengo el historial (borrador 3.3, "lo que cambia en el resto del alta") */
+const SETUP_SIN=document.querySelector('[data-paso="setup"] .aviso').textContent;
+function pintaSetup(){ document.querySelector('[data-paso="setup"] .aviso').textContent=S.historial?"Ya tengo lo que entrenaste. Te pregunto solo lo que tu reloj no sabe.":SETUP_SIN; }
+$("bHis").addEventListener("click",()=>ver("historial"));
+const TIPO_MSG={lectura_inicial:"Tu lectura inicial",recibo:"El recibo de tu entrenamiento",historial_pendiente:"El aviso de tu historial"};
+function fechaCorta(iso){ try{ const d=new Date(iso); return d.getDate()+" de "+MESES[d.getMonth()]+", "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }catch(e){ return ""; } }
+function pintaHistorialYMensajes(hay,faltaTel,hayLink){
+  $("eHisK").textContent=hay&&!S.historial?"Historial falta":"Historial";
+  $("eHis").textContent=!hay?"[historial]":S.historial?S.historial.entrenamientos+" entrenamientos":"Sin traer";
+  $("eHisS").textContent=hay&&S.historial?"Desde el "+S.historial.desde_texto+".":"";
+  $("bHis").hidden=!hay||!!S.historial;
+  if(!hay||faltaTel||hayLink) return;
+  if(S.estadoCuenta!=="activo"){ const r=S.req||{}, falta=[!r.garmin&&"tu Garmin",!r.telegram&&"tu Telegram",!r.historial&&"tu historial"].filter(Boolean);
+    $("eMsgK").textContent="Mensajes"; $("eMsg").textContent="Cuenta en pausa"; $("eMsgS").textContent=falta.length?"Falta "+falta.join(", ").replace(/, ([^,]*)$/," y $1")+".":""; return; }
+  $("eMsgK").textContent="Último mensaje";
+  $("eMsg").textContent=S.ultimo?(TIPO_MSG[S.ultimo.tipo]||"Un mensaje")+" · "+fechaCorta(S.ultimo.enviado_en):"Todavía ninguno";
+  $("eMsgS").textContent="Te escribo después de cada entrenamiento."; }
 function porHash(){ const h=location.hash.slice(1); if(h==="entrar") abrir("codigo"); else if(h==="mi-estado") abrir("estado"); }
 addEventListener("hashchange",porHash); regresoGarmin().then(fue=>{ if(!fue) porHash(); });
 /* frases que enseñan su dato */
