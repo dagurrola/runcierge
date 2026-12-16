@@ -385,6 +385,41 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 @keyframes recVe{from{opacity:0}}
 .hs .hoy::before{background:var(--dim);width:.36rem;height:.36rem;top:.62em}
 .hs li:only-child{padding-left:0} .hs li:only-child::before{content:none}
+/* tu plan: pegarlo y revisarlo */
+.ayuda .ren{display:grid;gap:.1rem;min-width:0}
+.ayuda .ren .k{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lima);font-weight:700}
+.ayuda .ren .k.falta,.ayuda .ren .no{color:var(--ambar)}
+.ayuda .ren b{font-size:1.1rem;overflow-wrap:anywhere}
+.ayuda .ren small{color:var(--dim);font-weight:400;font-size:.88rem;overflow-wrap:anywhere}
+.ayuda button[disabled]{opacity:.55} .ayuda button[disabled]::after{content:""}
+.edita{display:grid;gap:.9rem;border:1px solid var(--lima-d);border-radius:12px;padding:1rem;margin-top:.5rem}
+.duda .seg button,.edita .seg button,.edita .fila-btn button{width:auto;background:transparent;border-radius:999px;display:inline-flex;font-weight:400;min-height:44px;padding:.45rem .9rem}
+.duda button::after,.edita button::after{content:none!important}
+.duda .seg button[aria-pressed="true"],.edita .seg button[aria-pressed="true"]{background:var(--lima);font-weight:700}
+.edita .fila-btn .btn.sec{font-weight:600;padding:.6rem 1.4rem} .edita .fila-btn .atras{border:0;padding:0}
+.edita .err{min-height:0} .edita .fila-btn{margin-top:0}
+.esq.ej{height:auto;font-family:var(--mono);font-size:.88rem;color:var(--dim)}
+.iz{justify-self:start;margin-top:.3rem}
+.para{justify-self:start;color:var(--dim);font-weight:400;font-size:.95rem}
+.edita .afinar{margin:0} .edita .dos{display:grid;grid-template-columns:1fr 1fr;gap:.7rem} .edita input{min-width:0;width:100%}
+.duda{padding:.7rem 1rem .4rem} .edita .tres{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:.6rem;align-items:end} .edita .tres select{width:100%;min-width:0}
+/* los tres estados de un día del plan: lleno y cerrado = leído; hueco y punteado = por revisar; texto solo = no entendido */
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 .8rem}
+.mar{font-size:.8rem;font-weight:400;color:var(--dim);white-space:nowrap} .rev .mar{color:var(--texto);font-weight:700} .mar.falta{color:var(--ambar)}
+.ayuda.plan>li>button{position:relative} .ayuda.plan>li>button::after{position:absolute;right:1rem;top:50%;transform:translateY(-50%)} .ayuda.plan>li>button.corto::after{top:auto;bottom:.7rem;transform:none} .ayuda.plan .ren{flex:1} .ayuda.plan button .ren>:not(.cab){padding-right:2rem}
+.rev{display:grid;gap:.1rem;border:1px dashed var(--dim);border-radius:12px;padding:.7rem 1rem 1rem}
+.rev.lista{border:1px solid var(--borde);background:var(--card)} .rev.lista .mar{color:var(--lima)}
+.orig{margin:0;white-space:pre-line;overflow-wrap:anywhere;font-weight:400;font-size:.95rem;line-height:1.5;color:var(--dim)}
+.rev .orig{margin-top:.5rem;padding-left:.8rem;border-left:2px solid var(--borde)} .ayuda .ren small{white-space:pre-line}
+.orig mark{background:var(--borde);color:var(--texto);text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:.22em;border-radius:3px;padding:.08em .2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rev .pq{margin:.5rem 0 0;font-size:.95rem}
+.rev .seg{margin-top:.8rem} .rev .seg button,.frase .seg button{width:auto;min-height:44px;padding:.45rem 1.1rem;border-radius:999px;display:inline-flex;font-weight:600;background:transparent;gap:.4rem}
+.rev .seg button::after{content:none} .rev .seg button[aria-pressed="true"],.frase .seg button[aria-pressed="true"]{background:var(--lima);border-color:var(--lima);font-weight:700}
+.frase{display:grid;gap:.7rem;border:1px solid var(--ambar);border-radius:12px;padding:1rem} .frase p{margin:0} .frase .seg{display:grid;grid-template-columns:1fr 1fr} .frase .seg button{padding-inline:.4rem;justify-content:center} .frase .dijo{font-size:1.1rem;font-weight:700;white-space:pre-line;overflow-wrap:anywhere} .frase.dicha{border-color:var(--borde)}
+.cuenta{margin:0} .cuenta b{display:block}
+.oido{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ejn{display:block;border-left:2px solid var(--borde);padding-left:.8rem;margin:.3rem 0}
+.fuera{display:grid;gap:.3rem} .fuera .nota{margin:0;white-space:pre-line;overflow-wrap:anywhere} #pPlan h2:focus{outline:0}
 </style>
 
 <header class="in arriba">
@@ -447,7 +482,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 <section class="bloque" id="proactivos">
   <div class="in">
     <h3 class="pos"><b>02</b>Mensajes proactivos</h3>
-    <ul class="hs"><li class="hoy">Te escribe al terminar cada entrenamiento, sin que se lo pidas. Cuando no hay nada que destacar, te manda solo tus datos.</li></ul>
+    <ul class="hs"><li class="hoy">Te escribe al terminar cada entrenamiento, sin que se lo pidas. Cuando no hay nada que destacar, te manda solo tus datos.</li><li class="hoy">En la noche, si pegaste tu plan, te dice qué te toca mañana y en qué fijarte.</li></ul>
     <div class="par">
       <article class="msg" aria-label="Mensaje de ejemplo, números inventados"><div class="hd"><i>R</i>Runcierge<span>ejemplo, números inventados</span></div><p>Tu segundo trote de la semana.</p><p>46 min · 6.50 km · 7:04 por km · pulso 152 · 24 m de subida</p></article>
       <figure class="foto"><img src="img/reloj.jpg" alt="Muñeca enlodada con el reloj mostrando un mapa" loading="lazy" decoding="async"></figure>
@@ -523,7 +558,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
   <div class="in">
     <p class="ceja">Pruébalo hoy, sin conectar nada</p>
     <h2>Cuéntame tu último entrenamiento.</h2>
-    <ul class="hs"><li class="hoy">Elige qué hiciste, cuánto duró y cómo terminaste. Te contesto con reglas fijas: aquí no hay inteligencia artificial y no guardo nada.</li><li class="hoy">En tu cuenta te escribo qué hiciste, con tus datos; qué hacer mañana, todavía no.</li></ul>
+    <ul class="hs"><li class="hoy">Elige qué hiciste, cuánto duró y cómo terminaste. Te contesto con reglas fijas: aquí no hay inteligencia artificial y no guardo nada.</li><li class="hoy">En tu cuenta, si pegas tu plan, cada noche te digo qué te toca mañana.</li></ul>
     <div class="par">
       <div class="probe">
         <div class="campo"><span class="q">Tu último entrenamiento fue</span><div class="seg" data-p="que" role="group" aria-label="Qué hiciste"><button type="button" data-v="facil" aria-pressed="false">Trote fácil</button><button type="button" data-v="largo" aria-pressed="false">Largo</button><button type="button" data-v="fuerte" aria-pressed="false">Cuestas o series</button><button type="button" data-v="carrera" aria-pressed="false">Carrera</button></div></div>
@@ -636,11 +671,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
     <div class="campo"><span class="q">Tu objetivo</span><div class="seg" id="sObj" role="group" aria-label="Objetivo"><button type="button" data-v="Competencia" aria-pressed="false">Una carrera</button><button type="button" data-v="Mejorar base" aria-pressed="false">Mejorar mi base</button><button type="button" data-v="Mantenimiento" aria-pressed="false">Mantenerme</button><button type="button" data-v="No sé todavía" aria-pressed="false">No sé todavía</button></div></div>
     <p class="nota">Lo ves y lo cambias en tu perfil; todavía no lo uso.</p>
     <div class="campo"><span class="q">¿Tienes plan o entrenador?</span><div class="seg" id="sPlan" role="group" aria-label="Plan"><button type="button" data-v="si" aria-pressed="false">Sí</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
-    <div class="campo" id="cPlan" hidden><label for="fPlan">Pégalo como te lo mandaron.</label><textarea id="fPlan" placeholder="Miércoles: 40 min suave. Jueves: fartlek 30 min. Domingo: 1 h en sendero…"></textarea><p class="nota">Lo guardo con tu cuenta; todavía no lo uso.</p></div>
+    <div class="campo" id="cPlan" hidden><span class="nota conv" id="nConv" hidden></span><label for="fPlan">Pega tu plan como te lo mandaron.</label><textarea id="fPlan" placeholder="Miércoles: 40 min suave. Jueves: fartlek 30 min. Domingo: 1 h en sendero…"></textarea><p class="nota" id="nArmo">Lo guardo con tu cuenta; todavía no lo uso.</p></div>
     <p class="nota" id="nPlan" hidden>Sin plan no pasa nada.</p>
     <p class="err" id="eEnt" aria-live="polite"></p>
     <div class="fila-btn"><button class="btn" type="submit">Terminar</button><button class="atras" type="button" data-atras>Atrás</button></div>
   </form>
+
+  <!-- Tu plan: revisarlo, confirmarlo o corregirlo. Se pinta en PLAN. -->
+  <div class="paso" data-paso="plan" id="pPlan" hidden></div>
 
   <!-- Listo · qué sigue. Junta el «Listo» de antes y «Esto va en
        computadora». En el teléfono también es a donde lleva «Traer mi historial» desde el perfil. -->
@@ -699,7 +737,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
           <p class="err" id="objE" role="alert"></p><div class="fila-btn"><button class="btn" type="submit">Guardar</button><button class="atras" type="button" id="objNo">Dejarlo así</button></div></form></div>
       <div id="ePlaC"><span class="k">Tu plan</span><span class="v" id="ePlan">[plan]</span><span class="s" id="ePlanS"></span><p class="ok" id="plaOk" role="status"></p><button class="atras" type="button" id="bPla" style="justify-self:start"></button>
         <form id="plaF" novalidate hidden><div class="campo"><span class="q">¿Tienes plan o entrenador?</span><div class="seg" id="pTiene" role="group" aria-label="¿Tienes plan o entrenador?"><button type="button" data-v="si" aria-pressed="false">Sí</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
-          <div class="campo" id="pPlanC" hidden><label for="pPlan">Pégalo como te lo mandaron.</label><textarea id="pPlan" placeholder="Miércoles: 40 min suave. Jueves: fartlek 30 min. Domingo: 1 h en sendero…" aria-describedby="pPlanN"></textarea><p class="nota" id="pPlanN">Lo guardo con tu cuenta; todavía no lo uso.</p></div>
+          <div class="campo" id="pPlanC" hidden><label for="pPlaT">Pégalo como te lo mandaron.</label><textarea id="pPlaT" placeholder="Miércoles: 40 min suave. Jueves: fartlek 30 min. Domingo: 1 h en sendero…" aria-describedby="pPlanN"></textarea><p class="nota" id="pPlanN">Lo guardo con tu cuenta; todavía no lo uso.</p></div>
           <p class="nota" id="pPlanB" hidden>Al guardar, borro el plan que pegaste.</p>
           <p class="err" id="plaE" role="alert"></p><div class="fila-btn"><button class="btn" type="submit">Guardar</button><button class="atras" type="button" id="plaNo">Dejarlo así</button></div></form></div>
       <div id="eRitC" hidden><span class="k">Tu ritmo cómodo</span><span class="v" id="eRit"></span><span class="s" id="eRitS"></span><p class="ok" id="ritOk" role="status"></p><button class="atras" type="button" id="bRit" style="justify-self:start"></button>
@@ -708,11 +746,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
       <div id="ePulC" hidden><span class="k">Tu pulso suave</span><span class="v" id="ePul"></span><span class="s" id="ePulS"></span><p class="ok" id="pulOk" role="status"></p><button class="atras" type="button" id="bPul" style="justify-self:start"></button>
         <form id="pulF" novalidate hidden><div class="campo"><label for="pPulso">¿Hasta qué pulso corres suave?</label><input id="pPulso" type="text" maxlength="12" inputmode="numeric" autocomplete="off" aria-describedby="pPulsoN"><p class="nota" id="pPulsoN">El pulso más alto al que corres parejo varios minutos: el último antes de que platicar te empiece a costar.</p><p class="nota" id="pPulsoB" hidden>Para borrarlo, deja el espacio en blanco y guarda.</p></div>
           <p class="err" id="pulE" role="alert"></p><div class="fila-btn"><button class="btn" type="submit">Guardar</button><button class="atras" type="button" id="pulNo">Dejarlo así</button></div></form></div>
+      <div id="ePla" hidden></div>
       <div><span class="k" id="eHisK">Historial</span><span class="v" id="eHis">[historial]</span><span class="s" id="eHisS"></span><button class="atras" type="button" id="bHis" style="justify-self:start" hidden>Traer mi historial</button></div>
       <div id="eMar" hidden><span class="k">Semana más larga</span><span class="v" id="eMarV"></span><span class="s" id="eMarS"></span></div>
       <div><span class="k" id="eMsgK">Último mensaje</span><span class="v" id="eMsg">[último mensaje]</span><span class="s" id="eMsgS"></span><button class="atras" type="button" id="bTel" style="justify-self:start" hidden>Conectar Telegram</button><a class="btn" id="aTel" style="justify-self:start" target="_blank" rel="noopener" hidden>Abrir Telegram</a><button class="atras" type="button" id="bTelOtro" style="justify-self:start" hidden>Pedir otro enlace</button></div>
     </div>
-    <p class="nota">Lo que te llega por Telegram: la lectura de tus últimos meses cuando subes tu historial y un mensaje después de cada entrenamiento.</p>
+    <p class="nota">Lo que te llega por Telegram: la lectura de tus últimos meses cuando subes tu historial, un mensaje después de cada entrenamiento y, si pegaste tu plan, qué te toca mañana, en la noche.</p>
     <p class="q">Herramientas</p>
     <div class="est">
       <div><span class="k">Tenis</span><span class="v" id="eTen">[tenis]</span><span class="s" id="eTenS">[km]</span><p class="ok" id="tenOk" role="status"></p><button class="atras" type="button" id="bTen" style="justify-self:start" hidden></button>
@@ -782,12 +821,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 <script>
 (function(){
 /* alta real contra runcierge-api: acceso · sobre ti · entrenamiento · historial · mi perfil */
-const fl=document.getElementById("flujo"), pasos=[...fl.querySelectorAll("[data-paso]")], orden=pasos.map(p=>p.dataset.paso), bar=document.getElementById("flBar");
+const fl=document.getElementById("flujo"), pasos=[...fl.querySelectorAll("[data-paso]")], orden=pasos.map(p=>p.dataset.paso).filter(n=>n!=="plan"), bar=document.getElementById("flBar");
 const S={canal:"Telegram"}; let hist=[];
 const $=id=>document.getElementById(id);
 /* servidor del alta. En localhost apunta a una copia local (o a ?api=...), nunca a producción. */
 const API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?(new URLSearchParams(location.search).get("api")||"http://127.0.0.1:8031"):"https://api.runcierge.me";
-const AVISO="2026-12-15", LLAVE="rc_sesion"; /* AVISO = fecha de "Última actualización" de privacidad.html */
+const AVISO="2026-12-16", LLAVE="rc_sesion"; /* AVISO = fecha de "Última actualización" de privacidad.html */
 const tok={ get(){ if(S.token) return S.token; try{ return localStorage.getItem(LLAVE); }catch(e){ return null; } },
   set(v){ if((v||"")!==(this.get()||"")) try{ ["Tel","Gar","His"].forEach(k=>sessionStorage.removeItem("rc_salto_"+k)); }catch(e){}
     S.token=v||""; try{ v?localStorage.setItem(LLAVE,v):localStorage.removeItem(LLAVE); }catch(e){} pintaEntrar(); } };
@@ -802,15 +841,16 @@ async function ocupado(boton,fn){ if(boton.dataset.ocupado) return; boton.datase
 /* si este dispositivo ya tiene cuenta, trae su estado real */
 async function cargar(){ if(!tok.get()) return false; const r=await api("GET","/api/yo"); if(r.status===401){ tok.set(null); return false; } if(!r.ok){ S.errCarga=r.mensaje; return false; } S.cargado=true; S.errCarga="";
   S.historial=r.historial||null; S.req=r.requisitos||{}; S.bot=r.telegram_bot||""; S.estadoCuenta=r.estado||""; S.ultimo=r.ultimo_mensaje||null; S.marca=r.marca||null;
+  S.planAbierto="plan" in r; S.planE=r.plan||null;
   const u=r.setup||{}; S.sobreTi=!!r.setup; S.mail=r.email; S.garmin=!!r.garmin; S.garminAbierto=!!r.garmin_abierto; S.telegram=!!r.telegram; S.telegramAbierto=!!r.telegram_abierto; S.reloj=u.reloj||""; S.ritmo=u.ritmo||""; S.pulso=u.pulso_suave!=null?String(u.pulso_suave):""; S.tenis=u.tenis||""; S.km=u.km!=null?String(u.km):""; S.obj=u.objetivo||""; S.plan=u.plan_tiene||""; S.planTxt=u.plan_texto||"";
   $("fReloj").value=S.reloj; $("fRitmo").value=S.ritmo; $("fPulso").value=S.pulso; $("fTenis").value=S.tenis; $("fKm").value=S.km; $("fPlan").value=S.planTxt; return true; }
 function ver(nombre,push=true){ const cur=pasos.find(p=>!p.hidden); if(push&&cur&&cur.dataset.paso!==nombre) hist.push(cur.dataset.paso);
-  pasos.forEach(p=>p.hidden=p.dataset.paso!==nombre); bar.parentElement.style.visibility=/^(entrar|estado$)/.test(nombre)?"hidden":""; /* el perfil no es un paso del alta */ bar.style.width=Math.round((orden.indexOf(nombre)+1)/orden.length*100)+"%"; fl.scrollTop=0;
-  const f=pasos.find(p=>p.dataset.paso===nombre).querySelector("input,button.btn"); if(f) setTimeout(()=>f.focus({preventScroll:true}),30);
+  pasos.forEach(p=>p.hidden=p.dataset.paso!==nombre); bar.parentElement.style.visibility=/^(entrar|estado$)/.test(nombre)||(nombre==="plan"&&!PLAN.esAlta())?"hidden":""; /* el perfil no es un paso del alta */ bar.style.width=Math.round((nombre==="plan"?orden.indexOf("entreno")+1.5:orden.indexOf(nombre)+1)/orden.length*100)+"%"; fl.scrollTop=0;
+  const f=pasos.find(p=>p.dataset.paso===nombre).querySelector("input,button.btn"); if(f&&nombre!=="plan") setTimeout(()=>f.focus({preventScroll:true}),30);
   /* «Tu cuenta ya existía»: solo arriba del primer paso que se muestra al volver con la invitación */
   const el=pasos.find(p=>p.dataset.paso===nombre), av=$("avRetoma");
   if(S.retomo){ const h=el.querySelector(".hora"); if(h) h.after(av); else el.prepend(av); av.hidden=false; S.retomo=false; } else av.hidden=true;
-  if(nombre==="estado"){ cierraReloj(); cierraObjetivo(); cierraPlan(); cierraRitmo(); cierraPulso(); cierraTenis(); pintaEstado(); } if(nombre==="listo") pintaListo(); if(nombre==="historial") pintaHistorial(); if(nombre==="setup") pintaSetup(); if(nombre==="telegram") pintaTelegram(); if(nombre==="conGarmin") panelGarmin(); }
+  if(nombre==="estado"){ PLAN.limpia(); cierraReloj(); cierraObjetivo(); cierraPlan(); cierraRitmo(); cierraPulso(); cierraTenis(); pintaEstado(); } if(nombre==="entreno") PLAN.textosAlta(); if(nombre==="plan") PLAN.abre(); if(nombre==="listo") pintaListo(); if(nombre==="historial") pintaHistorial(); if(nombre==="setup") pintaSetup(); if(nombre==="telegram") pintaTelegram(); if(nombre==="conGarmin") panelGarmin(); }
 function caduco(si){ $("enCaduco").hidden=!si; $("enLead").hidden=!!si; }
 function abrir(nombre){ const habia=!!tok.get(); caduco(false); fl.hidden=false; document.body.style.overflow="hidden"; hist=[]; ver(nombre==="estado"&&!habia?"entrar":(nombre||"codigo"),false); try{ history.replaceState(null,"","#"+(nombre==="estado"?"mi-estado":"entrar")); }catch(e){}
   /* con cuenta en este dispositivo: «Mi perfil» muestra lo real y "Tengo invitación" retoma donde se quedó (el código ya se usó) */
@@ -905,7 +945,7 @@ sel("sPlan",v=>{ S.plan=v; $("eEnt").textContent=""; $("cPlan").hidden=v!=="si";
 form("entreno").addEventListener("submit",e=>{ e.preventDefault(); if(!S.obj||!S.plan){ $("eEnt").textContent="Elige un objetivo y dime si tienes plan. \"No sé todavía\" también vale."; return; } $("eEnt").textContent=""; $("fPlan").removeAttribute("aria-invalid");
   if(S.plan==="si"&&!cabePlan($("fPlan").value)){ $("eEnt").textContent=PLAN_LARGO; $("fPlan").setAttribute("aria-invalid","true"); $("fPlan").focus(); return; } S.planTxt=S.plan==="si"?$("fPlan").value.trim():"";
   ocupado(e.target.querySelector("button.btn"),async()=>{ const r=await api("POST","/api/setup",{objetivo:S.obj,plan_tiene:S.plan,plan_texto:S.planTxt});
-    if(!r.ok){ $("eEnt").textContent=r.mensaje; return; } ver("listo"); }); });
+    if(!r.ok){ $("eEnt").textContent=r.mensaje; return; } if(!await PLAN.alta()) ver("listo"); }); });
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ph=s=>`<span class="pend">[${s}]</span>`;
 /* Listo · qué sigue: el avance de lo que ya quedó y lo que falta. En el teléfono sin historial, «va en computadora»;
@@ -943,12 +983,12 @@ function pintaEstado(){ const hay=!!tok.get();
   /* con sesión, sin objetivo o sin plan todavía (alta a medias): su tarjeta no sale; los corchetes son solo para quien no ha entrado */
   pintaReloj(hay); pintaObjetivo(hay); pintaPlan(hay);
   pintaHistorialYMensajes(hay,faltaTel,hayLink);
-  pintaRitmo(hay); pintaPulso(hay); pintaTenis(hay); $("eHola").textContent="Tu perfil"; }
+  pintaRitmo(hay); pintaPulso(hay); pintaTenis(hay); $("eHola").textContent="Tu perfil"; PLAN.estado(hay); }
 /* lo que anotó se cambia en su tarjeta: se abre, se guarda o se queda como estaba. Solo se manda ese campo. */
 function pintaReloj(hay){ $("eRelC").hidden=!hay; if(!$("relF").hidden) return; $("eRel").textContent=S.reloj||"Sin anotar"; $("bRel").textContent=S.reloj?"Cambiarlo":"Ponerlo"; }
 function pintaObjetivo(hay){ $("eObjC").hidden=hay&&!S.obj; if(!$("objF").hidden) return; const b=[...$("sObj").querySelectorAll("button")].find(x=>x.dataset.v===S.obj);
   $("eObj").textContent=S.obj?(b?b.textContent:S.obj):"[objetivo]"; $("eObjS").hidden=!S.obj||S.obj==="No sé todavía"; $("bObj").hidden=!hay; $("bObj").textContent="Cambiarlo"; }
-function pintaPlan(hay){ $("ePlaC").hidden=hay&&!S.plan; if(!$("plaF").hidden) return; const si=S.plan==="si";
+function pintaPlan(hay){ $("ePlaC").hidden=hay&&(!S.plan||S.planAbierto); if(!$("plaF").hidden) return; const si=S.plan==="si";
   $("ePlan").textContent=si?"Con plan":S.plan==="no"?"Sin plan":"[plan]"; $("ePlanS").textContent=si?(S.planTxt?"Está en tu cuenta; todavía no lo uso.":"Si quieres, pégalo."):""; $("ePlanS").hidden=!si; $("bPla").hidden=!hay; $("bPla").textContent="Cambiarlo"; }
 function pintaRitmo(hay){ const r=leeRitmo(S.ritmo||""), mal=S.ritmo&&!r; $("eRitC").hidden=!hay; if(!$("ritF").hidden) return;
   $("eRit").textContent=r?r+" por km":mal?"No entendí «"+S.ritmo+"»":"Todavía no lo sé";
@@ -984,8 +1024,8 @@ sel("pObj");
 const cierraObjetivo=tarjeta("obj","bObj",["eObj","eObjS"],{},pintaObjetivo,()=>({objetivo:marcado("pObj")}),()=>marca("pObj",S.obj));
 const verPlan=()=>{ const v=marcado("pTiene"); $("pPlanC").hidden=v!=="si"; $("pPlanB").hidden=!(v==="no"&&S.planTxt); };
 sel("pTiene",()=>{ $("plaE").textContent=""; verPlan(); });
-const cierraPlan=tarjeta("pla","bPla",["ePlan","ePlanS"],{pPlan:"planTxt"},pintaPlan,mal=>{ const v=marcado("pTiene"), x=$("pPlan").value;
-  if(v==="si"&&!cabePlan(x)){ mal(PLAN_LARGO,$("pPlan")); return null; } return {plan_tiene:v,plan_texto:v==="si"?x.trim():""}; },()=>{ const b=marca("pTiene",S.plan); verPlan(); return b; });
+const cierraPlan=tarjeta("pla","bPla",["ePlan","ePlanS"],{pPlaT:"planTxt"},pintaPlan,mal=>{ const v=marcado("pTiene"), x=$("pPlaT").value;
+  if(v==="si"&&!cabePlan(x)){ mal(PLAN_LARGO,$("pPlaT")); return null; } return {plan_tiene:v,plan_texto:v==="si"?x.trim():""}; },()=>{ const b=marca("pTiene",S.plan); verPlan(); return b; });
 $("bCon").addEventListener("click",()=>ocupado($("bCon"),async()=>{ if(!S.garmin){ await irGarmin($("eConS")); return; }
   const r=await api("DELETE","/api/garmin"); if(!r.ok){ $("eConS").textContent=r.mensaje; return; } S.garmin=false; await cargar(); pintaEstado(); }));
 /* pide un enlace de un solo uso y lo deja listo para tocar: al abrirlo, el bot liga este chat con la cuenta */
@@ -1097,7 +1137,7 @@ $("hSuelta").addEventListener("drop",e=>subirHistorial(e.dataTransfer&&e.dataTra
 /* el texto del setup cambia cuando ya tengo el historial */
 function pintaSetup(){ $("sGarOk").hidden=!S.garminRecien; S.garminRecien=false; }
 $("bHis").addEventListener("click",()=>ver("historial"));
-const TIPO_MSG={lectura_inicial:"Tu lectura inicial",lectura_titular:"Tu lectura inicial",lectura_tarjeta:"Tu lectura inicial",recibo:"Tu entrenamiento",historial_pendiente:"El aviso de tu historial",lectura_semana:"Tu semana",resumen_noche:"Tu día"};
+const TIPO_MSG={lectura_inicial:"Tu lectura inicial",lectura_titular:"Tu lectura inicial",lectura_tarjeta:"Tu lectura inicial",recibo:"Tu entrenamiento",historial_pendiente:"El aviso de tu historial",lectura_semana:"Tu semana",resumen_noche:"Tu plan"};
 function fechaCorta(iso){ try{ const d=new Date(iso); return d.getDate()+" de "+MESES[d.getMonth()]+", "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }catch(e){ return ""; } }
 function pintaHistorialYMensajes(hay,faltaTel,hayLink){
   $("eHisK").textContent=hay&&!S.historial?"Historial falta":"Historial"; $("eHisK").classList.toggle("falta",!!(hay&&!S.historial));
@@ -1111,6 +1151,343 @@ function pintaHistorialYMensajes(hay,faltaTel,hayLink){
   $("eMsgK").textContent="Último mensaje"; $("eMsgK").classList.remove("falta");
   $("eMsg").textContent=S.ultimo?(TIPO_MSG[S.ultimo.tipo]||"Un mensaje")+" · "+fechaCorta(S.ultimo.enviado_en):"Todavía ninguno";
   $("eMsgS").textContent="Te escribo después de cada entrenamiento."; }
+/* ── Tu plan ──
+   Aparece solo si el servicio lo tiene abierto: `plan` en /api/yo. El servicio lee
+   el plan; aquí se enseña, se corrige y se manda EXACTAMENTE lo que está a la vista. Lo que escribió el corredor siempre
+   pasa por esc(). */
+const PLAN=(()=>{
+const TP={
+  "plan.hora":"Tu plan",
+  "plan.titulo":"¿Leí bien tu plan?",
+  "plan.descanso":"Descanso",
+  "rev.lead":"Llené lo que entendí. Dime si están bien los días por revisar.",
+  "rev.lead.duda":"Lo marcado no lo entendí.",
+  "rev.leido":"Leído",
+  "rev.por":"Por revisar",
+  "rev.ya":"Revisado",
+  "rev.no":"No lo entendí",
+  "rev.duda":"No entendí:",
+  "rev.duda.x":"No sé si «{x}» cambia este día.",
+  "rev.bien":"Está bien",
+  "rev.corrige":"Corregir",
+  "rev.correr.q":"¿Toca correr? No lo dice.",
+  "rev.correr.si":"Sí, correr",
+  "rev.larga.q":"Las muy largas siempre las pregunto.",
+  "rev.fecha.q":"Leí la fecha y el día como uno solo.",
+  "frase.k":"Tu plan también dice",
+  "frase.q":"¿Cambia algo de tu semana?",
+  "frase.si":"Sí cambia algo",
+  "frase.no":"No cambia nada",
+  "frase.sigue":"Revisa cada día y corrige los que cambien.",
+  "frase.igual":"Por si acaso, revisa cada día: pude haberlos leído mal.",
+  "rev.fuera.1":"Queda fuera {x}.",
+  "rev.fuera":"Quedan fuera {x}.",
+  "rev.fuera.por":"{n} por revisar",
+  "plan.noche":"Mañana: 6x800 con 2 min de pausa\nLo principal son las repeticiones; las pausas son para poder sostenerlas.",
+  "alta.noche":"Con tu plan, cada noche te escribo algo así:",
+  "plan.pega.lead":"Cada noche te digo qué te toca mañana y en qué fijarte.",
+  "plan.garmin":"¿Ya está en tu Garmin? Ponlo aquí también: todavía no leo ese calendario.",
+  "rev.falta.1":"Te falta {x}.",
+  "rev.falta":"Te faltan {x}.",
+  "rev.fuera.sin":"{n} sin fecha",
+  "rev.copio.por":"Lo que falte revisar te lo copio como viene.",
+  "rev.copio.no":"Lo que no entendí te lo copio como viene.",
+  "rev.copio.los":"Lo que falte revisar o no entendí te lo copio como viene.",
+  "rev.luego":"Puedes confirmar y terminar después, en tu perfil.",
+  "card.rev.v":"{n} por revisar",
+  "card.rev.s.1":"Dime si está bien.",
+  "card.rev.s":"Dime si están bien.",
+  "card.rev.b":"Revisar",
+  "plan.sinmedida":"No dice cuánto",
+  "plan.sindia":"Sin día",
+  "plan.uso":"Cada noche te digo qué te toca mañana.",
+  "plan.confirmar":"Confirmar mi plan",
+  "plan.otravez":"Volver a pegarlo",
+  "plan.sinplan":"Seguir sin plan",
+  "plan.cancelar":"Ahora no",
+  "plan.dia":"Día",
+  "plan.que":"¿Qué toca?",
+  "plan.tiempo":"Tiempo",
+  "plan.distancia":"Distancia",
+  "plan.minutos":"Minutos, con todo y calentamiento",
+  "plan.km":"Kilómetros, con todo y calentamiento",
+  "plan.guardar":"Guardar",
+  "plan.quitar":"Quitar",
+  "plan.error":"Elige el día y escribe solo el número.",
+  "plan.no.titulo":"No entendí tu plan.",
+  "plan.no.lead":"Pon un día por renglón, con su tiempo o su distancia. Así:",
+  "plan.no.leer":"Leerlo otra vez",
+  "plan.pega.titulo":"Pega tu plan.",
+  "plan.pega.label":"Como te lo mandaron.",
+  "plan.pega.boton":"Seguir",
+  "plan.semana":"¿De qué semana es?",
+  "plan.semana.esta":"Esta, del {a} al {b}",
+  "plan.semana.otra":"La que sigue, del {a} al {b}",
+  "plan.paso":"Ya pasó",
+  "card.plan":"Tu plan",
+  "card.vigente.s":"Tu próxima sesión. El plan termina el {f}.",
+  "card.ver":"Ver o cambiar",
+  "card.sin.v":"Sin confirmar",
+  "card.sin.s":"No lo uso hasta que lo confirmes.",
+  "card.sin.b":"Revisarlo",
+  "card.fin.k":"Tu plan",
+  "card.fin.v":"¿Qué sigue?",
+  "card.fin.s":"Tu plan terminó el {f}. Pega el nuevo y cada noche te digo qué te toca mañana.",
+  "card.fin.b":"Pegar el nuevo",
+  "plan.total":"{x} en total",
+  "card.pausa.v":"Revisa tus fechas",
+  "card.pausa.s":"No coinciden con tus últimas corridas. Mientras, no uso tu plan.",
+  "card.pausa.b":"Ver mis fechas",
+  "plan.pausa.titulo":"¿Estas fechas siguen igual?",
+  "plan.totaldep":"{x} de {d} en total",
+  "plan.deporte":"Deporte",
+  "plan.correr":"Correr",
+  "dep.bici":"bici",
+  "dep.fuerza":"fuerza",
+  "dep.natacion":"natación",
+  "dep.otro":"otro deporte",
+  "plan.para":"Para qué es",
+  "prop.no":"No lo dice",
+  "prop.suave":"Suave",
+  "prop.largo":"Largo",
+  "prop.tempo":"Tempo",
+  "prop.repeticiones":"Repeticiones",
+  "prop.cuestas":"Cuestas",
+  "prop.progresivo":"Progresivo",
+  "prop.cambios":"Cambios de ritmo",
+  "prop.prueba":"Prueba",
+  "meta.pulso.hasta":"Pulso hasta {b}",
+  "meta.pulso.desde":"Pulso desde {a}",
+  "meta.pulso.rango":"Pulso de {a} a {b}",
+  "meta.ritmo":"A {r} por km",
+  "meta.grupo":"Pulso o ritmo",
+  "meta.desde":"Pulso desde",
+  "meta.hasta":"Pulso hasta",
+  "meta.porkm":"Ritmo por km",
+  "meta.error":"Revisa el pulso, como 140, o el ritmo, como 5:30. Puedes dejarlos vacíos.",
+  "plan.reps":"{n} repeticiones de {x}",
+  "meta.pulso.cada.hasta":"Pulso hasta {b} en cada una",
+  "meta.pulso.cada.desde":"Pulso desde {a} en cada una",
+  "meta.pulso.cada.rango":"Pulso de {a} a {b} en cada una",
+  "plan.ritmo.q":"¿{r} es por km o cada {x}?",
+  "plan.ritmo.km":"Por km",
+  "plan.ritmo.cada":"Cada {x}",
+  "plan.ritmo.nota":"Puedes dejarlo sin contestar.",
+  "meta.ritmo.cada":"Cada {x} en {r}",
+  "plan.reps.n":"Cuántas",
+  "plan.reps.q":"Cada una de",
+  "plan.reps.u":"Medida",
+  "plan.reps.r":"Ritmo",
+  "plan.conviene":"Una semana, o varias si cada una trae su fecha. Si hay gym o bici, escribe también qué días son de correr.",
+  "plan.ejemplo":"Miércoles: 40 min suave, pulso hasta 140. Jueves: 6x800 a 4:10 por km. Domingo: 1 h en sendero…",
+  "plan.pega.nota":"Lo guardo con tu cuenta. ¿Ya está en tu Garmin? Ponlo aquí también: todavía no leo ese calendario.",
+  "alta.plan.nota":"Lo guardo con tu cuenta. ¿Ya está en tu Garmin? Ponlo aquí también: todavía no leo ese calendario.",
+  "alta.sinplan":"Sin plan también te escribo. Cuando tengas uno, lo pegas en tu perfil.",
+  "card.resto.v":"Ya no tiene más sesiones",
+  "card.resto.s":"Termina el {f}.",
+  "plan.fallo":"No pude guardar tu plan. Vuelve a intentar.",
+  "plan.fuera":"Aquí no vi ninguna sesión y no lo uso",
+  "card.nin.v":"¿Qué te toca mañana?",
+  "card.nin.s":"Pega tu plan y cada noche te escribo algo así.",
+  "card.nin.b":"Pegar mi plan"
+};
+const tx=(k,v={})=>{ if(!(k in TP)) throw Error("falta texto "+k); return esc(TP[k]).replace(/\{(\w+)\}/g,(_,n)=>esc(String(v[n]))); };
+const btn=(k,a,c="btn",mas="")=>`<button class="${c}" type="button" data-a="${a}"${mas}>${tx(k)}</button>`;
+const DS=["dom","lun","mar","mié","jue","vie","sáb"], D=s=>new Date(s+"T12:00:00");
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const mas=(s,n)=>{ const d=D(s); d.setDate(d.getDate()+n); return iso(d); };
+const sinDia=s=>{ const d=D(s); return d.getDate()+" de "+MESES[d.getMonth()]; }, fecha=s=>DS[D(s).getDay()]+" "+sinDia(s);
+/* ── números ── */
+const nf=v=>String(+(+v).toFixed(1)), mmss=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const hmin=v=>{ const r=Math.round(v); return v<60?nf(v)+" min":Math.floor(r/60)+" h"+(r%60?" "+r%60+" min":""); };
+const tMin=([a,b])=>a===b?hmin(a):(b<60?nf(a):hmin(a))+"–"+hmin(b), tKm=([a,b])=>(a===b?"":nf(a)+"–")+nf(b)+" km", tRit=([a,b])=>a===b?mmss(a):mmss(a)+"–"+mmss(b);
+const leeNum=(v,de,a)=>{ const m=/^(\d+(?:[.,]\d+)?)(?:\s*(?:a|-|–)\s*(\d+(?:[.,]\d+)?))?$/.exec(v.trim()); if(!m) return null; const x=+m[1].replace(",","."), y=m[2]?+m[2].replace(",","."):x; return x>=de&&y<=a&&x<=y?[x,y]:null; };
+/* 6:10, 6.10, 6,10, 6 10 o 610: el teclado de números del teléfono no siempre trae los dos puntos */
+const leeT=v=>{ const m=/^(\d{1,2})\s*[:.,'’′]?\s*([0-5]\d)$/.exec(String(v).trim().replace(/\s*(min)?\s*(\/|por)?\s*km\s*$/i,"").replace(/[\s"”″]+$/,"")); return m?+m[1]*60+ +m[2]:0; };
+const leeR=v=>{ const s=leeT(v); return s>=150&&s<=900?mmss(s):""; };              // por km, entre 2:30 y 15:00, igual que el servicio
+const leeRango=v=>{ const p=v.trim().split(/\s+a\s+|\s*[-–]\s*/i).map(leeT); return p.length<3&&p.every(Boolean)&&p[0]<=p[p.length-1]?[p[0],p[p.length-1]]:null; };
+/* ── una sesión: la del servicio ↔ la de la pantalla ── */
+const DEP=["bici","fuerza","natacion","otro"], PROP=["suave","largo","tempo","repeticiones","cuestas","progresivo","cambios","prueba"];
+const deSerie=s=>s.metros!=null?{...s,...(s.metros%1000?{q:s.metros,u:"m"}:{q:s.metros/1000,u:"km"})}:{...s,...(s.segundos%60?{q:s.segundos,u:"s"}:{q:s.segundos/60,u:"min"})};
+const tipoDe=x=>x.reps.length?"r":x.min?"t":x.km?"d":null;
+/* Un día que sí se leyó y hay que preguntar: sin deporte, muy larga, o la fecha y el día en dos renglones. Una pregunta por día, en ese orden. */
+const pide=x=>({deporte:"correr",larga:"larga",fecha:"fecha"})[["deporte","larga","fecha"].find(c=>x.causas.includes(c))]||"";
+/* El servicio manda ahí el renglón completo como duda; solo se marca si de verdad no se entendió. */
+const noEntendi=x=>x.q&&!x.causas.includes("renglon")?x.dudas.filter(d=>d!==x.o&&!d.startsWith(x.o+"\n")):x.dudas;
+function de(s,hoy,guardada){ const dep=s.deporte==="correr"?"":s.deporte, x={d:s.fecha||"",o:s.texto||"",nada:s.estado==="no_entendi"||!!s.no_entendi,min:s.minutos,km:s.km,reps:dep?[]:(s.series||[]).map(deSerie),partes:s.tipo==="partes",
+    dep,prop:s.proposito||"",ter:s.terreno||null,pa:s.pulso&&s.pulso[0]||"",pb:s.pulso&&s.pulso[1]||"",r:s.ritmo||null};
+  x.m=s.estado==="descanso"||s.descanso?"x":x.nada?null:tipoDe(x); x.paso=!!x.d&&x.d<hoy;
+  const u={km:"km",repeticion:"cada"}[s.ritmo_de]||""; x.ru=guardada?u:""; x.escrito=guardada?"":u; x.dudas=s.dudas||[]; x.causas=s.causas||[]; x.q=pide(x); x.pend=!!s.por_revisar||(s.estado==="por_revisar"&&(s.por!=="frase"||!!x.q)); x.ok=false;
+  x.sus=s.suyas||""; x.junto=!!s.junto; return x; }      // sus palabras, sin el día: en lo que no es correr ni bici
+const una=x=>x.m==="r"&&x.reps.length===1?x.reps[0]:null, rx=r=>nf(r.q)+" "+r.u, metros=r=>r.u==="km"?r.q*1000:r.u==="m"?r.q:0, segs=r=>r.u==="min"?r.q*60:r.u==="s"?r.q:0;
+const suya=x=>!x.dep&&!["cuestas","cambios"].includes(x.prop);                       // en cuestas y cambios el ritmo o el pulso es de una parte
+const aPartes=x=>x.partes||(!x.dep&&["repeticiones","cuestas","cambios"].includes(x.prop));
+const vaPulso=x=>x.m==="r"?!!una(x)&&suya(x)&&segs(una(x))>=600:x.m!=="x"&&!aPartes(x);       // en las más cortas no se compara
+const vaRitmo=x=>x.m==="r"?!!una(x)&&suya(x):x.m!=="x"&&!x.dep&&!aPartes(x);
+const porKm=x=>!!x.r&&x.r[0]>=150&&x.r[1]<=900;
+const conDist=x=>!!una(x)&&metros(una(x))>0&&metros(una(x))!==1000;
+const porCada=x=>{ if(!x.r||!conDist(x)) return false; const k=1000/metros(una(x)); return x.r[0]*k>=150&&x.r[1]*k<=900; };
+const duda=x=>!!una(x)&&vaRitmo(x)&&!x.escrito&&porKm(x)&&porCada(x);                  // solo si las dos lecturas son posibles: «6x800 a 4:10»
+const unidad=x=>{ if(!x.r||!vaRitmo(x)) return ""; const k=porKm(x), c=porCada(x), u=k&&c?x.escrito||x.ru||"":k?"km":c?"cada":""; return u; };
+const pulso=x=>vaPulso(x)&&(x.pa||x.pb);
+function metas(x){ if(x.nada||x.paso||x.m==="x") return []; const h=[], cada=x.m==="r"?".cada":"", u=unidad(x);
+  if(pulso(x)) h.push(tx("meta.pulso"+cada+(x.pa&&x.pb?".rango":x.pb?".hasta":".desde"),{a:x.pa,b:x.pb}));
+  if(u) h.push(u==="km"?tx("meta.ritmo",{r:tRit(x.r)}):tx("meta.ritmo.cada",{x:rx(una(x)),r:tRit(x.r)})); return h; }
+const total=x=>[x.km&&tKm(x.km),x.min&&tMin(x.min)].filter(Boolean).join(" · ");
+const enTotal=x=>x.dep?tx("plan.totaldep",{x:total(x),d:TP["dep."+x.dep]}):tx("plan.total",{x:total(x)});
+const dice=x=>x.m==="x"?[tx("plan.descanso")]:x.m==="r"?x.reps.map(r=>tx("plan.reps",{n:r.n,x:rx(r)})).concat(total(x)?[enTotal(x)]:[]):total(x)?[enTotal(x)]:[];
+const guarda=x=>!!x.d&&!x.paso, legible=x=>guarda(x)&&!x.nada,
+  pesa=f=>f.r!=="no"||f.revisar,                                                          // lo dice el servicio: esa frase puede cambiar los días aunque conteste que no
+  espera=x=>legible(x)&&!x.ok&&(x.pend||E.frases.some(pesa)),                      // por revisar: no cuenta hasta que toque ese día
+  compara=x=>legible(x)&&!espera(x)&&x.m!=="x"&&(!!x.m||metas(x).length>0);
+/* lo que se manda es lo que se ve: un pulso o un ritmo que la pantalla no enseña, no va */
+function manda(x){ const b={fecha:x.d,texto:x.o,...(x.ok?{revisado:true}:espera(x)?{por_revisar:true,...(x.causas.length?{causas:x.causas}:{}),dudas:x.dudas.concat(E.frases.filter(pesa).map(f=>f.t))}:{})}; if(x.nada) return {...b,no_entendi:true}; if(x.m==="x") return {...b,descanso:true};
+  const u=unidad(x), r=u||duda(x);
+  return {...b,deporte:x.dep||"correr",minutos:x.min,km:x.km,tipo:x.reps.length?"series":x.partes?"partes":"continua",proposito:x.dep?null:x.prop||null,terreno:x.dep?null:x.ter,
+    series:x.reps.map(s=>({n:s.n,...(metros(s)?{metros:metros(s)}:{segundos:segs(s)}),...(s.pausa_s!=null?{pausa_s:s.pausa_s}:{}),...(s.pausa_m!=null?{pausa_m:s.pausa_m}:{})})),
+    pulso:pulso(x)?[x.pa||null,x.pb||null]:null,ritmo:r?x.r:null,ritmo_de:!r?null:u==="km"?"km":u?"repeticion":"duda"}; }
+
+/* ── la pantalla ── */
+let E={v:"pega",l:[],frases:[],fuera:[]};
+const caja=$("pPlan");
+/* lo que escribió el entrenador, completo y con sus renglones; subrayado, lo que generó la duda */
+function original(x){ let h=esc(x.o); noEntendi(x).forEach(d=>{ const s=esc(d); if(h.includes(s)) h=h.replace(s,()=>`<mark>${s}</mark>`); }); return `<p class="orig">«${h}»</p>`; }
+const marca=(k,s,c="")=>`<span class="mar ${c}"><span aria-hidden="true">${s} </span>${tx(k)}</span>`;
+const marcada=(x,q)=>esc(x.o).includes(esc(q));
+/* por revisar o ya revisado: mide lo mismo en los dos, para que el «Está bien» del día siguiente no quede bajo el dedo */
+function revisa(x,i){ const ab=E.ed===i, d=dice(x), m=metas(x), toca=!E.frases.some(f=>!f.r), f=fecha(x.d), du=noEntendi(x), dentro=du.every(q=>marcada(x,q)), puede=toca||x.ok;
+  const gordo=d.concat(m), para=x.m!=="x"&&x.prop&&!x.dep&&!(x.m==="r"&&x.prop==="repeticiones")?`<span class="para">${tx("prop."+x.prop)}</span>`:"";
+  const pq=(du.length?dentro?`<p class="oido">${tx("rev.duda")} ${du.map(q=>"«"+esc(q)+"»").join(", ")}</p>`:du.map(q=>`<p class="pq">${tx("rev.duda.x",{x:q})}</p>`).join(""):"")+(x.q&&puede?`<p class="pq">${tx("rev."+x.q+".q")}</p>`:"");
+  const b=(a,k,on)=>`<button type="button" data-a="${a}" data-i="${i}" ${on} aria-label="${tx(k)}, ${f}">${a==="bien"&&x.ok?'<span aria-hidden="true">✓</span>':""}${tx(k)}</button>`;
+  return `<li><div class="rev ren${x.ok?" lista":""}"><span class="cab"><span class="k">${f}</span>${x.ok?marca("rev.ya","✓"):marca("rev.por","○")}</span>${gordo.length?gordo.map(s=>`<b>${s}</b>`).join(""):`<b class="no">${tx("plan.sinmedida")}</b>`}${para}${original(x)}${pq}
+   ${puede?`<div class="seg" role="group">${b("bien",x.q==="correr"?"rev.correr.si":"rev.bien",`aria-pressed="${!!x.ok}"`)}${b("editar","rev.corrige",`aria-expanded="${ab}"`)}</div>`:""}</div>${ab?editor(x):""}${!ab&&duda(x)?pregunta(x,i):""}</li>`; }
+const seRevisa=x=>legible(x)&&(x.pend||x.ok&&E.frases.length>0||E.frases.some(pesa));
+function fila(x,i){ if(seRevisa(x)) return revisa(x,i); const ab=E.ed===i, d=x.nada?[]:dice(x), m=metas(x), bien=d.length||m.length;
+  const sus=!!x.sus&&!x.paso&&!x.nada&&!!x.d, solas=sus&&!x.junto;                        // si el renglón trae otra sesión, sus palabras dirían también la otra
+  const gordo=x.paso?[tx("plan.paso")]:solas?[esc(x.sus)]:x.nada?[]:sus&&!bien?[tx("dep."+x.dep)]:d.concat(m), no=!x.paso&&!sus&&(x.nada||!x.d||!bien);
+  const titulo=gordo.length&&!(!x.d&&!x.nada)?gordo.map(s=>`<b>${s}</b>`).join(""):x.nada||!x.d?`<span class="orig">«${esc(x.o)}»</span>`:`<b class="no">${tx("plan.sinmedida")}</b>`;
+  const para=x.d&&!x.nada&&!x.paso&&x.m!=="x"&&x.prop&&!x.dep&&!(x.m==="r"&&x.prop==="repeticiones")?`<span class="para">${tx("prop."+x.prop)}</span>`:"";
+  return `<li><button type="button"${solas?` class="corto"`:""} aria-expanded="${ab}" data-a="editar" data-i="${i}" ${x.paso?"disabled":""}><span class="ren"><span class="cab"><span class="k${no?" falta":""}">${x.d?fecha(x.d):tx("plan.sindia")}</span>${x.paso?"":x.nada||!x.d?marca("rev.no","–","falta"):marca(x.ok?"rev.ya":"rev.leido","✓")}</span>${titulo}${para}${x.d&&!x.nada&&x.o&&!solas?`<small>«${esc(x.o)}»</small>`:""}</span></button>${ab?editor(x):""}${!ab&&!x.paso&&duda(x)?pregunta(x,i):""}</li>`; }
+function pregunta(x,i){ const r=una(x), op=(v,z)=>`<button type="button" data-a="ru" data-i="${i}" data-v="${v}" aria-pressed="${x.ru===v}">${z}</button>`;
+  return `<div class="campo duda"><span class="q">${tx("plan.ritmo.q",{r:tRit(x.r),x:rx(r)})}</span><div class="seg" role="group">${op("km",tx("plan.ritmo.km"))}${op("cada",tx("plan.ritmo.cada",{x:rx(r)}))}</div>${x.ru?"":`<span class="nota">${tx("plan.ritmo.nota")}</span>`}</div>`; }
+/* ── corregir un día ── */
+const num=(id,k,v,im="numeric",max=5)=>`<div class="campo"><label for="${id}">${tx(k)}</label><input id="${id}" type="text" inputmode="${im}" maxlength="${max}" value="${esc(String(v))}" autocomplete="off"></div>`;
+const VACIA_R={n:"",q:"",u:"m"};
+function abreEditor(x){ const m=x.m||(x.prop==="repeticiones"&&!x.nada?"r":"t"), v=m==="d"?x.km:m==="t"?x.min:null;
+  E.e={d:x.d,m,n:v?(v[0]===v[1]?nf(v[0]):nf(v[0])+"-"+nf(v[1])):"",dep:x.dep,prop:x.prop,pa:String(x.pa),pb:String(x.pb),r:x.r?tRit(x.r).replace("–","-"):"",reps:x.reps.length?x.reps.map(r=>({n:String(r.n),q:String(r.q),u:r.u})):[{...VACIA_R}]};
+  E.e0=JSON.stringify(E.e); }
+const llenas=e=>e.reps.map((r,i)=>({...r,i})).filter(r=>r.n||r.q);
+/* lo escrito hasta ahora, como sesión: decide si se ofrece pulso, ritmo o los dos */
+const enEdicion=e=>({m:e.m,dep:e.dep,prop:e.prop,partes:E.l[E.ed].partes&&e.m!=="r",reps:llenas(e).map(r=>({n:+r.n,q:+r.q.replace(",",".")||0,u:r.u}))});
+function grupo(e){ const x=enEdicion(e), p=vaPulso(x), r=vaRitmo(x)||(e.m==="r"&&!llenas(e).length&&suya(x)); if(!p) return r?num("eR",conDist(x)?"plan.reps.r":"meta.porkm",e.r,"text",13):"";
+  const ab=e.ab==null?!!(e.pa||e.pb||(e.r&&r)):e.ab;
+  return `<details class="afinar" id="eM" ${ab?"open":""}><summary>${tx("meta.grupo")}</summary><div class="cuerpo"><div class="dos">${num("ePa","meta.desde",e.pa,"numeric",3)}${num("ePb","meta.hasta",e.pb,"numeric",3)}</div>${r?num("eR","meta.porkm",e.r,"text",13):""}</div></details>`; }
+function editor(){ const e=E.e, ult=Math.max(14,...E.l.filter(x=>x.d).map(x=>Math.round((D(x.d)-D(E.hoy))/864e5)+1)); let dias='<option value="">—</option>';
+  for(let k=0;k<ult;k++){ const f=mas(E.hoy,k); dias+=`<option value="${f}" ${f===e.d?"selected":""}>${fecha(f)}</option>`; }
+  const op=(v,k)=>`<button type="button" data-a="tipo" data-v="${v}" aria-pressed="${e.m===v}">${tx(k)}</button>`, sel_=(id,k,vacio,xs,pre,v)=>`<div class="campo"><label for="${id}">${tx(k)}</label><select id="${id}"><option value="">${tx(vacio)}</option>${xs.map(z=>`<option value="${z}" ${z===v?"selected":""}>${tx(pre+z)}</option>`).join("")}</select></div>`;
+  const reps=()=>e.reps.map((r,i)=>`<div class="tres">${num("eRn"+i,"plan.reps.n",r.n,"numeric",2)}${num("eRq"+i,"plan.reps.q",r.q,"decimal")}<div class="campo"><label for="eRu${i}">${tx("plan.reps.u")}</label><select id="eRu${i}">${["m","km","min","s"].map(u=>`<option ${u===r.u?"selected":""}>${u}</option>`).join("")}</select></div></div>`).join("");
+  return `<div class="edita"><div class="campo"><label for="eD">${tx("plan.dia")}</label><select id="eD">${dias}</select></div>
+  <div class="campo"><span class="q">${tx("plan.que")}</span><div class="seg" role="group">${op("t","plan.tiempo")}${op("d","plan.distancia")}${e.dep?"":op("r","prop.repeticiones")}${op("x","plan.descanso")}</div></div>
+  ${e.m==="x"?"":(e.m==="r"?reps():num("eN",e.m==="d"?"plan.km":"plan.minutos",e.n,"decimal",11))+sel_("eS","plan.deporte","plan.correr",DEP,"dep.",e.dep)+(e.dep?"":sel_("eQ","plan.para","prop.no",PROP,"prop.",e.prop))+`<div id="eG">${grupo(e)}</div>`}
+  <p class="err" id="eE" aria-live="polite">${E.mal?tx(E.mal):""}</p>
+  <div class="fila-btn">${btn("plan.guardar","guardar","btn sec")}${btn("plan.quitar","quitar","atras")}</div></div>`; }
+function lee(){ const e=E.e; if(!e) return; const v=(id,k,o=e)=>{ const c=$(id); if(c) o[k]=c.value.trim(); };
+  v("eD","d"); v("eN","n"); v("eS","dep"); v("eQ","prop"); v("ePa","pa"); v("ePb","pb"); v("eR","r"); e.reps.forEach((r,i)=>{ v("eRn"+i,"n",r); v("eRq"+i,"q",r); v("eRu"+i,"u",r); });
+  if(e.dep&&e.m==="r") e.m="t"; if($("eM")) e.ab=$("eM").open; }
+const sucio=()=>{ if(E.ed==null) return false; lee(); const {ab,...e}=E.e; return JSON.stringify(e)!==E.e0; };
+/* Lo que no tocó se queda como lo leyó el servicio (rangos, pausas, dos medidas). true si quedó guardado. */
+function guardar(){ const cambio=sucio(), e=E.e, o=JSON.parse(E.e0), z=E.l[E.ed], mal=k=>{ E.mal=k; return false; }, x={...z,d:e.d,nada:false,m:e.m,sus:cambio?"":z.sus}; E.mal="";
+  if(!e.d) return mal("plan.error");
+  if(e.m==="x") Object.assign(x,{min:null,km:null,reps:[],partes:false,dep:"",prop:"",ter:null,pa:"",pb:"",r:null,ru:"",escrito:""});
+  else { x.dep=e.dep; x.prop=e.dep?"":e.prop; if(e.dep) x.ter=null;
+    const igualM=!z.nada&&e.m===o.m;
+    if(e.m==="r"){ const rs=llenas(e); if(!(igualM&&JSON.stringify(e.reps)===JSON.stringify(o.reps))){
+        const reps=[]; for(const r of rs){ const q=+r.q.replace(",","."), y={n:+r.n,q,u:r.u}; if(!/^\d{1,2}$/.test(r.n)||y.n<2||y.n>60||!(metros(y)?metros(y)>=50&&metros(y)<=20000:segs(y)>=5&&segs(y)<=7200)) return mal("plan.error");
+          const a=z.reps[r.i]; reps.push(a&&a.q===y.q&&a.u===y.u?{...a,n:y.n}:y); }
+        if(!reps.length) return mal("plan.error"); x.reps=reps; if(z.m!=="r") x.min=x.km=null; }
+      else if(!rs.length) x.m=null;
+      x.partes=false; }
+    else { x.reps=[]; if(!(igualM&&e.n===o.n)){ const n=leeNum(e.n,...(e.m==="t"?[1,900]:[.5,200])); if(!n) return mal("plan.error"); x.min=e.m==="t"?n:null; x.km=e.m==="d"?n:null; }
+      else if(!e.n) x.m=null; }
+    if(!vaPulso(x)) x.pa=x.pb=""; else { for(const p of [e.pa,e.pb]) if(p&&!(/^\d{2,3}$/.test(p)&&+p>=80&&+p<=210)) return mal("meta.error"); if(e.pa&&e.pb&&+e.pa>=+e.pb) return mal("meta.error"); x.pa=+e.pa||""; x.pb=+e.pb||""; }
+    if(!vaRitmo(x)||!e.r) x.r=null; else if(e.r!==o.r) x.r=leeRango(e.r);
+    if(vaRitmo(x)&&e.r&&!(porKm(x)||porCada(x))) return mal("meta.error");
+    const med=y=>una(y)?rx(una(y)):""; if(!(x.r&&z.r&&String(x.r)===String(z.r)&&med(x)===med(z))) x.ru=x.escrito=""; }     // otro ritmo u otra medida: se vuelve a preguntar
+  x.dudas=noEntendi(x); x.causas=x.causas.filter(c=>c==="parte"||c==="renglon"); x.q="";      // lo corrigió: ya no hay qué preguntar
+  x.ok=true; E.l[E.ed]=x; E.ed=null; E.e=null; return true; }      // corregirlo también es revisarlo
+/* ── las tres vistas ── */
+const usable=()=>E.l.some(x=>!x.nada&&guarda(x));
+function confirma(){ const l=E.l.map((x,i)=>[x,i]).sort((a,b)=>(a[0].d||"9").localeCompare(b[0].d||"9")), falta=E.preg&&!E.sem;
+  const con=falta?[]:l.filter(([x])=>!(x.nada&&x.paso)), n=falta?0:E.l.filter(compara).length, c=!falta&&E.l.length>0, por=falta?0:E.l.filter(espera).length, no=falta?0:E.l.filter(x=>x.nada&&!x.paso).length;
+  let h=`<p class="hora">${tx("plan.hora")}</p><h2 tabindex="-1">${tx(E.pausa?"plan.pausa.titulo":"plan.titulo")}</h2>`;
+  if(E.preg){ const op=q=>`<button type="button" data-a="sem" data-v="${q}" aria-pressed="${E.sem===q}">${tx("plan.semana."+q,{a:D(E.preg[q][0]).getDate(),b:D(E.preg[q][1]).getDate()})}</button>`; h+=`<div class="campo"><span class="q">${tx("plan.semana")}</span><div class="seg" role="group">${op("esta")}${op("otra")}</div></div>`; }
+  if(!falta) h+=E.frases.map((f,j)=>{ const op=(v,k)=>`<button type="button" data-a="frase" data-i="${j}" data-v="${v}" aria-pressed="${f.r===v}">${tx(k)}</button>`; return `<div class="frase${f.r?" dicha":""}" role="group" aria-labelledby="fr${j}"><p class="q">${tx("frase.k")}</p><p class="dijo">«${esc(f.t)}»</p><p id="fr${j}">${tx("frase.q")}</p><div class="seg">${op("si","frase.si")}${op("no","frase.no")}</div>${f.r&&pesa(f)?`<p aria-live="polite">${tx(f.r==="si"?"frase.sigue":"frase.igual")}</p>`:""}</div>`; }).join("");
+  if(por&&!E.frases.some(f=>!f.r)) h+=`<p class="lead">${tx("rev.lead")}${E.l.some(x=>espera(x)&&noEntendi(x).some(q=>marcada(x,q)))?" "+tx("rev.lead.duda"):""}</p>`;
+  if(con.length) h+=`<ul class="ayuda plan">${con.map(([x,i])=>fila(x,i)).join("")}</ul>`;
+  if(E.fuera.length&&!falta) h+=`<div class="fuera"><p class="q">${tx("plan.fuera")}</p>${E.fuera.map(s=>`<p class="nota">«${esc(s)}»</p>`).join("")}</div>`;
+  const sin=falta?0:E.l.filter(x=>x.nada&&!x.d).length, cp=falta?0:E.l.filter(x=>espera(x)&&!x.causas.includes("fecha")).length, copio=cp&&no-sin?"los":cp?"por":no-sin?"no":"", cu=(k,n,q)=>n?tx(n===1?k+".1":k,{x:tx(q,{n:dia_(n)})})+" ":"", fu=cu("rev.falta",por,"rev.fuera.por")+cu("rev.fuera",sin,"rev.fuera.sin");
+  if(c) h+=`<p class="cuenta" aria-live="polite">${fu?`<b>${fu}</b>`:""}${tx("plan.uso")}${copio?" "+tx("rev.copio."+copio):""}${por?" "+tx("rev.luego"):""}</p>`;
+  return h+fallo()+`<div class="fila-btn">${btn("plan.confirmar","confirmar","btn",c?"":" disabled")}${btn("plan.otravez","repegar","atras")}${E.alta?"":btn("plan.cancelar","salir","atras")}</div>`; }
+const fallo=()=>E.fallo?`<p class="err" role="alert">${esc(E.fallo)}</p>`:"";
+/* el ejemplo lleva las fechas de su semana, no unas fijas */
+function ejemplo(){ const h=E.hoy||iso(new Date()), lun=mas(h,-((D(h).getDay()+6)%7)), a=mas(lun,2)<h?7:0, d=n=>DS[D(mas(lun,n+a)).getDay()]+" "+D(mas(lun,n+a)).getDate(); return [d(2)+": 40 min, pulso hasta 140",d(4)+": descanso",d(6)+": 12 km"]; }
+const salidas=()=>btn(E.alta?"plan.sinplan":"plan.cancelar","salir","atras");
+const noentendi=()=>`<p class="hora">${tx("plan.hora")}</p><h2 tabindex="-1">${tx("plan.no.titulo")}</h2><p class="lead">${tx("plan.no.lead")}</p><div class="esq ej">${ejemplo().map(s=>`<span>${s}</span>`).join("")}</div>
+  <div class="campo"><label for="fP">${tx("plan.hora")}</label><textarea id="fP">${esc(E.txt||"")}</textarea></div>${fallo()}<div class="fila-btn">${btn("plan.no.leer","leer")}${salidas()}</div>`;
+const pega=()=>`<p class="hora">${tx("plan.hora")}</p><h2 tabindex="-1">${tx("plan.pega.titulo")}</h2><p class="nota">${tx("plan.pega.lead")}</p>
+  <div class="campo"><label for="fP">${tx("plan.pega.label")}</label><textarea id="fP" placeholder="${tx("plan.ejemplo")}">${esc(E.txt||"")}</textarea><p class="nota">${tx("plan.conviene")}</p><p class="nota">${tx("plan.pega.nota")}</p></div>${fallo()}<div class="fila-btn">${btn("plan.pega.boton","leer")}${salidas()}</div>`;
+/* al volver a pintar, el foco regresa al mismo control: con teclado o lector de pantalla no se pierde el lugar */
+function pinta(nueva){ const f=document.activeElement, q=!nueva&&caja.contains(f)&&(f.id?"#"+f.id:f.dataset.a?`[data-a="${f.dataset.a}"]`+(f.dataset.i?`[data-i="${f.dataset.i}"]`:"")+(f.dataset.v?`[data-v="${f.dataset.v}"]`:""):"");
+  caja.innerHTML={confirma,noentendi,pega}[E.v](); const d=q?caja.querySelector(q):nueva?caja.querySelector("h2"):null; if(d) d.focus({preventScroll:true}); if(nueva) fl.scrollTop=0; }
+/* ── ir y venir con el servicio ── */
+const porque=(r,k)=>r.status===0||r.status===401?r.mensaje:TP[k];
+function recibe(r){ const x=r.lectura; Object.assign(E,{hoy:r.hoy,preg:x.pregunta_semana,sem:x.semana,fuera:x.fuera,frases:(x.frases||[]).map(f=>({t:f.texto,revisar:!!f.revisar,r:""})),ed:null,e:null,fallo:"",l:x.sesiones.map(s=>de(s,r.hoy)).concat(x.sin_dia.map(o=>de({texto:o,estado:"no_entendi",deporte:"correr"},r.hoy)))});
+  if(S.planE) S.planE.sin_confirmar=true; E.v=(E.preg&&!E.sem)||E.l.some(y=>!y.nada)?"confirma":"noentendi"; }
+async function leer(cuerpo){ const r=await api("POST","/api/plan/leer",cuerpo); if(r.ok){ if(cuerpo.texto) S.planTxt=cuerpo.texto; recibe(r); } else E.fallo=porque(r,"plan.fallo"); return r; }
+/* desde el alta, al terminar: si pegó algo, se le enseña lo que leí antes de usarlo. true si hay pantalla que ver */
+async function alta(){ if(!S.planAbierto||S.plan!=="si"||!S.planTxt) return false; E={v:"pega",alta:1,l:[],frases:[],fuera:[],txt:S.planTxt}; const r=await leer({}); if(!r.ok&&r.error==="sin_plan") return false; ver("plan"); return true; }
+async function confirmar(){ if(sucio()&&!guardar()){ pinta(); const e=$("eE"); if(e) e.scrollIntoView({block:"center"}); return; }
+  E.ed=null;
+  const r=await api("POST","/api/plan/confirmar",{sesiones:E.l.filter(guarda).map(manda),cambio:!!E.cambio,sin_frases:E.frases.filter(f=>!pesa(f)).map(f=>f.t)}); if(!r.ok){ E.fallo=porque(r,"plan.fallo"); pinta(); return; }
+  S.planE=r.plan; if(E.alta) ver("listo"); else ver("estado",false); }
+async function salir(){ if(!E.alta){ ver("estado",false); return; } const r=await api("POST","/api/setup",{plan_tiene:"no",plan_texto:""}); if(!r.ok){ E.fallo=porque(r,"plan.fallo"); pinta(); return; }
+  S.plan="no"; S.planTxt=""; if(S.planE) S.planE.sin_confirmar=false; $("fPlan").value=""; ver("listo"); }
+caja.addEventListener("click",ev=>{ const b=ev.target.closest("[data-a]"); if(!b) return; const a=b.dataset.a, i=+b.dataset.i; E.fallo="";
+  if(a==="editar"){ if(E.ed===i){ E.ed=null; E.e=null; E.mal=""; } else { if(sucio()&&!guardar()){ pinta(); return; } E.mal=""; E.ed=i; abreEditor(E.l[i]); } pinta(); }
+  else if(a==="bien"||a==="frase"){ if(sucio()&&!guardar()){ pinta(); return; } E.ed=null; E.e=null; if(a==="bien") E.l[i].ok=!E.l[i].ok; else E.frases[i].r=b.dataset.v; pinta(); }
+  else if(a==="tipo"){ lee(); E.e.m=b.dataset.v; E.mal=""; pinta(); }
+  else if(a==="guardar"){ guardar(); pinta(); }
+  else if(a==="quitar"){ E.l.splice(E.ed,1); E.ed=null; E.e=null; E.mal=""; pinta(); }
+  else if(a==="ru"){ if(sucio()&&!guardar()){ pinta(); return; } E.ed=null; const x=E.l[i], v=b.dataset.v; x.ru=x.ru===v?"":v; pinta(); }
+  else if(a==="repegar"){ E.v="pega"; E.txt=E.cambio?"":S.planTxt; E.cambio=0; E.pausa=0; pinta(1); }
+  else if(a==="sem") ocupado(caja,async()=>{ await leer({semana:b.dataset.v}); pinta(); });
+  else if(a==="leer"){ const t=$("fP").value.trim(); E.txt=t; if(!t){ $("fP").focus(); return; } if(!cabePlan(t)){ E.fallo=PLAN_LARGO; pinta(); $("fP").focus(); return; } ocupado(caja,async()=>{ const r=await leer({texto:t}); pinta(r.ok); }); }
+  else if(a==="confirmar") ocupado(caja,confirmar);
+  else if(a==="salir") ocupado(caja,salir); });
+caja.addEventListener("input",ev=>{ if(/^eR[nqu]\d$/.test(ev.target.id)){ lee(); $("eG").innerHTML=grupo(E.e); } });      // solo ese grupo: lo escrito en los demás campos se queda
+caja.addEventListener("change",ev=>{ if(/^(eS|eQ)$/.test(ev.target.id)){ lee(); pinta(); } });
+/* ── Mi estado: la tarjeta del plan ── */
+const EJ=()=>`<span class="orig ejn">${tx("plan.noche")}</span>`;
+const dia_=n=>n===1?"1 día":n+" días";
+function tarjetaPlan(hay){ const c=$("ePla"), p=hay&&S.planAbierto?S.planE:null; c.hidden=!p; if(!p) return;
+  const t=(k,falta,v,s,b,ej="")=>`<span class="k${falta?" falta":""}">${tx(k)}</span><span class="v">${v}</span>${ej}<span class="s">${s}</span>`+b, x=p.proxima&&de(p.proxima,"",1), fin=p.termina?fecha(p.termina):"";
+  const prox=()=>{ if(x.sus&&!x.junto) return esc(x.sus); if(x.m&&!x.nada){ const r=x.m==="r"?x.reps.map(q=>tx("plan.reps",{n:q.n,x:rx(q)})).join(" + "):total(x); return x.m==="r"?r:esc(r)+(x.dep?" de "+tx("dep."+x.dep):""); } return "«"+esc(x.o.replace(/^[^:\n]{1,24}:\s*/,""))+"»"; };
+  c.innerHTML=p.sin_confirmar?t("card.plan",1,tx("card.sin.v"),tx("card.sin.s"),btn("card.sin.b","revisar","btn iz"))
+   :p.por_revisar&&!p.proxima?t("card.plan",1,tx("card.rev.v",{n:dia_(p.por_revisar)}),tx(p.por_revisar===1?"card.rev.s.1":"card.rev.s"),btn("card.rev.b","ver","btn iz"))
+   :p.estado==="vigente"?t("card.plan",0,fecha(x.d)+" · "+prox(),tx("card.vigente.s",{f:fin})+(p.por_revisar?"<br>"+tx("card.rev.v",{n:dia_(p.por_revisar)})+": "+tx(p.por_revisar===1?"card.rev.s.1":"card.rev.s").replace(/^./,z=>z.toLowerCase()):""),btn(p.por_revisar?"card.rev.b":"card.ver","ver","atras iz"))
+   :p.estado==="pausa"?t("card.plan",1,tx("card.pausa.v"),tx("card.pausa.s"),btn("card.pausa.b","ver","btn iz"))
+   :p.estado==="descansos"?t("card.plan",0,tx("card.resto.v"),tx("card.resto.s",{f:fin}),btn("card.fin.b","pegar","btn iz"))
+   :p.estado==="terminado"?t("card.fin.k",1,tx("card.fin.v"),tx("card.fin.s",{f:fin}),btn("card.fin.b","pegar","btn iz")+`<span class="s">${tx("plan.garmin")}</span>`)
+   :t("card.plan",0,tx("card.nin.v"),tx("card.nin.s"),btn("card.nin.b","pegar","btn iz")+`<span class="s">${tx("plan.garmin")}</span>`,EJ()); }
+$("ePla").addEventListener("click",ev=>{ const b=ev.target.closest("[data-a]"); if(!b) return; const a=b.dataset.a; if(a==="pegar"){ E={v:"pega",l:[],frases:[],fuera:[],txt:""}; ver("plan"); return; }
+  ocupado(b,async()=>{ const no=r=>{ $("ePla").querySelector(".s").textContent=r.mensaje; };
+    if(a==="revisar"){ E={v:"pega",l:[],frases:[],fuera:[],txt:S.planTxt}; const r=await leer({}); if(r.ok) ver("plan"); else if(r.error==="sin_plan"){ await cargar(); pintaEstado(); } else no(r); return; }
+    const r=await api("GET","/api/plan"); if(!r.ok){ no(r); return; } S.planE=r; if(!/^(vigente|pausa)$/.test(r.estado)){ pintaEstado(); return; }
+    E={v:"confirma",cambio:1,pausa:r.estado==="pausa",hoy:r.hoy,fuera:[],frases:[],txt:"",l:r.sesiones.map(s=>de(s,r.hoy,1))}; ver("plan"); }); });
+return { alta, abre:()=>pinta(1), esAlta:()=>!!E.alta, ejemplo:()=>TP["plan.ejemplo"],
+  textosAlta:()=>{ const si=!!S.planAbierto; $("nConv").hidden=!si; if(!si) return; $("nConv").innerHTML=tx("alta.noche")+EJ(); $("nArmo").innerHTML=tx("plan.conviene")+"<br><br>"+tx("alta.plan.nota"); $("nPlan").innerHTML=tx("alta.sinplan"); $("fPlan").placeholder=TP["plan.ejemplo"]; },
+  estado:tarjetaPlan, limpia:()=>{ E={v:"pega",l:[],frases:[],fuera:[]}; } };
+})();
 function porHash(){ const h=location.hash.slice(1); if(h==="entrar") abrir("codigo"); else if(h==="mi-estado") abrir("estado"); }
 addEventListener("hashchange",porHash); regresoGarmin().then(fue=>{ if(!fue) porHash(); });
 /* frases que enseñan su dato */
