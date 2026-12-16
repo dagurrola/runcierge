@@ -106,13 +106,10 @@ th{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--li
 tr:last-child td{border-bottom:0}
 tr.hoy td{background:var(--wash);font-weight:700}
 .nota{color:var(--dim);font-size:.95rem}
-/* lo de hoy y lo que sigue: lo de hoy con el punto lima de .real; lo que sigue atenuado, con aro y su condición en el ámbar de «Próximamente» */
 .hs{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;max-width:44em}
 .hs li{position:relative;padding-left:1.2rem}
 .hs li::before{content:"";position:absolute;left:0;top:.5em;width:.55rem;height:.55rem;border-radius:50%;box-sizing:border-box}
 .hs .hoy::before{background:var(--lima)}
-.hs .sigue{color:var(--dim)}
-.hs .sigue::before{border:1.5px solid var(--ambar)}
 .bloque h3.pos{margin:0}
 
 /* instrumentos */
@@ -189,7 +186,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 .pgG{display:grid;gap:.8rem}
 .ok-g.ok-m{font-family:var(--mono);font-size:.75rem;font-weight:400;letter-spacing:.06em}
 .est .k.falta{color:var(--ambar)}
-.cuando{color:var(--dim);font-weight:400}
 .pg ul{margin:0;padding-left:1.1rem;color:var(--dim)}
 .ok-g{display:flex;gap:.6rem;align-items:center;color:var(--lima);font-weight:700}
 .ok-g::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--lima)}
@@ -373,15 +369,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
   <nav class="nav" aria-label="Principal"><button class="inv" type="button" data-abre="estado" data-entrar>Entrar</button></nav>
 </header>
 
-<!-- Home con lo que sigue. Lo de hoy lleva el punto
-     lima; lo que sigue, el aro y su condición en ámbar (el color de «Próximamente»). Los mensajes de ejemplo los arma el
-     servicio con números inventados. -->
+<!-- Home. Los mensajes de ejemplo los arma el servicio con números inventados. -->
 <main>
 <section class="portada" id="inicio">
   <div class="in">
     <h1>Tú solo preocúpate por correr.</h1>
     <ul class="hs"><li class="hoy">Runcierge lee cada uno de tus entrenamientos. Al terminar cada actividad, te escribe qué hiciste, con tus datos.</li></ul>
-    <p>Runcierge abre <a href="#etapa">por pasos</a>, y hoy va el 1 de 4.</p>
     <div class="acciones"><button class="btn" type="button" data-abre="codigo">Tengo código</button><a class="btn sec" href="#cierre">Quiero ser de los primeros</a><a class="liga" href="#tu">Pruébalo ↓</a></div>
 <figure class="cir" id="circuito">
 <svg class="cir-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 12 360 230" role="img" aria-labelledby="cirAlt" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif">
@@ -406,16 +399,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 <p class="nota">Te llega el mensaje, sin mapa: Runcierge no guarda por dónde corres.</p>
 </div>
 </figure>
-    <!-- El recuadro de la etapa: un solo elemento. El alta lo toma prestado desde «por pasos», «el paso 2» y «el paso 3». -->
-      <div class="aviso" id="etapa">
-        <p><b>Hoy: paso 1 de 4, por invitación. Cada paso abre cuando el anterior funciona:</b></p>
-        <ul>
-          <li>Paso 1, hoy: tu lectura inicial al subir tu historial y un mensaje al terminar cada entrenamiento.</li>
-          <li>Paso 2: una prueba guiada para ubicar tu umbral, con su antes y después, y los km de tus tenis.</li>
-          <li>Paso 3: cada entrenamiento calificado con un método fijo, tu plan armado en tu reloj, la noche anterior qué toca y qué tenis usar según tus km.</li>
-          <li>Paso 4: qué comer, con tus datos, y las primeras carreras y rutas del centro de México.</li>
-        </ul>
-      </div>
   </div>
 </section>
 
@@ -434,7 +417,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
     <h3 class="pos"><b>01</b>Criterio fijo</h3>
     <ul class="hs"><li class="hoy">Todo sale de un dato real y de una regla definida: así no se inventa nada.</li></ul>
     <article class="msg" aria-label="Mensaje de ejemplo, números inventados"><div class="hd"><i>R</i>Runcierge<span>ejemplo, números inventados</span></div><p>32 de tus 45 minutos fueron suaves, con el pulso que me diste.</p><p>45 min · 6.40 km · 7:02 por km · pulso 146 · 22 m de subida<br>Esta semana: 2 entrenamientos, 90 min</p></article>
-    <ul class="hs"><li class="sigue">Que califique cada entrenamiento y te diga qué hacer <span class="cuando">· una vez que abra el paso 3</span></li></ul>
   </div>
 </section>
 
@@ -443,7 +425,6 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
     <h3 class="pos"><b>02</b>Mensajes proactivos</h3>
     <ul class="hs"><li class="hoy">Te escribe al terminar cada entrenamiento, sin que se lo pidas. Cuando no hay nada que destacar, te manda solo tus datos.</li></ul>
     <article class="msg" aria-label="Mensaje de ejemplo, números inventados"><div class="hd"><i>R</i>Runcierge<span>ejemplo, números inventados</span></div><p>Tu segundo trote de la semana.</p><p>46 min · 6.50 km · 7:04 por km · pulso 152 · 24 m de subida</p></article>
-    <ul class="hs"><li class="sigue">La noche anterior, qué toca mañana y cómo prepararte <span class="cuando">· una vez que abra el paso 3</span></li></ul>
   </div>
 </section>
 
@@ -461,8 +442,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
     <ul class="hs"><li class="hoy">Lee la subida de cada entrenamiento y distingue cuando fuiste a la montaña.</li></ul>
     <article class="msg" aria-label="Mensaje de ejemplo, números inventados"><div class="hd"><i>R</i>Runcierge<span>ejemplo, números inventados</span></div><p>Es tu salida a montaña con más subida en 6 semanas: 610 m. La que le sigue tuvo 420 m. En montaña, la subida dice más del trabajo que los kilómetros.</p><p>98 min · 10.90 km · 8:59 por km · pulso 151 · 610 m de subida<br>Esta semana: 2 entrenamientos, 2 h 25 min</p></article>
     <div class="instrumentos">
-      <div class="ins"><h3>Encuentra tu tenis correcto</h3><ul class="hs"><li class="hoy">Tenis ideal: contestas unas preguntas y te da un par y dos alternativas, con dónde comprarlos. Sin cuenta.</li><li class="sigue">Los km de tus tenis <span class="cuando">· una vez que abra el paso 2</span></li><li class="sigue">Cuál te toca, según tus km <span class="cuando">· una vez que abra el paso 3</span></li></ul></div>
-      <div class="ins"><h3>Lo que comes en la montaña</h3><ul class="hs"><li class="hoy">Nutrición ideal: carbohidratos, líquido y sodio por hora para tu próximo largo, con qué productos. Sin cuenta.</li><li class="sigue">Qué comer, con tus datos <span class="cuando">· una vez que abra el paso 4</span></li></ul></div>
+      <div class="ins"><h3>Encuentra tu tenis correcto</h3><ul class="hs"><li class="hoy">Tenis ideal: contestas unas preguntas y te da un par y dos alternativas, con dónde comprarlos. Sin cuenta.</li></ul></div>
+      <div class="ins"><h3>Lo que comes en la montaña</h3><ul class="hs"><li class="hoy">Nutrición ideal: carbohidratos, líquido y sodio por hora para tu próximo largo, con qué productos. Sin cuenta.</li></ul></div>
     </div>
     <!-- las dos herramientas, embebidas como hoy -->
     <div class="herr" id="herramientas" style="display:grid;gap:1.3rem">
@@ -500,7 +481,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 <section class="bloque" id="garmin">
   <div class="in">
     <h3 class="pos"><b>05</b>Acceso a tu Garmin</h3>
-    <ul class="hs"><li class="hoy">Lee tus actividades por la conexión oficial de Garmin. Tu contraseña la escribes en Garmin, nunca aquí.</li><li class="sigue">Tu plan, armado en tu reloj <span class="cuando">· una vez que abra el paso 3</span></li></ul>
+    <ul class="hs"><li class="hoy">Lee tus actividades por la conexión oficial de Garmin. Tu contraseña la escribes en Garmin, nunca aquí.</li></ul>
   </div>
 </section>
 
@@ -515,7 +496,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
   <div class="in">
     <p class="ceja">Pruébalo hoy, sin conectar nada</p>
     <h2>Cuéntame tu último entrenamiento.</h2>
-    <ul class="hs"><li class="hoy">Elige qué hiciste, cuánto duró y cómo terminaste. Te contesto con reglas fijas: aquí no hay inteligencia artificial y no guardo nada.</li><li class="sigue">En tu cuenta, ese mensaje te llega la noche anterior <span class="cuando">· una vez que abra el paso 3</span></li></ul>
+    <ul class="hs"><li class="hoy">Elige qué hiciste, cuánto duró y cómo terminaste. Te contesto con reglas fijas: aquí no hay inteligencia artificial y no guardo nada.</li><li class="hoy">En tu cuenta te escribo qué hiciste, con tus datos; qué hacer mañana, todavía no.</li></ul>
     <div class="par">
       <div class="probe">
         <div class="campo"><span class="q">Tu último entrenamiento fue</span><div class="seg" data-p="que" role="group" aria-label="Qué hiciste"><button type="button" data-v="facil" aria-pressed="false">Trote fácil</button><button type="button" data-v="largo" aria-pressed="false">Largo</button><button type="button" data-v="fuerte" aria-pressed="false">Cuestas o series</button><button type="button" data-v="carrera" aria-pressed="false">Carrera</button></div></div>
@@ -611,45 +592,24 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
     <p class="hora">Sobre ti</p>
     <p class="ok-g" id="sGarOk" hidden>Garmin conectado</p>
     <h2>Cuéntame un poco más de ti.</h2>
-    <p class="aviso">Runcierge abre <a href="#etapa" data-etapa>por pasos</a>, y hoy va el 1 de 4.</p>
     <div class="campo"><label for="fReloj">Tu reloj</label><select id="fReloj"><option value="">Elige uno</option><option>Forerunner</option><option>Fenix</option><option>Enduro</option><option>Epix</option><option>Instinct</option><option>Otro Garmin</option></select></div>
     <div class="campo"><label for="fRitmo">Tu ritmo cómodo en plano (min/km)</label><input id="fRitmo" type="text" maxlength="12" inputmode="decimal" placeholder="6:30" aria-describedby="fRitmoN"><p class="nota" id="fRitmoN">Es el ritmo al que hoy corres en plano y platicas en frases completas, sin que te falte el aire. No el de carrera ni el de tu mejor época.</p></div>
     <div class="campo"><label for="fPulso">¿Hasta qué pulso corres suave?</label><input id="fPulso" type="text" maxlength="12" inputmode="numeric" autocomplete="off" aria-describedby="fPulsoN"><p class="nota" id="fPulsoN">El pulso más alto al que corres parejo varios minutos: el último antes de que platicar te empiece a costar. Con él cuento tus minutos suaves. Si no lo sabes, déjalo en blanco.</p></div>
     <div class="campo"><label for="fTenis">Los tenis que más usas: marca, modelo y año</label><input id="fTenis" type="text" maxlength="80" placeholder="Hoka Speedgoat 5, 2022"></div>
     <div class="campo"><label for="fKm">¿Cuántos km crees que llevan?</label><input id="fKm" type="text" maxlength="5" inputmode="numeric" placeholder="300"></div>
-    <p class="nota">Los ves y los cambias en tu perfil. <span class="cuando">Una vez que abra el paso 2</span>, les sumo cada entrenamiento. Si no sabes el año o los km, déjalos en blanco.</p>
+    <p class="nota">Los ves y los cambias en tu perfil; todavía no les sumo km. Si no sabes el año o los km, déjalos en blanco.</p>
     <p class="err" id="eSet" aria-live="polite"></p>
     <div class="fila-btn"><button class="btn" type="submit">Seguir</button><button class="atras" type="button" data-atras>Atrás</button></div>
   </form>
-
-  <!-- La prueba -->
-  <form class="paso" data-paso="eval" novalidate hidden>
-    <p class="hora">La prueba</p>
-    <h2>Una prueba para ubicar tu umbral.</h2>
-    <p class="lead">Sirve para saber a qué pulso tu trote fácil es fácil de verdad. Mientras no la hagas, te comparo contra ti mismo y, si me lo diste, con tu pulso suave.</p>
-    <div class="est">
-      <div><span class="k">Cuándo</span><span class="v"><span class="cuando">Una vez que abra <a href="#etapa" data-etapa>el paso 2</a></span></span><span class="s">Te la propongo por Telegram. Tú decides si la haces.</span></div>
-      <div><span class="k">Qué te llega</span><span class="v">Un antes y después</span><span class="s">También si sale no válida, y por qué.</span></div>
-    </div>
-    <p class="nota">Hoy no tienes que hacer nada.</p>
-    <div class="fila-btn"><button class="btn" type="submit">Entendido</button><button class="atras" type="button" data-atras>Atrás</button></div>
-  </form>
-
-  <!-- Qué abre cada paso: UN solo recuadro, id="etapa". Se abre desde los
-       tres enlaces data-etapa del alta; «Atrás» regresa a la pantalla donde estaba. El home nuevo muestra este
-       mismo elemento; no lo copia. -->
-  <div class="paso" data-paso="etapa" hidden>
-    <div class="fila-btn"><button class="atras" type="button" data-atras>Atrás</button></div>
-  </div>
 
   <!-- Entrenamiento -->
   <form class="paso" data-paso="entreno" novalidate hidden>
     <p class="hora">Entrenamiento</p>
     <h2>¿Qué estás buscando?</h2>
     <div class="campo"><span class="q">Tu objetivo</span><div class="seg" id="sObj" role="group" aria-label="Objetivo"><button type="button" data-v="Competencia" aria-pressed="false">Una carrera</button><button type="button" data-v="Mejorar base" aria-pressed="false">Mejorar mi base</button><button type="button" data-v="Mantenimiento" aria-pressed="false">Mantenerme</button><button type="button" data-v="No sé todavía" aria-pressed="false">No sé todavía</button></div></div>
-    <p class="nota">Lo ves y lo cambias en tu perfil. <span class="cuando">Una vez que abra <a href="#etapa" data-etapa>el paso 3</a></span>, es la meta de tu plan.</p>
+    <p class="nota">Lo ves y lo cambias en tu perfil; todavía no lo uso.</p>
     <div class="campo"><span class="q">¿Tienes plan o entrenador?</span><div class="seg" id="sPlan" role="group" aria-label="Plan"><button type="button" data-v="si" aria-pressed="false">Sí</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
-    <div class="campo" id="cPlan" hidden><label for="fPlan">Pégalo como te lo mandaron. Lo guardo con tu cuenta.</label><textarea id="fPlan" placeholder="Miércoles: 40 min suave. Jueves: fartlek 30 min. Domingo: 1 h en sendero…"></textarea><p class="nota"><span class="cuando">Una vez que abra el paso 3</span>, te lo mando armado a tu reloj.</p></div>
+    <div class="campo" id="cPlan" hidden><label for="fPlan">Pégalo como te lo mandaron.</label><textarea id="fPlan" placeholder="Miércoles: 40 min suave. Jueves: fartlek 30 min. Domingo: 1 h en sendero…"></textarea><p class="nota">Lo guardo con tu cuenta; todavía no lo uso.</p></div>
     <p class="nota" id="nPlan" hidden>Sin plan no pasa nada.</p>
     <p class="err" id="eEnt" aria-live="polite"></p>
     <div class="fila-btn"><button class="btn" type="submit">Terminar</button><button class="atras" type="button" data-atras>Atrás</button></div>
@@ -707,7 +667,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
       <div id="eRelC" hidden><span class="k">Tu reloj</span><span class="v" id="eRel"></span><p class="ok" id="relOk" role="status"></p><button class="atras" type="button" id="bRel" style="justify-self:start"></button>
         <form id="relF" novalidate hidden><div class="campo"><label for="pReloj">¿Cuál usas?</label><select id="pReloj"><option value="">Elige uno</option><option>Forerunner</option><option>Fenix</option><option>Enduro</option><option>Epix</option><option>Instinct</option><option>Otro Garmin</option></select></div>
           <p class="err" id="relE" role="alert"></p><div class="fila-btn"><button class="btn" type="submit">Guardar</button><button class="atras" type="button" id="relNo">Dejarlo así</button></div></form></div>
-      <div id="eObjC"><span class="k">Tu objetivo</span><span class="v" id="eObj">[objetivo]</span><span class="s" id="eObjS"><span class="cuando">Una vez que abra <a href="#etapa" data-etapa>el paso 3</a></span>, es la meta de tu plan.</span><p class="ok" id="objOk" role="status"></p><button class="atras" type="button" id="bObj" style="justify-self:start"></button>
+      <div id="eObjC"><span class="k">Tu objetivo</span><span class="v" id="eObj">[objetivo]</span><span class="s" id="eObjS">Todavía no lo uso.</span><p class="ok" id="objOk" role="status"></p><button class="atras" type="button" id="bObj" style="justify-self:start"></button>
         <form id="objF" novalidate hidden><div class="campo"><span class="q">¿Qué estás buscando?</span><div class="seg" id="pObj" role="group" aria-label="¿Qué estás buscando?"><button type="button" data-v="Competencia" aria-pressed="false">Una carrera</button><button type="button" data-v="Mejorar base" aria-pressed="false">Mejorar mi base</button><button type="button" data-v="Mantenimiento" aria-pressed="false">Mantenerme</button><button type="button" data-v="No sé todavía" aria-pressed="false">No sé todavía</button></div></div>
           <p class="err" id="objE" role="alert"></p><div class="fila-btn"><button class="btn" type="submit">Guardar</button><button class="atras" type="button" id="objNo">Dejarlo así</button></div></form></div>
       <div id="ePlaC"><span class="k">Tu plan</span><span class="v" id="ePlan">[plan]</span><span class="s" id="ePlanS"></span><p class="ok" id="plaOk" role="status"></p><button class="atras" type="button" id="bPla" style="justify-self:start"></button>
@@ -794,7 +754,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 </script>
 <script>
 (function(){
-/* alta real contra runcierge-api: 1 Acceso · 2 Setup · 3 Evaluación · 4 Entrenamiento · 5 Mi perfil */
+/* alta real contra runcierge-api: acceso · sobre ti · entrenamiento · historial · mi perfil */
 const fl=document.getElementById("flujo"), pasos=[...fl.querySelectorAll("[data-paso]")], orden=pasos.map(p=>p.dataset.paso), bar=document.getElementById("flBar");
 const S={canal:"Telegram"}; let hist=[];
 const $=id=>document.getElementById(id);
@@ -815,10 +775,10 @@ async function ocupado(boton,fn){ if(boton.dataset.ocupado) return; boton.datase
 /* si este dispositivo ya tiene cuenta, trae su estado real */
 async function cargar(){ if(!tok.get()) return false; const r=await api("GET","/api/yo"); if(r.status===401){ tok.set(null); return false; } if(!r.ok){ S.errCarga=r.mensaje; return false; } S.cargado=true; S.errCarga="";
   S.historial=r.historial||null; S.req=r.requisitos||{}; S.bot=r.telegram_bot||""; S.estadoCuenta=r.estado||""; S.ultimo=r.ultimo_mensaje||null; S.marca=r.marca||null;
-  const u=r.setup||{}; S.mail=r.email; S.garmin=!!r.garmin; S.garminAbierto=!!r.garmin_abierto; S.telegram=!!r.telegram; S.telegramAbierto=!!r.telegram_abierto; S.reloj=u.reloj||""; S.ritmo=u.ritmo||""; S.pulso=u.pulso_suave!=null?String(u.pulso_suave):""; S.tenis=u.tenis||""; S.km=u.km!=null?String(u.km):""; S.obj=u.objetivo||""; S.plan=u.plan_tiene||""; S.planTxt=u.plan_texto||"";
+  const u=r.setup||{}; S.sobreTi=!!r.setup; S.mail=r.email; S.garmin=!!r.garmin; S.garminAbierto=!!r.garmin_abierto; S.telegram=!!r.telegram; S.telegramAbierto=!!r.telegram_abierto; S.reloj=u.reloj||""; S.ritmo=u.ritmo||""; S.pulso=u.pulso_suave!=null?String(u.pulso_suave):""; S.tenis=u.tenis||""; S.km=u.km!=null?String(u.km):""; S.obj=u.objetivo||""; S.plan=u.plan_tiene||""; S.planTxt=u.plan_texto||"";
   $("fReloj").value=S.reloj; $("fRitmo").value=S.ritmo; $("fPulso").value=S.pulso; $("fTenis").value=S.tenis; $("fKm").value=S.km; $("fPlan").value=S.planTxt; return true; }
-function ver(nombre,push=true){ etapaA(nombre==="etapa"); const cur=pasos.find(p=>!p.hidden); if(push&&cur&&cur.dataset.paso!==nombre) hist.push(cur.dataset.paso);
-  pasos.forEach(p=>p.hidden=p.dataset.paso!==nombre); bar.parentElement.style.visibility=/^(entrar|estado$)/.test(nombre)?"hidden":""; /* el perfil no es un paso del alta */ if(nombre!=="etapa") bar.style.width=Math.round((orden.indexOf(nombre)+1)/orden.length*100)+"%"; fl.scrollTop=0;
+function ver(nombre,push=true){ const cur=pasos.find(p=>!p.hidden); if(push&&cur&&cur.dataset.paso!==nombre) hist.push(cur.dataset.paso);
+  pasos.forEach(p=>p.hidden=p.dataset.paso!==nombre); bar.parentElement.style.visibility=/^(entrar|estado$)/.test(nombre)?"hidden":""; /* el perfil no es un paso del alta */ bar.style.width=Math.round((orden.indexOf(nombre)+1)/orden.length*100)+"%"; fl.scrollTop=0;
   const f=pasos.find(p=>p.dataset.paso===nombre).querySelector("input,button.btn"); if(f) setTimeout(()=>f.focus({preventScroll:true}),30);
   /* «Tu cuenta ya existía»: solo arriba del primer paso que se muestra al volver con la invitación */
   const el=pasos.find(p=>p.dataset.paso===nombre), av=$("avRetoma");
@@ -831,12 +791,12 @@ function abrir(nombre){ const habia=!!tok.get(); caduco(false); fl.hidden=false;
     /* sin respuesta buena: si el servidor ya no reconoce la sesión (la borró cargar), toca volver a entrar */
     if(!hay){ if(cur==="estado"&&!tok.get()){ caduco(habia); ver("entrar",false); } else if(cur==="estado") pintaEstado(); return; }
     if(cur==="estado") pintaEstado(); else if(cur==="codigo") ver(siguiente()||"estado",false); }); }
-function cerrar(){ etapaA(false); fl.hidden=true; document.body.style.overflow=""; try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
+function cerrar(){ fl.hidden=true; document.body.style.overflow=""; try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
 document.querySelectorAll("[data-abre]").forEach(b=>b.addEventListener("click",()=>abrir(b.dataset.abre==="estado"?"estado":"codigo")));
 pintaEntrar();
 $("flX").addEventListener("click",cerrar);
 fl.querySelectorAll("[data-cierra]").forEach(a=>a.addEventListener("click",cerrar));
-fl.querySelectorAll("[data-atras]").forEach(b=>b.addEventListener("click",()=>{ const prev=hist.pop(); if(prev) ver(prev,false); }));
+fl.querySelectorAll("[data-atras]").forEach(b=>b.addEventListener("click",()=>{ const prev=hist.pop()||(b.closest("[data-paso=entreno]")?"setup":""); if(prev) ver(prev,false); }));
 fl.querySelectorAll("[data-ir]").forEach(b=>b.addEventListener("click",()=>ver(b.dataset.ir)));
 addEventListener("keydown",e=>{ if(e.key==="Escape"&&!fl.hidden) cerrar(); });
 function sel(id,fn){ const g=$(id), bs=[...g.querySelectorAll("button:not([disabled])")]; bs.forEach(x=>x.addEventListener("click",()=>{ bs.forEach(y=>y.setAttribute("aria-pressed","false")); x.setAttribute("aria-pressed","true"); fn&&fn(x.dataset.v); })); }
@@ -860,11 +820,6 @@ form("correo").addEventListener("submit",e=>{ e.preventDefault(); const m=$("fMa
 /* con «ya se usó», Entrar es el botón y Validar deja de ser lo verde */
 function codUsado(si){ $("bCodEntrar").hidden=!si; $("bVal").className=si?"btn sec":"btn"; }
 $("bCodEntrar").addEventListener("click",()=>{ codUsado(false); $("eCod").textContent=""; caduco(false); ver("entrar"); });
-/* el recuadro de la etapa: UN solo elemento, en el home. El alta lo toma prestado y lo devuelve. */
-const etapaBox=$("etapa"), etapaMarca=document.createComment("aquí vive el recuadro de la etapa"); etapaBox.before(etapaMarca);
-function etapaA(enFlujo){ if(enFlujo) pasos.find(p=>p.dataset.paso==="etapa").prepend(etapaBox); else if(etapaBox.previousSibling!==etapaMarca) etapaMarca.after(etapaBox); }
-/* el recuadro de la etapa, encima de la pantalla donde estaba; «Atrás» regresa */
-fl.querySelectorAll("[data-etapa]").forEach(a=>a.addEventListener("click",e=>{ e.preventDefault(); ver("etapa"); }));
 /* volver a entrar: el bot manda un código de 6 dígitos al Telegram ligado a la cuenta */
 form("entrar").addEventListener("submit",e=>{ e.preventDefault(); const m=$("fEnMail"), v=m.value.trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ m.setAttribute("aria-invalid","true"); $("eEnMail").textContent="Escribe un correo completo, como nombre@correo.com."; return; }
@@ -917,8 +872,7 @@ form("setup").addEventListener("submit",e=>{ e.preventDefault(); S.reloj=$("fRel
   if(p0&&(!p||p.mal)){ $("fPulso").setAttribute("aria-invalid","true"); $("eSet").textContent=p&&p.mal?p.n+" no parece el pulso de una corrida. Revísalo o déjalo en blanco.":"Escribe un solo número en tu pulso, sin letras. Si no lo sabes, déjalo en blanco."; $("fPulso").focus(); return; }
   if(S.km&&!/^\d{1,5}$/.test(S.km)){ $("eSet").textContent="Los km van solo con números, como 300. Si no sabes, déjalo en blanco."; return; }
   ocupado(e.target.querySelector("button.btn"),async()=>{ const r=await api("POST","/api/setup",{reloj:S.reloj,ritmo:S.ritmo,pulso_suave:p?p.n:null,tenis:S.tenis,km:S.km?+S.km:null});
-    if(!r.ok){ $("eSet").textContent=r.mensaje; return; } $("eSet").textContent=""; S.pulso=p?String(p.n):""; ver("eval"); }); });
-form("eval").addEventListener("submit",e=>{ e.preventDefault(); ver("entreno"); });
+    if(!r.ok){ $("eSet").textContent=r.mensaje; return; } $("eSet").textContent=""; S.pulso=p?String(p.n):""; S.sobreTi=true; ver("entreno"); }); });
 sel("sObj",v=>S.obj=v);
 sel("sPlan",v=>{ S.plan=v; $("eEnt").textContent=""; $("cPlan").hidden=v!=="si"; $("nPlan").hidden=v!=="no"; });
 form("entreno").addEventListener("submit",e=>{ e.preventDefault(); if(!S.obj||!S.plan){ $("eEnt").textContent="Elige un objetivo y dime si tienes plan. \"No sé todavía\" también vale."; return; } $("eEnt").textContent=""; $("fPlan").removeAttribute("aria-invalid");
@@ -1062,7 +1016,7 @@ const salto_=k=>{ try{ return sessionStorage.getItem("rc_salto_"+k)==="1"; }catc
 function siguiente(){ if(!tok.get()) return "codigo";
   if(S.telegramAbierto&&!S.telegram) return "telegram";
   if(S.garminAbierto&&!S.garmin&&!salto_("Gar")) return "conGarmin";
-  if(!(S.obj&&S.plan)) return "setup";
+  if(!(S.obj&&S.plan)) return S.sobreTi?"entreno":"setup"; /* si ya guardó «Sobre ti», sigue en «Entrenamiento» */
   if(!S.historial&&!esTelefono()&&!salto_("His")) return "historial";
   return null; }
 const sigue=()=>siguiente()||"fin";
@@ -1075,7 +1029,7 @@ function pintaHistorial(){ $("hErr").textContent=""; $("hAyudaTxt").hidden=true;
   /* «Escríbeme por Telegram» solo sirve con el chat conectado; si no, la otra frase */
   const tel=S.bot&&S.telegram?"https://t.me/"+S.bot:""; $("hAyudaTel").hidden=!tel; $("hAyudaTelSin").hidden=!!tel; if(tel) $("hAyudaTel").href=tel;
   if(S.historial){ $("hC1").textContent="Listo. "+S.historial.entrenamientos+" entrenamientos desde el "+S.historial.desde_texto+"."; $("hC2").textContent=S.historial.grupos;
-    /* la lectura sale cuando la cuenta tiene Garmin, Telegram e historial (paso 1); antes no hay por dónde mandarla */
+    /* la lectura sale cuando la cuenta tiene Garmin, Telegram e historial; antes no hay por dónde mandarla */
     const r=S.req||{}, falta=[!r.garmin&&"tu Garmin",!r.telegram&&"tu Telegram"].filter(Boolean);
     const gCerrado=!r.garmin&&!S.garminAbierto, conectar=falta.filter(x=>!(gCerrado&&x==="tu Garmin"));
     $("hC3").textContent=gCerrado?"Te mando por Telegram la lectura de tus últimos meses cuando abra la conexión con Garmin y la hagas"+(conectar.length?", y conectes "+conectar.join(" y "):"")+". Lo haces desde tu perfil."
@@ -1116,7 +1070,7 @@ $("hSuelta").addEventListener("drop",e=>subirHistorial(e.dataTransfer&&e.dataTra
 /* el texto del setup cambia cuando ya tengo el historial */
 function pintaSetup(){ $("sGarOk").hidden=!S.garminRecien; S.garminRecien=false; }
 $("bHis").addEventListener("click",()=>ver("historial"));
-const TIPO_MSG={lectura_inicial:"Tu lectura inicial",lectura_titular:"Tu lectura inicial",lectura_tarjeta:"Tu lectura inicial",recibo:"Tu entrenamiento",historial_pendiente:"El aviso de tu historial",lectura_semana:"Tu semana"};
+const TIPO_MSG={lectura_inicial:"Tu lectura inicial",lectura_titular:"Tu lectura inicial",lectura_tarjeta:"Tu lectura inicial",recibo:"Tu entrenamiento",historial_pendiente:"El aviso de tu historial",lectura_semana:"Tu semana",resumen_noche:"Tu día"};
 function fechaCorta(iso){ try{ const d=new Date(iso); return d.getDate()+" de "+MESES[d.getMonth()]+", "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }catch(e){ return ""; } }
 function pintaHistorialYMensajes(hay,faltaTel,hayLink){
   $("eHisK").textContent=hay&&!S.historial?"Historial falta":"Historial"; $("eHisK").classList.toggle("falta",!!(hay&&!S.historial));
