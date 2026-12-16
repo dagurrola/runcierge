@@ -1,15 +1,4 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
-/* el circuito de la portada */
-.cir{display:grid;gap:1rem;margin:1.6rem 0 .8rem;align-items:center}
-.cir > *{min-width:0}
-.cir .nota{margin-top:.8rem;max-width:32rem;text-wrap:balance}
-.cir-svg{display:block;width:100%;height:auto}
-.cir-n{font-size:13.4px}
-.cir-r{font-size:30px;font-weight:700;letter-spacing:-.02em}
-@media (min-width:761px){
-  .cir{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);margin-block:2.2rem 1.6rem}
-  .cir-n{font-size:11.5px} .cir-r{font-size:32px}
-}
 /* perfil: cambiar lo que anotó dentro de su tarjeta */
 .est form{display:grid;gap:.6rem}
 .est form .nota{margin:0}
@@ -362,6 +351,40 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
   56%{opacity:1;transform:none;clip-path:inset(0 0 calc(100% - var(--cab,3.2rem)) 0 round 16px);animation-timing-function:cubic-bezier(.45,0,.2,1)}
   100%{opacity:1;transform:none;clip-path:inset(0 round 16px)}
 }
+/* el mensaje de la portada */
+.portada .in{gap:.85rem;padding-block:clamp(1.3rem,4vh,4.5rem) clamp(3rem,8vh,5rem)}
+.rec{margin:.5rem 0 0;display:grid;gap:.7rem;min-width:0}
+.rec h2{font-size:1.3rem;letter-spacing:-.02em}
+.rec .msg{max-width:none;padding-bottom:1rem}
+.rec .msg p{font-size:1rem;line-height:1.42}
+.rec .msg p b{display:block;font-size:1.42rem;line-height:1.2;letter-spacing:-.02em;margin-bottom:.4rem;text-wrap:balance}
+.rec .msg mark{color:inherit;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(transparent 62%,#A9E68D 62%,#A9E68D 94%,transparent 94%)}
+.rec .msg p.reloj{font-size:.84rem;color:var(--msg-d);line-height:1.5;border-top:1px solid #D9DED6;padding-top:.6rem;margin-top:.7rem}
+.rec-mapa{background:var(--card);border:1px solid var(--borde);border-radius:14px;overflow:hidden;background-image:radial-gradient(rgba(238,240,236,.11) 1px,transparent 1.2px);background-size:20px 20px}
+.rec-svg{display:block;width:100%;height:auto}
+.rec-todo{stroke:#7C857C;stroke-width:2} .rec-luz{stroke:var(--lima);stroke-width:5;stroke-dasharray:1} .rec-pto{fill:var(--card);stroke:var(--lima);stroke-width:3}
+.rec-halo{stroke:var(--lima);stroke-width:13;stroke-opacity:.2}
+.rec-et{font:700 14px var(--sans);fill:var(--texto)} .rec-mas{fill:var(--lima)}
+.rec .nota{font-size:.9rem} .rec .acciones{gap:.4rem 1.3rem;margin:.1rem 0 .3rem}
+.portada .in > .acciones{margin-top:.1rem}
+@media (max-width:899px){ .rec .msg{padding-top:.8rem} .rec .msg .hd{margin-bottom:.45rem} .rec .msg p b{font-size:1.34rem} .rec h2{font-size:1.25rem;line-height:1.15} }
+@media (min-width:900px){
+  .portada .in{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);grid-template-rows:1fr auto auto 1.25fr;column-gap:clamp(2rem,5vw,4rem)}
+  .portada h1{font-size:clamp(3.2rem,5.6vw,4.4rem);align-self:end} .portada h1,.portada .hs,.portada .in > .acciones{grid-column:1}
+  .portada .in > .acciones{align-self:start}
+  .rec{grid-column:2;grid-row:1/-1;margin:0;align-self:center}
+  .rec .msg p b{font-size:1.6rem}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  .rec .msg{animation:recMsg .5s cubic-bezier(.2,.8,.3,1) .45s backwards}
+  .rec-luz{animation:recLuz .9s cubic-bezier(.45,0,.2,1) 1.1s backwards}
+  .rec-halo{animation:recVe .5s ease 1.8s backwards}
+}
+@keyframes recMsg{from{opacity:0;transform:translateY(-14px) scale(.98)}}
+@keyframes recLuz{from{stroke-dashoffset:1}}
+@keyframes recVe{from{opacity:0}}
+.hs .hoy::before{background:var(--dim);width:.36rem;height:.36rem;top:.62em}
+.hs li:only-child{padding-left:0} .hs li:only-child::before{content:none}
 </style>
 
 <header class="in arriba">
@@ -369,34 +392,32 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
   <nav class="nav" aria-label="Principal"><button class="inv" type="button" data-abre="estado" data-entrar>Entrar</button></nav>
 </header>
 
-<!-- Home. Los mensajes de ejemplo los arma el servicio con números inventados. -->
+<!-- Home -->
 <main>
 <section class="portada" id="inicio">
   <div class="in">
     <h1>Tú solo preocúpate por correr.</h1>
-    <ul class="hs"><li class="hoy">Runcierge lee cada uno de tus entrenamientos. Al terminar cada actividad, te escribe qué hiciste, con tus datos.</li></ul>
-    <div class="acciones"><button class="btn" type="button" data-abre="codigo">Tengo código</button><a class="btn sec" href="#cierre">Quiero ser de los primeros</a><a class="liga" href="#tu">Pruébalo ↓</a></div>
-<figure class="cir" id="circuito">
-<svg class="cir-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 12 360 230" role="img" aria-labelledby="cirAlt" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif">
-  <title id="cirAlt">Un circuito inventado de 9.20 km con forma de ocho. La primera mitad, en blanco, va a 6:12 por km; la segunda, en verde, a 5:48 por km.</title>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
-    <path stroke="#EEF0EC" d="M203.0 139.0L193.5 128.5Q184.0 118.0 182.8 103.0L181.2 81.0Q180.0 66.0 166.4 59.7L163.6 58.3Q150.0 52.0 145.5 38.0L145.5 38.0Q141.0 24.0 126.0 25.2L79.0 28.8Q64.0 30.0 58.0 42.0L58.0 42.0Q52.0 54.0 38.2 59.9L37.8 60.1Q24.0 66.0 22.6 80.9L18.4 125.1Q17.0 140.0 25.0 151.0L25.0 151.0Q33.0 162.0 30.9 176.8L29.1 189.2Q27.0 204.0 40.1 211.3L58.9 221.7Q72.0 229.0 85.9 223.4L98.1 218.6Q112.0 213.0 126.3 217.6L137.7 221.4Q152.0 226.0 162.2 215.0L169.8 207.0Q180.0 196.0 178.5 181.1L178.5 180.9Q177.0 166.0 187.4 155.2L203.0 139.0"/>
-    <path stroke="#7FD858" d="M203.0 139.0L213.9 127.1Q224.0 116.0 223.3 101.0L222.7 89.0Q222.0 74.0 235.0 68.0L235.0 68.0Q248.0 62.0 253.9 48.2L254.1 47.8Q260.0 34.0 275.0 35.0L303.0 37.0Q318.0 38.0 327.5 49.6L334.5 58.4Q344.0 70.0 340.9 84.7L338.1 97.3Q335.0 112.0 339.5 126.3L342.5 135.7Q347.0 150.0 344.2 164.7L339.8 188.3Q337.0 203.0 322.6 207.3L304.4 212.7Q290.0 217.0 282.0 208.5L282.0 208.5Q274.0 200.0 259.3 202.9L252.7 204.1Q238.0 207.0 232.7 193.0L229.3 184.0Q224.0 170.0 216.5 158.0L209.0 146.0"/>
+    <ul class="hs"><li class="hoy">Runcierge lee cada uno de tus entrenamientos.</li></ul>
+    <div class="acciones"><a class="btn" href="#cierre">Quiero ser de los primeros</a></div>
+<figure class="rec" id="recorrido">
+<h2>Terminas de correr y te llega esto, sin pedirlo.</h2>
+<article class="msg" aria-label="Ejemplo de mensaje, con una corrida real"><div class="hd"><i>R</i>Runcierge<span>corrida real</span></div><p><b>Es <mark>lo más largo</mark> que has corrido fuera de montaña en los tres meses que tengo de ti.</b> La anterior duró 75 min.</p><p class="reloj">90 min · 13.98 km · 6:27 por km · pulso 128 · 60 m de subida</p></article>
+<div class="acciones"><button class="btn sec" type="button" data-abre="codigo">Tengo código</button><a class="liga" href="#tu">Pruébalo ↓</a></div>
+<p class="nota">Te llega el mensaje, no el dibujo: Runcierge no guarda por dónde corres. Parte de una corrida real, dibujada con permiso de quien la corrió.</p>
+<div class="rec-mapa">
+<svg class="rec-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 174" role="img" aria-labelledby="recAlt">
+  <title id="recAlt">Parte del recorrido de una corrida real, sin mapa. Está marcado del minuto 75 en adelante: 15 minutos más de lo que duró la anterior.</title>
+  <defs><radialGradient id="recG0"><stop stop-opacity=".45"/><stop offset="1" stop-opacity="0"/></radialGradient><radialGradient id="recG1"><stop offset=".5"/><stop offset="1" stop-opacity="0"/></radialGradient><mask id="recM" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="174"><rect width="360" height="174" fill="#fff"/><circle cx="-2.2" cy="22.0" r="150" fill="url(#recG0)"/><circle cx="342.0" cy="139.3" r="22" fill="url(#recG1)"/></mask></defs>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#recM)">
+    <path class="rec-todo" d="M-2.2 22.0L-2.7 25.3L25.4 31.0L33.1 33.2L34.3 35.4L52.5 38.3L53.2 40.2L51.4 49.5L51.9 53.1L128.5 69.0L153.4 78.7L220.8 94.9"/>
+    <path class="rec-halo" d="M220.8 94.9L267.7 106.2L294.5 109.8L300.6 114.4L316.6 119.3L316.5 122.5L310.3 131.7L297.1 128.7L294.0 135.1L289.2 133.6L287.5 134.2L283.6 149.5L294.8 152.9L299.2 147.4L299.5 144.9L303.4 143.6L306.2 145.5L312.8 146.4L329.0 155.9L331.5 156.1L332.6 155.4L334.8 147.4L342.0 139.3"/>
+    <path class="rec-luz" pathLength="1" d="M220.8 94.9L267.7 106.2L294.5 109.8L300.6 114.4L316.6 119.3L316.5 122.5L310.3 131.7L297.1 128.7L294.0 135.1L289.2 133.6L287.5 134.2L283.6 149.5L294.8 152.9L299.2 147.4L299.5 144.9L303.4 143.6L306.2 145.5L312.8 146.4L329.0 155.9L331.5 156.1L332.6 155.4L334.8 147.4L342.0 139.3"/>
   </g>
-  <path d="M147.7 32.3L140.2 36.1M31.5 58.6L35.9 65.8M25.9 181.7L34.3 182.8M126.9 222.3L129.5 214.3M263.8 41.7L259.2 34.7M333.9 97.1L342.1 98.7M317.2 204.5L319.6 212.6M225.5 165.2L218.0 169.1" stroke="#0F1210" stroke-width="2"/>
-  <circle cx="203" cy="139" r="7.5" fill="#0F1210" stroke="#EEF0EC" stroke-width="3"/>
-  <g text-anchor="middle" aria-hidden="true">
-    <text x="101" y="112" class="cir-n" fill="#9AA39A">Primera mitad</text>
-    <text x="101" y="143" class="cir-r" fill="#EEF0EC">6:12</text>
-    <text x="101" y="162" class="cir-n" fill="#9AA39A">por km</text>
-    <text x="280" y="112" class="cir-n" fill="#9AA39A">Segunda mitad</text>
-    <text x="280" y="143" class="cir-r" fill="#7FD858">5:48</text>
-    <text x="280" y="162" class="cir-n" fill="#9AA39A">por km</text>
-  </g>
+  <circle class="rec-pto" cx="220.8" cy="94.9" r="5"/>
+  <text class="rec-et" text-anchor="end" x="218.8" y="121.9">Minuto 75: hasta aquí</text>
+  <text class="rec-et" text-anchor="end" x="218.8" y="138.9">duró la anterior</text>
+  <text class="rec-et rec-mas" x="236.8" y="80.9">15 min más</text>
 </svg>
-<div>
-<article class="msg" aria-label="Mensaje de ejemplo, corrida inventada"><div class="hd"><i>R</i>Runcierge<span>corrida inventada</span></div><p>La segunda mitad fue más rápida: 5:48 por km, contra 6:12 la primera. Al empezar ibas por debajo de lo que podías sostener.</p><p>55 min · 9.20 km · 6:01 por km · pulso 148 · 27 m de subida</p></article>
-<p class="nota">Te llega el mensaje, sin mapa: Runcierge no guarda por dónde corres.</p>
 </div>
 </figure>
   </div>
@@ -432,7 +453,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
   <div class="in">
     <h3 class="pos"><b>03</b>Memoria activa</h3>
     <ul class="hs"><li class="hoy">Lee tus entrenamientos y registra tus datos: así te compara contra ti mismo.</li></ul>
-    <article class="msg" aria-label="Mensaje de ejemplo, números inventados"><div class="hd"><i>R</i>Runcierge<span>ejemplo, números inventados</span></div><p>Es lo más largo que has corrido fuera de montaña en los tres meses que tengo de ti. La anterior duró 75 min.</p><p>95 min · 13.30 km · 7:08 por km · pulso 150 · 60 m de subida</p></article>
+    <article class="msg" aria-label="Mensaje de ejemplo, números inventados"><div class="hd"><i>R</i>Runcierge<span>ejemplo, números inventados</span></div><p>Ya tienes completa tu semana típica: llevas 3 h 55 min y la típica es de 3 h 30 min.</p><p>62 min · 9.00 km · 6:53 por km · pulso 147 · 35 m de subida</p></article>
   </div>
 </section>
 
@@ -481,7 +502,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 <section class="bloque" id="garmin">
   <div class="in">
     <h3 class="pos"><b>05</b>Acceso a tu Garmin</h3>
-    <ul class="hs"><li class="hoy">Lee tus actividades por la conexión oficial de Garmin. Tu contraseña la escribes en Garmin, nunca aquí.</li></ul>
+    <ul class="hs"><li class="hoy">Lee tus actividades por la conexión oficial de Garmin.</li><li class="hoy">Tu contraseña la escribes en Garmin, nunca aquí.</li></ul>
   </div>
 </section>
 
