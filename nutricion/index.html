@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fueling Coach — Runcierge</title>
+<title>Nutrición ideal — Runcierge</title>
 <style>
   :root {
     --bg: #0f1210;
@@ -228,7 +228,7 @@
     border-radius: 8px;
     margin-left: 6px;
   }
-  /* Sodio por porción (R-46) — dato del catálogo, no un objetivo prescrito. */
+  /* Sodio por porción — dato del catálogo, no un objetivo prescrito. */
   .producto .na {
     display: inline-block;
     font-size: 11px;
@@ -408,10 +408,12 @@
   }
   .waitlist-form {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
   }
-  .waitlist-form input[type="email"] {
-    flex: 1;
+  .waitlist-form input {
+    flex: 1 1 150px;
+    min-width: 0;
     background: #0d100e;
     border: 1px solid var(--border);
     color: var(--text);
@@ -419,7 +421,7 @@
     border-radius: 10px;
     font-size: 14px;
   }
-  .waitlist-form input[type="email"]:focus {
+  .waitlist-form input:focus {
     outline: none;
     border-color: var(--accent-dim);
   }
@@ -428,6 +430,7 @@
     color: #0f1210;
     border: none;
     padding: 0 18px;
+    min-height: 44px;
     border-radius: 10px;
     font-size: 14px;
     font-weight: 700;
@@ -444,13 +447,17 @@
   .cta-msg.show { display: block; }
   .cta-msg.ok { color: var(--accent); }
   .cta-msg.err { color: var(--warn); }
+  @media (max-width: 420px) {
+    .seg-btn { min-width: 0; padding-left: 4px; padding-right: 4px; }
+    .producto .carbs { white-space: normal; text-align: right; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header>
-    <div class="kicker">Runcierge · Fueling Coach</div>
+    <div class="kicker">Runcierge · Nutrición ideal</div>
     <h1>¿Qué llevar en la sesión de mañana?</h1>
     <p>Carbohidratos, líquido y qué producto usar — calculado, no adivinado.</p>
   </header>
@@ -573,12 +580,12 @@
     <p class="nota-sodio" id="notaSodio"></p>
 
     <div class="cta-waitlist">
-      <p class="cta-copy">Runcierge calcula esto solo, cada noche, con tus datos de Garmin — sin que abras nada.</p>
+      <p class="cta-copy">Lo que sigue en Runcierge: qué comer, con tus datos de Garmin, sin que abras nada.</p>
       <form class="waitlist-form" id="waitlistForm">
         <input type="text" inputmode="email" id="waitlistEmail" placeholder="tu@email.com" autocomplete="email">
         <button type="submit" class="cta-btn" id="waitlistBtn">Quiero probarlo</button>
       </form>
-      <p class="cta-msg ok" id="waitlistOk">Listo — te avisamos apenas abramos la waitlist.</p>
+      <p class="cta-msg ok" id="waitlistOk">Recibido. Tu correo quedó en la lista. Los códigos se mandan a mano y todavía no hay fecha.</p>
       <p class="cta-msg err" id="waitlistErr"></p>
     </div>
 
@@ -597,22 +604,22 @@
 
     <div class="disclaimer">
       Guía general de fueling, no consejo médico ni nutricional individualizado.
-      Cifras de gramos por producto son de research de mercado — verifica el empaque real antes de comprar.
+      Cifras de gramos por producto son de research de mercado — verifica el empaque real antes de comprar.<br>Medimos cuánto se usa esta página, sin tu nombre ni tu correo. <a href="../privacidad.html" target="_blank" rel="noopener" style="color:inherit">Aviso de privacidad</a>.
     </div>
   </div>
 
 </div>
 
 <script>
-// ── Analytics + waitlist (R-43) — Formspree, mismo patrón trail-mvp ──
-// WAITLIST_ENDPOINT: form propio de Fueling Coach. ANALYTICS_ENDPOINT: form
+// ── Uso: Formspree ── ANALYTICS_ENDPOINT: form
 // compartido "Runcierge - Analytics" — cada evento ya trae "widget"/"origen"
 // para distinguir de qué widget vino (fueling-coach hoy, shoe-coach después).
-const WAITLIST_ENDPOINT  = "https://formspree.io/f/xgogzlva";
+// El correo va a nuestra lista de espera, la misma del home. A Formspree solo va el uso, sin el correo.
+const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? (new URLSearchParams(location.search).get("api") || "http://127.0.0.1:8031") : "https://api.runcierge.me";
 const ANALYTICS_ENDPOINT = "https://formspree.io/f/xeeyzloo";
 
 // Analítica mínima, fire-and-forget: nunca debe romper el widget si falla o si
-// Daniel no ha configurado el endpoint todavía (placeholder → fetch falla, se traga).
+// el endpoint no contesta.
 function trackEvent(evento, extra) {
   fetch(ANALYTICS_ENDPOINT, {
     method: "POST",
@@ -622,7 +629,7 @@ function trackEvent(evento, extra) {
   }).catch(() => {});
 }
 
-// ── Datos — portados literal de dacoach_fuel.py + fueling_catalog.json ──
+// ── Datos — copiados del motor de nutrición y su catálogo ──
 // (methodology.md §10, Scout Echo-trail rondas 1-3 + research Cowork 1 jul 2026)
 // Alcance v1: solo banda por DURACIÓN. Ajustes por D+/clima existen en la
 // metodología pero no se aplican aquí — requieren datos que este widget no pide,
@@ -646,8 +653,8 @@ function bandaPara(duracionMin) {
   return { carbsStd: ultima[1], carbsFat: ultima[2], liquido: ultima[3], toma: ultima[4] };
 }
 
-// Catálogo — GENERADO por generar_catalogo_fueling.py, no editar a mano (R-43).
-// Los números (carbs_g) se derivan de dacoach/fueling_catalog.json — única fuente de
+// Catálogo — GENERADO por generar_catalogo_fueling.py, no editar a mano.
+// Los números (carbs_g) se derivan del catálogo — única fuente de
 // verdad para las cifras. La curación (grupo/porque/limpieza/unidad de despliegue)
 // vive en CURATION dentro del generador; para cambiar un producto o agregar uno nuevo,
 // edita el generador y vuelve a correrlo — no este bloque.
@@ -785,7 +792,7 @@ function calcular() {
   const liqTot   = [r(liq[0]*horas), r(liq[1]*horas)];
   const medio = (carbsTot[0] + carbsTot[1]) / 2;
 
-  // Sodio (R-46): 300–600 mg/h es el rango de ACSM para ejercicio prolongado
+  // Sodio: 300–600 mg/h es el rango de ACSM para ejercicio prolongado
   // (Veniamakis et al. 2022, PMC8955583) — NO escalamos por calor/D+ porque esa
   // fuente no da un factor numérico para eso (a diferencia del líquido, donde
   // Sims sí lo da); inventar un multiplicador aquí sería el mismo trap que v1
@@ -815,7 +822,7 @@ function calcular() {
     ? `<b>Primera toma:</b> ${toma}${fatAdapted ? " — coincide con tu práctica de salir en ayunas y fuelear cuando el cuerpo lo pide" : ""}.`
     : "";
 
-  // R-44: NO hay banda distinta por nivel de experiencia en la fuente (Jeukendrup
+  // NO hay banda distinta por nivel de experiencia en la fuente (Jeukendrup
   // 2014 / ACSM confirmado — no separan "principiante" de "avanzado" con cifras).
   // Lo que SÍ es real y sourced: un solo tipo de carbohidrato (mono-transportador,
   // ej. solo maltodextrina) tiene techo de absorción ~60g/h — pasar de eso exige
@@ -843,9 +850,9 @@ function calcular() {
   // Abanico de opciones — el número manda, el producto es elección de quien lo lee.
   // Cada opción muestra cuántas porciones = tu total de carbs. Agrupadas por grupo,
   // ordenadas por limpieza (perfil más limpio primero) dentro del grupo.
-  // R-45: total-ancla arriba (no enterrado en texto chico) + selector clicable con
+  // Total-ancla arriba (no enterrado en texto chico) + selector clicable con
   // contador en vivo — resuelve la confusión "se ve como buffet, sumo todo" sin
-  // dejar editar cantidades (v1 deliberadamente mínima, twin P014).
+  // dejar editar cantidades (versión deliberadamente mínima).
   carbsBandaActual = carbsTot;
   document.getElementById("totalAnchorNum").textContent = `${carbsTot[0]}–${carbsTot[1]} g de carbo`;
   document.getElementById("totalAnchorTxt").innerHTML =
@@ -881,7 +888,7 @@ function calcular() {
     html += `<div class="grupo-lbl">${g}</div>`;
     html += items.map((p, i) => {
       const u = unidadesTexto(p);
-      // Sodio (R-46): dato del catálogo, nunca inventado. "sin dato" cuando la
+      // Sodio: dato del catálogo, nunca inventado. "sin dato" cuando la
       // fuente no lo confirma; el título conserva el matiz completo (varía por
       // sabor / por SKU) para no perder precisión al acortar la cifra.
       const naTxt = p.sodio ? `${p.sodio} Na` : `sin dato de Na`;
@@ -899,7 +906,7 @@ function calcular() {
   }
   document.getElementById("opciones").innerHTML = html;
 
-  // Nota de sodio (R-46) — el número de arriba (300-600mg/h, ACSM) es rango
+  // Nota de sodio — el número de arriba (300-600mg/h, ACSM) es rango
   // poblacional, no ajustado por calor/sudoración individual (esa fuente no da
   // un factor — inventar uno sería el mismo trap que v1 evitó con D+/clima).
   // Evidencia de que las CÁPSULAS de sal específicamente mejoren rendimiento es
@@ -918,10 +925,10 @@ function calcular() {
   trackEvent("widget_completado", { nivel: NIVEL, tipo: TIPO, duracion_min: duracion, banda: "con_fueling" });
 }
 
-// R-45 / twin P014: selector clicable con contador en vivo, sin edición de
+// Selector clicable con contador en vivo, sin edición de
 // cantidades (v1 deliberadamente mínima) — cada clic suma UNA porción del
 // producto al plan; "reiniciar" borra todo. Sin esto el abanico se lee como
-// buffet acumulativo en vez de alternativas (confirmado por Daniel probando
+// buffet acumulativo en vez de alternativas (visto al probar
 // el widget real).
 let carbsBandaActual = [0, 0];
 
@@ -970,7 +977,7 @@ document.getElementById("resetSeleccion").addEventListener("click", function () 
   actualizarProgreso();
 });
 
-// CTA→waitlist (R-43): envía el email a Formspree + registra el clic en analytics
+// CTA→waitlist: manda el correo a /api/waitlist + registra el clic, sin el correo, en analytics
 // (nivel/tipo de la última sesión calculada — señal de qué perfil convierte).
 document.getElementById("waitlistForm").addEventListener("submit", function (ev) {
   ev.preventDefault();
@@ -994,13 +1001,13 @@ document.getElementById("waitlistForm").addEventListener("submit", function (ev)
   btn.disabled = true;
   trackEvent("cta_click", { nivel: NIVEL, tipo: TIPO });
 
-  fetch(WAITLIST_ENDPOINT, {
+  fetch(API + "/api/waitlist", {
     method: "POST",
-    headers: { "Content-Type": "application/json", "Accept": "application/json" },
-    body: JSON.stringify({ email, origen: "fueling-coach", nivel: NIVEL, tipo: TIPO }),
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, origen: "nutricion" }),
   })
     .then(res => {
-      if (!res.ok) throw new Error("formspree error");
+      if (!res.ok) throw new Error("lista");
       okMsg.classList.add("show");
       ev.target.reset();
     })

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tu equipo ideal — Shoe Coach</title>
+<title>Tu equipo ideal — Tenis ideal</title>
 <style>
 :root{
 --bg:#0f1210;--card:#171b18;--border:#2a2f2b;--text:#eef0ec;--text-dim:#9aa39a;
@@ -146,7 +146,7 @@ if (!data) {
     // Nota: el score_rr (0-100) del catálogo NO se muestra — solo 44/55 zapatos
     // lo tienen (RunRepeat no publica review de laboratorio para todos los
     // modelos), y mostrarlo en unos sí y otros no leía como inconsistencia,
-    // no como transparencia (decisión Daniel 2026-07-31). review_source
+    // no como transparencia. review_source
     // (rrSource, abajo) sigue declarando la fuente de los demás datos técnicos.
     function rrSpecs(z) {
         if (!z.peso_g && !z.drop_rr && !z.stack_heel) return '';
@@ -187,9 +187,9 @@ if (!data) {
     }
 
     // ESTRUCTURA canonica del subhead — generada al render desde atributos objetivos del zapato.
-    // Fuente unica de verdad: cualquier zapato (actual o futuro que agregue ECHO) obtiene un subhead
+    // Fuente unica de verdad: cualquier zapato (actual o futuro) obtiene un subhead
     // consistente y sin asumir persona, POR CONSTRUCCION. No se lee el campo z.subhead almacenado.
-    // Decision Daniel (twin P003, 2026-07-14): mecanismo determinista que se mantiene solo, no guia editorial.
+    // Mecanismo determinista que se mantiene solo, no guia editorial.
     const ROL_FRASE = {
         ligero:'El más ligero', 'protección':'El de mayor protección', 'transición':'El puente ideal',
         versátil:'El más versátil', agarre:'El de mayor agarre', 'técnico':'El más técnico',
@@ -364,7 +364,7 @@ if (!data) {
             lines.push('');
         });
         lines.push('---');
-        lines.push('Generado con Trail Shoe Coach \u{1F33F}');
+        lines.push('Generado con Tenis ideal \u{1F33F}');
         return lines.join('\n');
     }
 
