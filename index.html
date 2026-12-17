@@ -1508,7 +1508,7 @@ function hMuestra(cual){ ["hA","hC","hD"].forEach(id=>$(id).hidden=id!==cual); }
 function pintaHistorial(){ $("hErr").textContent=""; $("hAyudaTxt").hidden=true; $("hAyuda").setAttribute("aria-expanded","false");
   /* «Escríbeme por Telegram» solo sirve con el chat conectado; si no, la otra frase */
   const tel=S.bot&&S.telegram?"https://t.me/"+S.bot:""; $("hAyudaTel").hidden=!tel; $("hAyudaTelSin").hidden=!!tel; if(tel) $("hAyudaTel").href=tel;
-  if(S.historial){ $("hC1").textContent="Listo. "+S.historial.entrenamientos+" entrenamientos desde el "+S.historial.desde_texto+"."; $("hC2").textContent=S.historial.grupos;
+  if(S.historial){ $("hC1").textContent="Listo. "+S.historial.entrenamientos+" entrenamientos de tu Garmin desde el "+S.historial.desde_texto+"."; $("hC2").textContent=S.historial.grupos;
     /* la lectura sale cuando la cuenta tiene Garmin, Telegram e historial; antes no hay por dónde mandarla */
     const r=S.req||{}, falta=[!r.garmin&&"tu Garmin",!r.telegram&&"tu Telegram"].filter(Boolean);
     const gCerrado=!r.garmin&&!S.garminAbierto, conectar=falta.filter(x=>!(gCerrado&&x==="tu Garmin"));
@@ -1553,8 +1553,8 @@ $("bHis").addEventListener("click",()=>ver("historial"));
 const TIPO_MSG={lectura_inicial:"Tu lectura inicial",lectura_titular:"Tu lectura inicial",lectura_tarjeta:"Tu lectura inicial",recibo:"Tu entrenamiento",historial_pendiente:"El aviso de tu historial",lectura_semana:"Tu semana",resumen_noche:"Tu plan"};
 function fechaCorta(iso){ try{ const d=new Date(iso); return d.getDate()+" de "+MESES[d.getMonth()]+", "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }catch(e){ return ""; } }
 function pintaHistorialYMensajes(hay,faltaTel,hayLink){
-  $("eHisK").textContent=hay&&!S.historial?"Historial falta":"Historial"; $("eHisK").classList.toggle("falta",!!(hay&&!S.historial));
-  const mar=hay&&S.marca; $("eMar").hidden=!mar; if(mar){ $("eMarV").textContent=S.marca.duracion; $("eMarS").textContent="Semana del "+S.marca.fecha+"."; }
+  $("eHisK").textContent=hay&&!S.historial?"Historial falta":"Historial de Garmin"; $("eHisK").classList.toggle("falta",!!(hay&&!S.historial));
+  const mar=hay&&S.marca; $("eMar").hidden=!mar; if(mar){ $("eMarV").textContent=S.marca.duracion; $("eMarS").textContent="Garmin · Semana del "+S.marca.fecha+"."; }
   $("eHis").textContent=!hay?"[historial]":S.historial?S.historial.entrenamientos+" entrenamientos":"Sin traer";
   $("eHisS").textContent=hay&&S.historial?"Desde el "+S.historial.desde_texto+".":"";
   $("bHis").hidden=!hay||!!S.historial;
