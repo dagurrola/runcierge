@@ -32,6 +32,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.06;text-wrap:balan
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--lima);outline-offset:3px;border-radius:4px}
+[data-paso="estado"]:focus{outline:0}
 .in{width:100%;max-width:1040px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
 .ceja{font-size:.75rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--lima)}
 .hora{font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;color:var(--dim)}
@@ -1262,7 +1263,8 @@ async function cargar(){ if(!tok.get()) return false; const r=await api("GET","/
   $("fReloj").value=S.reloj; $("fRitmo").value=S.ritmo; $("fPulso").value=S.pulso; $("fTenis").value=S.tenis; $("fKm").value=S.km; $("fPlan").value=S.planTxt; return true; }
 function ver(nombre,push=true){ const cur=pasos.find(p=>!p.hidden); if(push&&cur&&cur.dataset.paso!==nombre) hist.push(cur.dataset.paso);
   pasos.forEach(p=>p.hidden=p.dataset.paso!==nombre); bar.parentElement.style.visibility=/^(entrar|estado$)/.test(nombre)||(nombre==="plan"&&!PLAN.esAlta())?"hidden":""; /* el perfil no es un paso del alta */ bar.style.width=Math.round((nombre==="plan"?orden.indexOf("entreno")+1.5:orden.indexOf(nombre)+1)/orden.length*100)+"%"; fl.scrollTop=0;
-  const f=pasos.find(p=>p.dataset.paso===nombre).querySelector("input,button.btn"); if(f&&nombre!=="plan") setTimeout(()=>f.focus({preventScroll:true}),30);
+  /* en el perfil el foco va al panel y no a un botón: el primero puede ser «Acepto», y un permiso no se da con solo oprimir Enter */
+  const pa=pasos.find(p=>p.dataset.paso===nombre), f=nombre==="estado"?pa:pa.querySelector("input,button.btn"); if(nombre==="estado") pa.tabIndex=-1; if(f&&nombre!=="plan") setTimeout(()=>f.focus({preventScroll:true}),30);
   /* «Tu cuenta ya existía»: solo arriba del primer paso que se muestra al volver con la invitación */
   const el=pasos.find(p=>p.dataset.paso===nombre), av=$("avRetoma");
   if(S.retomo){ const h=el.querySelector(".hora"); if(h) h.after(av); else el.prepend(av); av.hidden=false; S.retomo=false; } else av.hidden=true;
