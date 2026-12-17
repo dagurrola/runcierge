@@ -4,7 +4,11 @@
 .est form .nota{margin:0}
 .est form .err{min-height:0}
 .est .ok{font-size:.92rem}
-</style></head><body>
+</style><style>.ini .portada .sub.que{color:#F3F5F0;font-weight:700;line-height:1.32;max-width:44rem;text-wrap:pretty}
+.ini .portada .sub.que b{display:block;color:#86DC5F}
+@media(min-width:861px){.ini .portada .sub.que{font-size:1.75rem}}
+@media(max-width:860px){.ini .portada .sub.que{font-size:1.25rem}}</style>
+</head><body>
 <title>Runcierge · Solo preocúpate por correr</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -420,98 +424,522 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 .oido{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ejn{display:block;border-left:2px solid var(--borde);padding-left:.8rem;margin:.3rem 0}
 .fuera{display:grid;gap:.3rem} .fuera .nota{margin:0;white-space:pre-line;overflow-wrap:anywhere} #pPlan h2:focus{outline:0}
+/* inicio: dos columnas iguales, cinco tamaños de letra, un redondeo y una proporción de foto */
+.ini{--t1:4.35rem;--t2:2.5rem;--t3:1.5rem;--t4:1.0625rem;--t5:.875rem;--col:3rem;--aire:6.5rem;--r:14px;--linea:#6F786F}
+.ini .in{display:block}
+.ini .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--col)}
+.ini h1{font-size:var(--t1);line-height:1;letter-spacing:-.04em;max-width:none}
+.ini h2{font-size:var(--t2);line-height:1.08;letter-spacing:-.03em;max-width:none}
+.ini .t3{font-size:var(--t3);line-height:1.2;letter-spacing:-.02em;font-weight:700}
+.ini ul{list-style:none;margin:0;padding:0}
+.ini .chico,.ini figcaption,.ini .ceja{font-size:var(--t5);line-height:1.5}
+.ini .chico,.ini figcaption{color:var(--dim)}
+.ini .ceja{letter-spacing:.08em;margin-bottom:1rem}
+.ini .btn{font-size:var(--t4);min-height:52px;padding:.75rem 1.5rem}
+.ini .btn.sec{border-color:var(--linea);color:var(--texto)}
+.ini .acciones{margin:0;gap:.75rem 1rem}
+.arriba .nav a{display:inline-flex;font-weight:600}
+
+/* portada */
+.ini .portada .in{padding-block:4.5rem 5.5rem}
+.ini .sub{font-size:var(--t3);line-height:1.3;letter-spacing:-.015em;color:var(--dim);margin:1.1rem 0 1.6rem}
+.pieza{margin:3.6rem 0 0}
+.pieza .t3{margin-bottom:1rem}
+.junta{display:grid;grid-template-columns:calc(50% + var(--col) / 2) minmax(0,1fr);border-radius:var(--r);overflow:hidden;border:1px solid var(--borde)}
+.junta .msg{border-radius:0;max-width:none;padding:1.5rem 1.5rem 1.4rem;animation:none}
+.ruta{display:grid;align-items:center;background:var(--card) radial-gradient(rgba(238,240,236,.11) 1px,transparent 1.2px) 0 0/20px 20px}
+.ini .rec-svg{width:100%;height:auto;display:block}
+.ini .rec-et{font-size:13px}
+.pieza figcaption{margin-top:.9rem}
+
+/* el mensaje */
+.ini .msg{border-radius:var(--r);max-width:none;padding:1.4rem 1.5rem}
+.ini .junta .msg{border-radius:0}
+.ini .msg .hd{font:400 var(--t5)/1.4 var(--sans);margin-bottom:.9rem}
+.ini .msg .hd i{font-size:var(--t5);border-radius:50%;width:26px;height:26px}
+.ini .msg p{font-size:var(--t4);line-height:1.45}
+.ini .msg p b{display:block;font-size:var(--t3);line-height:1.2;letter-spacing:-.02em;margin-bottom:.45rem;text-wrap:pretty}
+.ini .msg mark{color:inherit;background:linear-gradient(transparent 62%,#A9E68D 62%,#A9E68D 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ini .msg .dat{font-size:var(--t5);line-height:1.55;color:var(--msg-d);border-top:1px solid #D9DED6;margin-top:.9rem;padding-top:.8rem}
+.ini .msg .acc{margin-top:.8rem}
+.ini #pOut p b{display:inline;font-size:inherit;letter-spacing:0}
+.ini #pOut .ph{font-size:var(--t4)!important}
+.ini #pOut p+.ph{font-size:var(--t5)!important}
+
+/* la diferencia */
+.banda{background:var(--lima);color:var(--sobre-lima)}
+.banda .in{padding-block:var(--aire)}
+.ini .tesis{font-size:var(--t1);line-height:1.02;letter-spacing:-.04em;font-weight:700;color:inherit;max-width:none;margin:1.4rem 0 4rem;text-wrap:balance}
+.ini .tesis span{font-weight:400}
+.banda .dos{border-top:2px solid var(--sobre-lima);padding-top:1.4rem}
+.banda li+li{margin-top:.6rem}
+
+/* tramos */
+.tramo .in{padding-block:var(--aire)}
+.alto{background:var(--card)}
+.tramo header{margin-bottom:4rem}
+.intro p+p{margin-top:.8rem}
+.foto{display:block}
+.ini .foto{aspect-ratio:4/3;border:0;border-radius:var(--r)}
+.ini .foto img{filter:grayscale(1) contrast(1.06) brightness(.95)}
+.escena{align-items:center}
+.escena + .dos{margin-top:5.5rem}
+.voltea .foto{order:-1}
+.caso{display:flex;flex-direction:column}
+.caso > p{margin:.4rem 0 1.4rem;color:var(--dim)}
+.pareja .caso .msg{flex:1}
+.pareja .caso > p{min-height:4.7em}
+
+/* cuéntame */
+.prueba{row-gap:1.5rem;align-items:center}
+.prueba .probe{gap:1.6rem;align-self:stretch;align-content:space-between}
+.prueba .msg{align-self:stretch;min-height:17rem}
+.ini .campo label,.ini .campo .q{font:400 var(--t5)/1.5 var(--sans);letter-spacing:0;color:var(--dim)}
+.ini .campo output{font-weight:700}
+.ini #tu .seg button{border-color:var(--linea);font-size:var(--t4)}
+.ini #tu .seg button[aria-pressed=true]{border-color:var(--lima)}
+
+/* herramientas */
+.ini #herramientas{display:grid;gap:1.3rem}
+.ini .tabs{gap:0 var(--col)}
+.ini .tab{border-radius:var(--r);padding:0 0 1.5rem;overflow:hidden;align-content:start;gap:0}
+.ini .tab > :not(.foto){margin-inline:1.5rem}
+.ini .tab .foto{border-radius:0;background:none}
+.ini .tab .k{font-size:var(--t5);letter-spacing:.08em;margin-top:1.4rem}
+.ini .tab b{font-size:var(--t3);line-height:1.2;margin-top:.35rem}
+.ini .tab .de{font-size:var(--t4);margin-top:.5rem}
+.ini .tab .ir{font-size:var(--t4);margin-top:1rem}
+
+/* cierre */
+.ini #cierre header{margin-bottom:2.5rem}
+.ini .fin{align-items:start}
+.ini #wl{display:grid;gap:1rem;max-width:none}
+.ini #wl label{display:grid;gap:.5rem;font:400 var(--t5)/1.5 var(--sans);letter-spacing:0;color:var(--dim)}
+.ini #wl input{width:100%;min-height:52px;font:400 var(--t4)/1.4 var(--sans);border:1px solid var(--linea);border-radius:999px;padding:.6rem 1.4rem;background:var(--bg)}
+.ini #wl input::placeholder{color:var(--dim);opacity:1}
+.ini #wl .btn{justify-self:start}
+.garmin ul{margin-top:.6rem;color:var(--dim)}
+.garmin li+li{margin-top:.5rem}
+.ini footer{border-top:1px solid var(--borde);margin-top:5rem;padding-top:1.5rem}
+.ini footer a{font-size:var(--t5);display:inline-flex;align-items:center;min-height:44px}
+
+@media (max-width:860px){
+  .ini{--t1:2.75rem;--t2:1.9rem;--t3:1.35rem;--aire:4.25rem}
+  .ini .dos,.junta{grid-template-columns:minmax(0,1fr)}
+  .ini .portada .in{padding-block:2rem 3.5rem}
+  .ini .sub{font-size:var(--t4);margin:.8rem 0 1.2rem}
+  .pieza{margin-top:2.2rem}
+  .tramo header{margin-bottom:2.5rem}
+  .tramo header.dos{row-gap:1rem}
+  .ini .msg,.ini .junta .msg{padding:1.15rem 1.2rem}
+  .banda .dos{row-gap:.8rem} .ini .tesis{margin-bottom:2.5rem}
+  .ini .foto{order:0} .escena{row-gap:1.25rem} .escena + .dos{margin-top:3.5rem}
+  .pareja{row-gap:3.5rem} .pareja .caso > p{min-height:0}
+  .caso > p{margin-bottom:1.1rem}
+  .prueba .msg{min-height:0}
+  .ini .tabs{row-gap:1.25rem} .fin{row-gap:2.5rem}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+  .junta .msg{animation:recVe .6s ease .2s backwards}
+}
+
+/* v2: portada en dos columnas, comparativo, noche y recorrido */
+.abre{align-items:center}
+.abre .t3{margin-bottom:1rem}
+.ini .portada .in{padding-block:4.5rem 6rem}
+.ini .portada .sub{margin:1.3rem 0 1.8rem}
+.intro .t3+p,.banda .t3+p{margin-top:.4rem}
+.intro p{color:var(--dim)}
+.ini .tesis{margin-bottom:3.5rem}
+.compara .tureloj{background:var(--card);border:1px solid var(--borde);border-radius:var(--r);padding:1.4rem 1.5rem;display:flex;flex-direction:column;gap:1.2rem}
+.tureloj .chico{line-height:26px}
+.num{font-size:var(--t1);line-height:1;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.num small{font-size:var(--t3);font-weight:400;letter-spacing:-.015em;color:var(--dim)}
+.pie{margin-top:1.2rem}
+#proactivos .caso .t3{margin-top:2rem}
+#proactivos .caso>p{margin:.4rem 0 0}
+#proactivos .escena{align-items:start}
+.perfil{position:relative;height:300px;border:1px solid var(--borde);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.perfil svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.perfil path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.fondo{fill:rgba(238,240,236,.05)} .a1{fill:rgba(238,240,236,.09)} .a2{fill:rgba(127,216,88,.2)}
+.l1,.l2{fill:none;stroke-width:3} .l1{stroke:#9AA39A} .l2{stroke:var(--lima);stroke-width:4}
+.perfil .cuenta{position:absolute;z-index:2;left:1.5rem;top:1.3rem;font-size:var(--t5);line-height:1.5;color:var(--dim);font-variant-numeric:tabular-nums}
+.perfil .cuenta b{font-size:var(--t2);line-height:1;letter-spacing:-.03em;color:var(--texto)}
+.punto,.marca{position:absolute;font-style:normal;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;box-sizing:border-box}
+.punto{background:var(--texto);z-index:3;box-shadow:0 0 0 4px rgba(15,18,16,.7)}
+.marca{border:3px solid var(--lima);background:var(--bg);z-index:2}
+.marca span{position:absolute;right:20px;bottom:6px;white-space:nowrap;font-size:var(--t5);line-height:1.4;font-weight:600}
+.llega-a{margin-top:var(--col)}
+.ini .escena.llega-a .foto{align-self:stretch}
+@media (max-width:860px){
+  .ini .portada .in{padding-block:2rem 4rem} .abre{row-gap:2.4rem}
+  .ini .portada .sub{margin:.8rem 0 1.2rem}
+  .compara{row-gap:1rem} .compara .tureloj{padding:1.15rem 1.2rem}
+  .perfil{height:240px} .perfil .cuenta{left:1.2rem;top:1.1rem}
+  .banda .dos{row-gap:1.5rem} .ini .tesis{margin-bottom:2.2rem}
+  .ini .escena.llega-a{margin-top:1.25rem}
+}
+.ini .banda .tesis{margin:1.2rem 0 3.5rem}
+.alto .perfil{background:var(--bg)} .ini .alto .tab{background:var(--bg)}
+.ini #wl input{background:var(--card)}
+.tumsg{background:var(--wash);border:1px solid var(--lima-d);border-radius:var(--r);padding:1.2rem 1.5rem 1.4rem}
+.tumsg p+p{font-size:var(--t3);line-height:1.25;font-weight:700;letter-spacing:-.02em;margin-top:.4rem}
+.ini .falta{display:grid;place-content:center;text-align:center;border:2px dashed var(--linea);color:var(--dim);padding:1rem}
+.ini .falta .t3{color:var(--texto)}
+#armado .caso>p{margin:1.4rem 0 0}
+@media (max-width:860px){.ini .banda .tesis{margin-bottom:2.2rem} .perfil{height:270px} .tumsg{padding:1rem 1.2rem 1.2rem}}
+
+/* v3: portada con su recorrido, comparativo del día, nombres chicos arriba */
+.ini .portada .in{padding-block:4.5rem 5.5rem} .ini .portada .sub{margin:1.1rem 0 1.6rem}
+.banda .ceja{color:inherit;margin-bottom:.4rem}
+#diferencia .dos>p{align-self:end}
+.ini .hora{font-family:var(--sans);letter-spacing:-.02em;color:var(--texto);margin-bottom:1rem}
+.compara+.hora{margin-top:3rem}
+.compara .tureloj{gap:.8rem}
+.tureloj li{font-size:var(--t3);line-height:1.25;letter-spacing:-.015em;padding:.75rem 0;border-top:1px solid var(--borde);color:var(--dim)}
+.tureloj ul{margin-top:auto}
+.tureloj li:last-child{padding-bottom:0}
+.compara .suyo{background:var(--wash);border-color:var(--lima-d)} .suyo li{color:var(--texto);font-weight:700;border-color:var(--lima-d)}
+#proactivos .caso>p:first-of-type{margin-top:1.4rem} #proactivos .caso>p+p{margin-top:.6rem}
+.perfil .ej{position:absolute;z-index:2;right:1.5rem;top:1.3rem;font-size:var(--t5);color:var(--dim)}
+@media (max-width:860px){
+  .ini{--aire:3.25rem;--t1:2.5rem}
+  .ini .portada .in{padding-block:1.6rem 3rem} .ini .portada .sub{margin:.7rem 0 1.1rem} .pieza{margin-top:1.8rem}
+  .tramo header{margin-bottom:1.75rem} .ini .ceja{margin-bottom:.6rem}
+  .ini .acciones .btn{padding-inline:1.05rem} .ini .portada .acciones{gap:.6rem}
+  .compara+.hora{margin-top:2rem} .ini .hora{margin-bottom:.8rem}
+  .tureloj li{font-size:var(--t4);padding:.5rem 0}
+  .perfil{height:230px} .perfil .ej{right:1.2rem;top:1.1rem}
+  .ini #tu .seg button{padding-inline:.7rem} .ini .seg{gap:.4rem}
+  .prueba{row-gap:1.2rem} .prueba .probe{gap:1rem}
+  .fin{row-gap:2rem} .ini footer{margin-top:2.5rem;padding-top:.8rem}
+  .ini #cierre header{margin-bottom:1.5rem}
+  .ini .tab{padding-bottom:1.2rem} .ini .tab>:not(.foto){margin-inline:1.2rem}
+}
+.ini .foto{aspect-ratio:3/2}
+@media (max-width:860px){
+  .ini{--aire:2.75rem} .tramo header{margin-bottom:1.4rem}
+  .compara .tureloj{gap:.5rem;padding:1rem 1.1rem}
+  .ini .noche{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.75rem}
+  .noche .tureloj{padding:.9rem} .noche .tureloj li{font-size:var(--t5);line-height:1.35} .noche .chico{min-height:3em;line-height:1.5}
+  .noche .suyo li,.noche .tureloj li{min-height:3.4em}
+  .ini .portada .in{padding-bottom:2.5rem}
+}
+@media (max-width:860px){
+  #proactivos .caso{display:contents} #proactivos .caso>p{order:-1} #proactivos .caso>p,#proactivos .caso>p:first-of-type,#proactivos .caso>p+p{margin:0} #proactivos .escena{row-gap:1rem}
+  .ini .portada .acciones{flex-wrap:nowrap;gap:.5rem} .ini .portada .acciones .btn{font-size:var(--t5);padding-inline:.75rem;white-space:nowrap}
+  .ini #tu .seg button{font-size:var(--t5);padding-inline:.65rem} .ini #tu .seg{gap:.3rem}
+  .perfil{height:210px}
+}
+@media (max-width:860px){.ini footer{margin-top:1.5rem;padding-top:.4rem} .tramo header{margin-bottom:1.15rem}}
+
+/* v4: un día de un corredor */
+.perfil{height:340px} .perfil .n0,.perfil .n2{position:absolute;z-index:2;margin:0;font-size:var(--t5);line-height:1.4;font-weight:600}
+.perfil .n0{left:1.5rem;bottom:25%} .perfil .n2{right:1.5rem;bottom:36%;text-align:right}
+.marca span{text-align:right}
+.tureloj p:not(.chico){font-size:var(--t3);line-height:1.3;letter-spacing:-.015em;color:var(--dim)}
+.compara .suyo p:not(.chico){color:var(--texto);font-weight:700}
+.compara .tureloj{justify-content:flex-start}
+.plan .caso{align-self:stretch;display:flex;flex-direction:column;gap:1.2rem} .plan .tumsg{flex:1} .plan .caso>p{margin:0}
+@media (max-width:860px){
+  .perfil{height:250px} .perfil .n0{left:1.2rem;bottom:27%} .perfil .n2{right:1.2rem;bottom:34%}
+  .tureloj p:not(.chico){font-size:var(--t4);line-height:1.4} .compara{row-gap:.6rem}
+  .compara .tureloj{gap:.3rem}
+}
+.perfil{height:auto} .plano{position:relative;height:310px}
+.notas{display:flex;justify-content:space-between;padding:.9rem 1.5rem 1.1rem;border-top:1px solid var(--borde)}
+.notas p{margin:0;font-size:var(--t5);line-height:1.4;font-weight:600} .notas p+p{text-align:right}
+@media (min-width:861px){.notas br{display:none}}
+.plan .tumsg{display:flex;flex-direction:column;justify-content:space-between} .plan .tumsg p:not(.chico){font-size:var(--t2);line-height:1.1;letter-spacing:-.03em}
+@media (max-width:860px){.plano{height:205px} .notas{padding:.7rem 1.2rem .8rem} .plan .tumsg{gap:1rem}}
+@media (max-width:860px){.plano{margin-top:44px}}
+
+/* v5: comparativo en renglones alineados entre las dos tarjetas */
+.ini .compara{grid-template-rows:repeat(4,auto);row-gap:0}
+.compara .tureloj{display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:0;align-content:start}
+.compara .tureloj ul{display:grid;grid-row:span 3;grid-template-rows:subgrid;margin:0}
+.compara .tureloj .chico{padding-bottom:.8rem;min-height:0}
+.compara .tureloj li{min-height:0;padding:.75rem 0}
+.compara .tureloj li:last-child{padding-bottom:0}
+@media (max-width:860px){
+  .ini .compara{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.6rem}
+  .compara .tureloj{padding:.9rem .85rem} .compara .tureloj li{font-size:var(--t5);line-height:1.4;padding:.6rem 0} .compara .tureloj .chico{padding-bottom:.5rem}
+}
+.compara .tureloj,.compara .tureloj ul{grid-template-columns:minmax(0,1fr);justify-content:stretch;width:100%} .compara .tureloj .chico{line-height:1.4}
+
+/* v6: Criterio fijo como título; opción de una sola corrida en grande */
+.ini .banda .criterio{align-items:baseline;row-gap:.5rem}
+.criterio h3{margin:0;font-family:var(--sans);font-size:var(--t2);line-height:1.1;letter-spacing:-.03em;font-weight:700;color:inherit;text-transform:none}
+.criterio p{margin:0;font-size:var(--t3);line-height:1.3;letter-spacing:-.015em}
+.ini .una{align-items:stretch}
+.una .tureloj{padding:0;overflow:hidden;gap:0;display:flex;flex-direction:column}
+.una .tureloj .foto{border-radius:0;border:0} .una .datos{padding:1.3rem 1.5rem 1.5rem}
+.una dl{display:grid;grid-template-columns:1fr 1fr;gap:.9rem var(--col);margin:.8rem 0 1.1rem} .una dt{font-size:var(--t5);line-height:1.4;color:var(--dim)}
+.una dd{margin:0;font-size:var(--t2);line-height:1.1;letter-spacing:-.03em;font-weight:700;font-variant-numeric:tabular-nums}
+.una .tureloj .datos p:not(.chico){font-size:var(--t4);line-height:1.5;letter-spacing:0}
+.una .msg{display:flex;flex-direction:column} .una .msg b{font-size:var(--t2);line-height:1.1;letter-spacing:-.03em;margin-bottom:1rem} .una .msg .dat{margin-top:auto}
+@media (max-width:860px){.ini .una{row-gap:.75rem} .una dl{gap:.6rem 1rem;margin:.5rem 0 .8rem} .una .datos{padding:1rem 1.2rem 1.1rem} .una .msg b{margin-bottom:.6rem} .una .msg .dat{margin-top:1rem}}
+.ini #asi .una .msg p>b{display:block;font-size:var(--t2);line-height:1.1;letter-spacing:-.03em;margin:.4rem 0 1rem;text-wrap:balance}
+.ini .una .tureloj{border:1px solid var(--borde);background:var(--bg)}
+@media (max-width:860px){.ini #asi .una .msg p>b{margin:.2rem 0 .6rem}}
+.ini .una .tureloj{border-radius:var(--r)} .una dd{font-size:var(--t3);letter-spacing:-.02em;line-height:1.3;white-space:nowrap}
+@media (min-width:861px){.una dl{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0} .ini #asi .una .msg>p:not(.dat):not(.acc){font-size:var(--t3);line-height:1.3;letter-spacing:-.015em}}
+
+/* v6.1: la ruta que se recorre y las tres paradas */
+.ini .junta{display:block}
+.ini .junta .msg{padding:1.4rem 1.5rem 1.1rem}
+.junta .msg .dat{display:flex;flex-wrap:wrap;gap:0 .35rem;border-top:0;margin-top:.2rem;padding-top:0;color:var(--msg-d)}
+.fr{all:unset;cursor:pointer;display:inline;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:.28em;text-decoration-color:#6C756C;border-radius:4px;padding:.32rem 0}
+.fr:hover,.fr[aria-pressed=true]{text-decoration-style:solid;text-decoration-color:#2F7A14} .fr:focus-visible{outline:3px solid #2F7A14;outline-offset:2px}
+.junta .fr mark{background-size:100% 100%;background-repeat:no-repeat;transition:background-size .6s cubic-bezier(.2,.8,.3,1)} .antes .junta .fr mark{background-size:0 100%}
+.rutero{position:relative;background:var(--card) radial-gradient(rgba(238,240,236,.09) 1px,transparent 1.2px) 0 0/20px 20px;padding:1.2rem 0 1.2rem}
+.lee{position:absolute;z-index:2;left:1.5rem;top:calc(100% - 19.5rem);font-variant-numeric:tabular-nums;pointer-events:none}
+.lee p{margin:0} .ini .gran{font-size:var(--t3);line-height:1;font-weight:700;letter-spacing:-.02em;color:var(--lima);transition:color .4s} .gran b{font-size:var(--t1);letter-spacing:-.04em}
+.antes .gran{color:var(--texto)} #rtD{font-size:var(--t4);line-height:1.5;margin-top:.5rem}
+.mapa{position:relative;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none} .mapa svg{display:block;width:100%;height:auto}
+.mapa path{fill:none;stroke-linecap:round;stroke-linejoin:round} .mapa path:not(.r0){stroke-linecap:butt}
+.r0{stroke:#4A534A;stroke-width:3} .r1{stroke:#7C857C;stroke-width:4} .r2{stroke:#D6DBD4;stroke-width:5} .r3{stroke:var(--lima);stroke-width:8} .r4{stroke:var(--lima);stroke-opacity:.2;stroke-width:24}
+.yo{position:absolute;z-index:3;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--texto);box-shadow:0 0 0 5px rgba(15,18,16,.75);transition:opacity .25s;pointer-events:none} .yo.fuera{opacity:.35}
+.rutero:not(.viva) .yo{display:none}
+.cruce{position:absolute;z-index:2;font-style:normal;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;box-sizing:border-box;border:3px solid var(--lima);background:var(--bg);pointer-events:none;transition:opacity .4s}
+.cruce span,.cruce em{position:absolute;white-space:nowrap;font:600 var(--t5)/1.4 var(--sans)} .cruce span{right:6px;top:22px;text-align:right} .cruce em{left:18px;bottom:20px;color:var(--lima);font-weight:700}
+.antes .cruce{opacity:0}
+.kms{padding:.6rem 1.5rem 0} .ini .rtbarras{position:relative;height:76px;margin-top:.5rem} .bs{display:grid;grid-template-columns:repeat(13,1fr) .98fr;gap:3px;height:100%;align-items:end}
+.bs i{height:var(--h);background:#59625A;border-radius:3px 3px 0 0;transition:height .35s cubic-bezier(.2,.8,.3,1)} .viva .bs i:not(.ya){background:#2E352F} .bs i.ya{background:#7C857C} .bs i.va{background:var(--texto)}
+.bs i:nth-child(12),.viva .bs i.ya:nth-child(12){background:linear-gradient(90deg,#7C857C 75%,var(--lima) 75%)} .bs i:nth-child(n+13),.viva .bs i.ya:nth-child(n+13){background:var(--lima)}
+.viva .bs i:not(.ya):nth-child(n+12){background:#2E352F} .antes .viva .bs i.ya:nth-child(12){background:#7C857C} .viva .bs i.va{box-shadow:0 0 0 2px var(--texto)}
+.ini .rtbarras input{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;background:none;cursor:ew-resize;touch-action:pan-y;border-radius:4px}
+.ini .rtbarras input::-webkit-slider-runnable-track{height:100%;background:none!important;border:0} .ini .rtbarras input::-webkit-slider-thumb{-webkit-appearance:none;width:2px;height:76px;background:var(--texto);border:0;border-radius:1px}
+.ini .rtbarras input::-moz-range-track{background:none} .ini .rtbarras input::-moz-range-thumb{width:2px;height:76px;background:var(--texto);border:0;border-radius:1px}
+.ini .rtbarras input:focus-visible{outline:3px solid var(--lima);outline-offset:4px} .rutero:not(.viva) input{display:none}
+.eje{display:flex;justify-content:space-between;margin-top:.3rem}
+.paras{list-style:none;margin:2.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--col)}
+.paras li{border-top:2px solid var(--borde);padding-top:1.1rem;transition:border-color .4s} .paras b{display:block;font-size:var(--t1);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#6F786F;transition:color .4s}
+.paras h3{font-family:var(--sans);font-size:var(--t3);line-height:1.2;letter-spacing:-.02em;font-weight:700;margin:1rem 0 .3rem;color:var(--dim);text-transform:none;transition:color .4s} .paras p{font-size:var(--t4);line-height:1.45;color:var(--dim);margin:0}
+.paras .ya b,.paras .ya h3{color:var(--texto)} .paras .va{border-color:var(--lima)} .marca{transition:opacity .4s} .falta2{opacity:0} .cel{display:none}
+@media (max-width:860px){
+  .ini .junta .msg{padding:1.1rem 1.2rem .8rem} .rutero{padding:1rem 0 .9rem}
+  .lee{position:static;display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;padding:0 1.2rem .6rem} .ini .gran{font-size:var(--t4);white-space:nowrap} .gran b{font-size:var(--t2)} #rtD{font-size:var(--t5);margin:0;text-align:right}
+  .yo{width:16px;height:16px;margin:-8px 0 0 -8px} .cruce{width:12px;height:12px;margin:-6px 0 0 -6px} .cruce span{top:16px} .r0{stroke-width:6} .r1{stroke-width:8} .r2{stroke-width:9} .r3{stroke-width:13} .r4{stroke-width:38}
+  .kms{padding:.4rem 1.2rem 0} .ini .rtbarras{height:60px} .ini .rtbarras input::-webkit-slider-thumb{height:60px} .ini .rtbarras input::-moz-range-thumb{height:60px}
+  .paras{grid-template-columns:minmax(0,1fr);margin-top:.9rem} .paras li{display:grid;grid-template-columns:7.4rem minmax(0,1fr);align-items:baseline;padding:.7rem 0} .paras b{font-size:var(--t2)} .paras h3{font-size:var(--t4);margin:0 0 .1rem} .paras p{font-size:var(--t5)}
+}
+
+.junta .msg .dat{display:block;line-height:2} .bs{grid-template-rows:100%}
+#rtD span{display:block}
+@media (min-width:861px){.rutero{display:grid;grid-template-columns:14.5rem minmax(0,1fr);padding:1.6rem 0 1.3rem} .lee{position:static;padding:.6rem 0 0 1.5rem} .kms{grid-column:1/-1} #rtD{font-size:var(--t3);line-height:1.4;letter-spacing:-.015em;margin-top:.9rem}}
+@media (max-width:860px){#rtD span{display:inline} #rtD span+span:before{content:" · "}}
+.junta .msg b .fr{padding:0}
+@media (max-width:860px){.ini .junta .msg .dat{line-height:1.45} .junta .msg .dat .fr{padding:.28rem 0}}
+.rutero:not(.viva) .pista{visibility:hidden}
+
+/* v6.2: nombres como título blanco en el mismo lugar; comparativo con lo que sí enseña el reloj y el mensaje completo */
+.ini .intro .t3{font-family:var(--sans);color:var(--texto);margin:.35rem 0 0;text-transform:none} .intro .t3+p{margin-top:.5rem}
+.ini .tumsg{background:var(--bg);border-color:var(--linea)} .alto .tumsg{background:var(--bg)} .tramo:not(.alto) .tumsg{background:var(--card)}
+.hueco{padding:1.6rem 1rem!important;border-radius:var(--r)} .hueco p{margin:0}
+.hueco+.hora{margin-top:3rem}
+.ini .junto{align-items:stretch}
+.junto .tureloj{display:flex;flex-direction:column;gap:1.2rem;border:1px solid var(--borde);border-radius:var(--r);background:var(--card);padding:1.4rem 1.5rem} .alto .junto .tureloj{background:var(--bg)}
+.junto .tureloj>p{margin:0;line-height:1.5}
+.ini .junto .msg{display:flex;flex-direction:column} .junto .msg .dat{margin-top:auto}
+@media (max-width:860px){
+  .hueco{padding:1rem!important} .hueco+.hora{margin-top:1.6rem} .ini .junto{row-gap:.75rem} .junto .tureloj{padding:1rem 1.1rem;gap:.8rem}
+  .junto .msg .dat{margin-top:.9rem}
+  .ini .intro .t3{margin-top:0}
+}
+@media (min-width:861px){.ini .junto .msg p>b{font-size:var(--t2);line-height:1.1;letter-spacing:-.03em;margin-bottom:.8rem;text-wrap:balance}}
+@media (max-width:860px){.ini{--t1:2.3rem} .plan .tumsg+p{margin-top:0} .plan .caso{gap:.8rem}}
+
+/* v6.3: la vuelta completa */
+.mapa{align-self:center} .rutero .mapa svg{overflow:visible}
+@media (min-width:861px){.mapa{margin-right:1.5rem} .mapa svg{width:100%}}
+.ini #recorrido figcaption{text-wrap:balance}
+@media (max-width:860px){.cruce span{top:9px;right:2px;line-height:1.25}}
+
+/* v6.5: de qué reloj salen los datos; el lado del reloj en texto o en foto */
+.ini .tureloj .hdr{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-size:var(--t5);color:var(--dim)} .hdr b{font-weight:600;color:var(--texto)}
+.mide{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 1.2rem;margin:auto 0 0} .mide div{border-top:1px solid var(--borde);padding-top:.7rem}
+.ini .junto .msg .dat{margin-top:auto} .ini .junto .msg p:has(+.dat){margin-bottom:1rem}
+.mide div{display:flex;flex-direction:column} .ini .mide dd{margin-top:auto}
+.mide dt{font-size:var(--t5);color:var(--dim)} .mide dd{margin:.1rem 0 0;font-size:var(--t2);line-height:1.15;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+@media (max-width:860px){.lee{flex-wrap:wrap}  .mide{gap:.8rem 1rem} .mide div{padding-top:.5rem} .mide dd{font-size:var(--t3)} .llega-a .msg,.llega-a+.pie{display:none}}
+
+/* v6.6: el renglón de la ruta no cambia de alto al arrastrar */
+@media (max-width:860px){#rtD{white-space:nowrap} .ini #rtL{min-height:3.2em}}
+@media (max-width:380px){.lee{flex-wrap:wrap;row-gap:.1rem} #rtD{flex:0 0 100%;text-align:left}}
+.mide div:nth-child(3) dd{font-size:var(--t3)}
+.mide div:nth-child(3){grid-column:1/-1}
+
+/* v6.7: la ruta arriba y el mensaje pegado debajo */
+.ini .junta .luego{margin:0;background:var(--card) radial-gradient(rgba(238,240,236,.09) 1px,transparent 1.2px) 0 0/20px 20px;padding:.4rem 1.5rem 1.3rem;color:var(--texto);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+@media (max-width:860px){.ini .junta .luego{padding:.5rem 1.2rem 1rem}}
+/* mismas medidas en todas las secciones */
+.ini #cierre header{margin-bottom:4rem}
+@media (max-width:860px){.ini #cierre header{margin-bottom:1.15rem} .ini .junto .tureloj{padding:1.15rem 1.2rem}}
+/* v6.8: lo que hace falta para usarlo, y qué pasa con el correo */
+.ini .pide{margin-top:1rem;font-size:var(--t4);line-height:1.4;color:var(--texto)}
+.ini .lista{margin-top:.9rem;max-width:34rem;font-size:var(--t4);line-height:1.55;color:var(--dim)}
+@media (max-width:860px){.ini .pide{margin-top:.8rem;font-size:var(--t5)} .ini .lista{margin-top:.6rem}}
+
+/* v6.9: el mensaje es un chat. Arriba quién escribe, abajo el globo: un solo tamaño y su hora */
+.ini .msg,.ini .junta .msg,.ini .junto .msg{background:none;color:var(--dim);padding:0;border-radius:0;max-width:none;min-height:0;display:block}
+.ini .msg .hd{color:var(--texto);font-weight:600;margin-bottom:.6rem} .ini .msg .hd span{color:var(--dim);font-weight:400}
+.ini .globo{background:var(--msg);color:var(--msg-t);border-radius:4px var(--r) var(--r) var(--r);width:fit-content;max-width:min(100%,27rem);padding:.75rem 1rem .6rem}
+.ini .globo p,.ini .globo p b,.ini .globo .ph{font-size:var(--t4)!important;line-height:1.42;font-weight:400;letter-spacing:0;margin:0;display:inline;color:inherit;text-wrap:wrap}
+.ini .globo p{display:block} .ini .globo p+p{margin-top:.8rem!important}
+.ini .globo time{display:block;text-align:right;font-size:var(--t5);line-height:1.2;color:var(--msg-d);margin-top:.15rem;font-variant-numeric:tabular-nums}
+.ini .junta .luego{padding-bottom:.9rem} .ini .junta .msg{background:var(--card) radial-gradient(rgba(238,240,236,.09) 1px,transparent 1.2px) 0 0/20px 20px;padding:0 1.5rem 1.6rem}
+.ini .prueba{align-items:start} .ini .prueba .msg{min-height:0}
+.ini .escena{align-items:start} .ini #trail .escena,.ini #proactivos .escena{align-items:center}
+@media (max-width:860px){.ini .junta .luego{padding-bottom:.8rem} .ini .junta .msg{padding:0 1.2rem 1.2rem} .ini .globo{max-width:min(100%,21.5rem)} .ini .llega-a .msg{display:block} .ini .llega-a+.pie{display:block}}
+.ini .msg{max-width:27rem!important}
+@media (min-width:861px){.ini .junta{display:grid;grid-template-columns:1fr 1fr;background:var(--card) radial-gradient(rgba(238,240,236,.09) 1px,transparent 1.2px) 0 0/20px 20px} .ini .junta .rutero{grid-column:1/-1} .ini .junta .luego{background:none;padding:.3rem 1.5rem 1.8rem} .ini .junta .msg{background:none;padding:.3rem 1.5rem 1.8rem 0;max-width:none!important;justify-self:end;width:calc(27rem + 1.5rem)}}
+/* portada con el sendero detrás del título: la línea del cerro queda arriba de la primera palabra */
+.con-foto{position:relative;isolation:isolate} body:has(.con-foto) .arriba{position:relative;z-index:2} .sendero{position:absolute;z-index:-1;left:0;top:-5.2rem;width:100%;height:38rem;object-fit:cover;object-position:50% 46%}
+.ini .con-foto .sub{color:var(--texto)} .con-foto .btn.sec{border-color:#A9B1A8}
+@media (max-width:860px){.sendero{top:-4.9rem;height:26rem;object-position:44% 100%}}
+.ini #tu #pOut .ph{font-size:var(--t4)!important;line-height:1.42} .ini #tu #pOut p+.ph{margin-top:.8rem!important}
+@media (min-width:861px){.ini #recorrido{position:relative} .ini #recorrido figcaption{position:absolute;left:1.55rem;bottom:1.9rem;margin:0;width:26rem;max-width:calc(100% - 33rem)}}
+@media (min-width:861px){.ini .junto{align-items:center} .ini .junto .tureloj{align-self:stretch}}
+
+/* v6.10: una sesión real, los números del reloj y lo que significan */
+.ini .mide{margin:0} .ini .mide div:nth-child(3){grid-column:auto} .ini .mide div:nth-child(3) dd{font-size:var(--t2)} .ini .mide .ancho{grid-column:1/-1} .ini .mide .ancho dd{font-size:var(--t3)!important} .mide small{font-size:var(--t5);font-weight:400;letter-spacing:0;color:var(--dim)}
+@media (max-width:860px){.ini .mide div:nth-child(3) dd{font-size:var(--t3)} .ini .junto{row-gap:1.4rem}}
+
+/* v7 */
+.ini .mide small{display:block;font-size:var(--t4);line-height:1.4;margin-top:.15rem}
+/* la portada es foto, título y el mensaje; el perfil de «Tú entrenas» se arrastra */
+.ini .llega{margin-top:3rem} .ini .llega .t3{margin-bottom:1rem} .ini .llega>.chico{margin-top:1rem;color:var(--texto)} .ini .con-foto .msg .hd span{color:var(--texto)}
+.ini .portada{padding-bottom:4.5rem}
+.con-foto .sendero{height:calc(100% + 5.2rem);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.plano input{position:absolute;z-index:3;inset:0;width:97%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none;background:none}
+.plano input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:310px} .plano input::-moz-range-thumb{width:28px;height:310px;border:0}
+.plano:has(input:focus-visible) .punto{outline:2px solid var(--texto);outline-offset:4px}
+.ini .perfil .eje{display:flex;justify-content:space-between;margin:0;padding:.6rem 1.5rem .9rem;border-top:1px solid var(--borde)}
+@media (max-width:860px){.ini .llega{margin-top:2rem} .ini .llega .t3{margin-bottom:.8rem} .ini .portada{padding-bottom:2.8rem} .con-foto .sendero{height:calc(100% + 4.9rem)} .ini .perfil .eje{padding:.5rem 1.2rem .7rem}}
+
+/* v7.1: en el comparativo, el mensaje empieza a la altura de la tarjeta del reloj */
+.ini .junto{align-items:start} .ini .junto>.msg{align-self:start;margin-top:0}
+
+/* el reloj y Runcierge, lado a lado. Dos columnas también en el teléfono; una línea cruza cada renglón para que el dato y su explicación se lean juntos */
+.vs .quien,.vs li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--col)}
+.vs .quien{padding-bottom:1rem} .vs .quien p{display:flex;align-items:center;gap:.6rem;margin:0}
+.vs .quien b{font-size:var(--t3);line-height:1.2;letter-spacing:-.02em} .vs .quien span{font-size:var(--t5);color:var(--dim)}
+.vs .quien i{display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--lima);color:var(--sobre-lima);font:700 var(--t5)/1 var(--sans)}
+.vs li{border-top:1px solid var(--borde);padding:1.5rem 0;align-items:start}
+.vs .dato{margin:0;font-size:var(--t4);line-height:1.4;color:var(--texto)}
+.vs .dato b{display:block;font-size:var(--t2);line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-bottom:.35rem}
+.vs .dice{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;min-width:0} .vs .dice .chico{margin:0 0 -.4rem;line-height:1.4}
+.ini .vs .globo{max-width:min(100%,29rem);padding:.75rem 1rem} .ini .vs .globo p{text-wrap:pretty}
+.vs .mio{align-self:flex-end;margin:0;background:var(--wash);border:1px solid var(--lima-d);border-radius:var(--r) 4px var(--r) var(--r);padding:.6rem 1rem .7rem;font-size:var(--t4);line-height:1.4;color:var(--texto)}
+.vs .mio span{display:block;font-size:var(--t5);color:var(--dim)}
+.ini #asi .pie{margin-top:0;padding-top:1.2rem;border-top:1px solid var(--borde)}
+@media (max-width:860px){
+  .vs .quien,.vs li{grid-template-columns:7.6rem minmax(0,1fr);column-gap:1rem}
+  .vs .quien{align-items:start;padding-bottom:.8rem} .vs .quien p{display:grid;grid-template-columns:auto 1fr;gap:0 .5rem} .vs .quien span{grid-column:1/-1} .vs .quien p:first-child b{grid-column:1/-1} .vs .quien b{font-size:var(--t4);line-height:1.5rem} .vs .quien span{display:block;margin:.1rem 0 0}
+  .vs .quien i{width:1.5rem;height:1.5rem}
+  .vs li{padding:1rem 0} .vs .dato{font-size:var(--t5)} .vs .dato b{font-size:var(--t3);margin-bottom:.25rem} .ini .vs .globo{padding:.65rem .85rem}
+}
 </style>
 
 <header class="in arriba">
   <a class="logo" href="#inicio">Runcierge</a>
-  <nav class="nav" aria-label="Principal"><button class="inv" type="button" data-abre="estado" data-entrar>Entrar</button></nav>
+  <nav class="nav" aria-label="Principal"><a href="#tu">Pruébalo</a><button class="inv" type="button" data-abre="estado" data-entrar>Entrar</button></nav>
 </header>
 
 <!-- Home -->
-<main>
-<section class="portada" id="inicio">
+<main class="ini">
+<section class="portada con-foto" id="inicio"><img class="sendero" src="img/sendero.jpg" alt="" width="1264" height="848">
   <div class="in">
     <h1>Tú solo preocúpate por correr.</h1>
-    <ul class="hs"><li class="hoy">Runcierge lee cada uno de tus entrenamientos.</li></ul>
-    <div class="acciones"><a class="btn" href="#cierre">Quiero ser de los primeros</a></div>
-<figure class="rec" id="recorrido">
-<h2>Terminas de correr y te llega esto, sin pedirlo.</h2>
-<article class="msg" aria-label="Ejemplo de mensaje, con una corrida real"><div class="hd"><i>R</i>Runcierge<span>corrida real</span></div><p><b>Es <mark>lo más largo</mark> que has corrido fuera de montaña en los tres meses que tengo de ti.</b> La anterior duró 75 min.</p><p class="reloj">90 min · 13.98 km · 6:27 por km · pulso 128 · 60 m de subida</p></article>
-<div class="acciones"><button class="btn sec" type="button" data-abre="codigo">Tengo código</button><a class="liga" href="#tu">Pruébalo ↓</a></div>
-<p class="nota">Te llega el mensaje, no el dibujo: Runcierge no guarda por dónde corres. Parte de una corrida real, dibujada con permiso de quien la corrió.</p>
-<div class="rec-mapa">
-<svg class="rec-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 174" role="img" aria-labelledby="recAlt">
-  <title id="recAlt">Parte del recorrido de una corrida real, sin mapa. Está marcado del minuto 75 en adelante: 15 minutos más de lo que duró la anterior.</title>
-  <defs><radialGradient id="recG0"><stop stop-opacity=".45"/><stop offset="1" stop-opacity="0"/></radialGradient><radialGradient id="recG1"><stop offset=".5"/><stop offset="1" stop-opacity="0"/></radialGradient><mask id="recM" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="174"><rect width="360" height="174" fill="#fff"/><circle cx="-2.2" cy="22.0" r="150" fill="url(#recG0)"/><circle cx="342.0" cy="139.3" r="22" fill="url(#recG1)"/></mask></defs>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#recM)">
-    <path class="rec-todo" d="M-2.2 22.0L-2.7 25.3L25.4 31.0L33.1 33.2L34.3 35.4L52.5 38.3L53.2 40.2L51.4 49.5L51.9 53.1L128.5 69.0L153.4 78.7L220.8 94.9"/>
-    <path class="rec-halo" d="M220.8 94.9L267.7 106.2L294.5 109.8L300.6 114.4L316.6 119.3L316.5 122.5L310.3 131.7L297.1 128.7L294.0 135.1L289.2 133.6L287.5 134.2L283.6 149.5L294.8 152.9L299.2 147.4L299.5 144.9L303.4 143.6L306.2 145.5L312.8 146.4L329.0 155.9L331.5 156.1L332.6 155.4L334.8 147.4L342.0 139.3"/>
-    <path class="rec-luz" pathLength="1" d="M220.8 94.9L267.7 106.2L294.5 109.8L300.6 114.4L316.6 119.3L316.5 122.5L310.3 131.7L297.1 128.7L294.0 135.1L289.2 133.6L287.5 134.2L283.6 149.5L294.8 152.9L299.2 147.4L299.5 144.9L303.4 143.6L306.2 145.5L312.8 146.4L329.0 155.9L331.5 156.1L332.6 155.4L334.8 147.4L342.0 139.3"/>
-  </g>
-  <circle class="rec-pto" cx="220.8" cy="94.9" r="5"/>
-  <text class="rec-et" text-anchor="end" x="218.8" y="121.9">Minuto 75: hasta aquí</text>
-  <text class="rec-et" text-anchor="end" x="218.8" y="138.9">duró la anterior</text>
-  <text class="rec-et rec-mas" x="236.8" y="80.9">15 min más</text>
-</svg>
-</div>
-</figure>
-  </div>
-</section>
-
-<section class="bloque" id="diferencia">
-  <div class="in">
-    <h2>¿Cuál es la diferencia?</h2>
-    <p class="tesis">Sí, a tu IA le preguntas y te dirá qué hiciste. Runcierge recuerda qué hiciste y sabe qué significa.</p>
-    <ul class="hs"><li class="hoy">Cuando hay algo que decir de tu entrenamiento, el mensaje empieza por ahí. Cuando no, te da tus datos y ya.</li><li class="hoy">Al subir tu historial, tu lectura inicial te dice cómo has entrenado en tus últimos meses.</li></ul>
-  </div>
-</section>
-
-<section class="bloque" id="asi">
-  <div class="in">
-    <p class="ceja">Así te escribe</p>
-    <p class="lead">Son los mensajes que manda hoy, con números de ejemplo.</p>
-    <h3 class="pos"><b>01</b>Criterio fijo</h3>
-    <ul class="hs"><li class="hoy">Todo sale de un dato real y de una regla definida: así no se inventa nada.</li></ul>
-    <div class="par">
-      <article class="msg" aria-label="Mensaje de ejemplo, números inventados"><div class="hd"><i>R</i>Runcierge<span>ejemplo, números inventados</span></div><p>32 de tus 45 minutos fueron suaves, con el pulso que me diste.</p><p>45 min · 6.40 km · 7:02 por km · pulso 146 · 22 m de subida<br>Esta semana: 2 entrenamientos, 90 min</p></article>
-      <figure class="foto"><img src="img/noche.jpg" alt="Buró de noche con el reloj cargando junto al teléfono" loading="lazy" decoding="async"></figure>
+    <p class="sub que"><b>De lo demás se encarga Runcierge,</b> la plataforma que te dice cómo te fue, qué tenis llevar y qué comer en la montaña.</p>
+    <div class="acciones"><a class="btn" href="#cierre">Quiero ser de los primeros</a><button class="btn sec" type="button" data-abre="codigo">Tengo código</button></div>
+    <p class="pide">Cómo te fue: necesitas un Garmin y te llega por Telegram. Tenis y nutrición: más abajo, sin registrarte.</p>
+    <div class="llega" id="llega">
+      <h2 class="t3">Terminas de correr y te llega esto.</h2>
+      <article class="msg" aria-label="Mensaje de ejemplo, números inventados"><div class="hd"><i>R</i>Runcierge<span>ejemplo</span></div><div class="globo"><p>Es tu salida a montaña con más subida en 6 semanas: 610 m. La que le sigue tuvo 420 m. En montaña, la subida dice más del trabajo que los kilómetros.</p><p>98 min · 10.90 km · 8:59 por km · pulso 151 · 610 m de subida<br>Esta semana: 5 entrenamientos, 4 h 05 min</p><time>9:40</time></div></article>
     </div>
   </div>
 </section>
 
-<section class="bloque" id="proactivos">
+<section class="banda" id="diferencia">
   <div class="in">
-    <h3 class="pos"><b>02</b>Mensajes proactivos</h3>
-    <ul class="hs"><li class="hoy">Te escribe al terminar cada entrenamiento, sin que se lo pidas. Cuando no hay nada que destacar, te manda solo tus datos.</li><li class="hoy">En la noche, si pegaste tu plan, te dice qué te toca mañana y en qué fijarte.</li></ul>
-    <div class="par">
-      <article class="msg" aria-label="Mensaje de ejemplo, números inventados"><div class="hd"><i>R</i>Runcierge<span>ejemplo, números inventados</span></div><p>Tu segundo trote de la semana.</p><p>46 min · 6.50 km · 7:04 por km · pulso 152 · 24 m de subida</p></article>
-      <figure class="foto"><img src="img/reloj.jpg" alt="Muñeca enlodada con el reloj mostrando un mapa" loading="lazy" decoding="async"></figure>
+    <h2 class="t3">¿Que no lo hace ya mi IA?</h2>
+    <p class="tesis"><span>Tu IA espera a que le preguntes.</span> Runcierge te escribe después de cada entrenamiento: recuerda qué hiciste y sabe qué significa.</p>
+    <div class="dos criterio">
+      <h3>Criterio fijo</h3>
+      <p>Todo sale de un dato real y de una regla definida: así no se inventa nada.</p>
     </div>
   </div>
 </section>
 
-<section class="bloque" id="memoria">
+<section class="tramo alto" id="proactivos">
   <div class="in">
-    <h3 class="pos"><b>03</b>Memoria activa</h3>
-    <ul class="hs"><li class="hoy">Lee tus entrenamientos y registra tus datos: así te compara contra ti mismo.</li></ul>
-    <article class="msg" aria-label="Mensaje de ejemplo, números inventados"><div class="hd"><i>R</i>Runcierge<span>ejemplo, números inventados</span></div><p>Ya tienes completa tu semana típica: llevas 3 h 55 min y la típica es de 3 h 30 min.</p><p>62 min · 9.00 km · 6:53 por km · pulso 147 · 35 m de subida</p></article>
+    <header class="dos"><div><h2>Antes de que preguntes qué toca mañana, ya te escribí.</h2></div>
+      <div class="intro"><h3 class="t3">Mensajes proactivos</h3><p>Te escribo al terminar cada entrenamiento, sin que me lo pidas. Si no hay nada que destacar, te mando tus datos. Con tu plan, también te digo qué sigue y, en la noche, en qué fijarte mañana.</p></div></header>
+    <div class="dos escena">
+      <article class="msg" aria-label="Mensaje de ejemplo, números inventados"><div class="hd"><i>R</i>Runcierge<span>ejemplo</span></div><div class="globo"><p>Mañana: correr larga de 90 min en montaña<br>En una larga de montaña, caminar también cuenta: lo central es el tiempo en movimiento.</p><time>20:00</time></div></article>
+      <span class="foto"><img src="img/noche.jpg" alt="Buró de noche con el reloj cargando junto al teléfono" loading="lazy" decoding="async"></span>
+    </div>
   </div>
 </section>
 
-<section class="bloque" id="trail">
+<section class="tramo" id="trail">
   <div class="in">
-    <h3 class="pos"><b>04</b>Listo para Trail</h3>
-    <ul class="hs"><li class="hoy">Lee la subida de cada entrenamiento y distingue cuando fuiste a la montaña.</li></ul>
-    <article class="msg" aria-label="Mensaje de ejemplo, números inventados"><div class="hd"><i>R</i>Runcierge<span>ejemplo, números inventados</span></div><p>Es tu salida a montaña con más subida en 6 semanas: 610 m. La que le sigue tuvo 420 m. En montaña, la subida dice más del trabajo que los kilómetros.</p><p>98 min · 10.90 km · 8:59 por km · pulso 151 · 610 m de subida<br>Esta semana: 2 entrenamientos, 2 h 25 min</p></article>
-    <div class="instrumentos">
-      <div class="ins"><figure class="foto"><img src="img/tenis.jpg" alt="Tenis de trail enlodados sobre roca" loading="lazy" decoding="async"></figure><h3>Encuentra tu tenis correcto</h3><ul class="hs"><li class="hoy">Tenis ideal: contestas unas preguntas y te da un par y dos alternativas, con dónde comprarlos. Sin cuenta.</li></ul></div>
-      <div class="ins"><figure class="foto"><img src="img/nutricion.jpg" alt="Geles, dátiles y botellas blandas sobre madera" loading="lazy" decoding="async"></figure><h3>Lo que comes en la montaña</h3><ul class="hs"><li class="hoy">Nutrición ideal: carbohidratos, líquido y sodio por hora para tu próximo largo, con qué productos. Sin cuenta.</li></ul></div>
+    <header class="dos"><div><h2>Tú entrenas.<br>Yo leo después.</h2></div>
+      <div class="intro"><h3 class="t3">Listo para Trail</h3><p>Cuando vas a la montaña, comparo tu subida y tu tiempo, no tu ritmo.</p></div></header>
+    <div class="viaje" id="viaje"><div class="perfil" id="perfil" data-h="300" data-km="10.9" data-p="286,0,0;285.8,1,0;285.3,2,1;284.4,4,1;283.3,7,2;282.1,10,2;280.7,14,3;279.2,18,3;277.8,21,4;276.4,25,4;275.1,28,4;274,31,5;273.1,34,5;272.5,35,6;272.3,36,6;272.3,36,6;272.6,36,7;272.9,36,7;273.4,36,8;274,36,8;274.6,36,8;275.2,36,9;275.7,36,9;276.2,36,9;276.7,36,10;277,36,10;277.1,36,10;277,36,11;276.5,37,11;275.6,40,12;274.3,43,12;272.8,47,12;271,52,13;268.9,57,14;266.7,63,14;264.3,69,15;261.8,75,15;259.2,82,16;256.6,89,16;253.9,96,17;251.3,103,18;248.7,109,18;246.3,116,19;243.9,122,19;241.8,127,20;239.8,133,20;238.1,137,21;236.6,141,21;235.5,144,22;234.7,146,22;234.3,147,23;234.3,147,23;234.7,147,23;235.3,147,24;236.2,147,24;237.3,147,24;238.5,147,25;239.7,147,25;240.8,147,25;241.9,147,26;242.8,147,26;243.5,147,26;243.9,147,27;243.9,147,27;243.5,148,27;242.6,150,28;241.3,153,28;239.7,158,29;237.8,163,29;235.5,169,30;233,175,31;230.3,182,31;227.3,190,32;224.2,198,32;221,206,33;217.7,215,34;214.4,223,34;211,232,35;207.6,241,36;204.3,250,36;201,258,37;197.9,266,38;194.9,274,38;192,281,39;189.4,288,39;187.1,294,40;185,300,40;183.2,304,41;181.8,308,41;180.8,311,42;180.2,312,42;180.1,313,43;180.3,313,43;180.9,313,43;181.8,313,44;182.8,313,44;183.8,313,44;184.9,313,45;185.9,313,45;186.6,313,45;187.2,313,46;187.3,313,46;186.9,314,47;185.8,316,47;184.1,321,47;181.9,327,48;179.1,334,49;175.9,342,49;172.2,352,50;168.3,362,51;164.1,373,51;159.6,384,52;155,396,53;150.2,409,54;145.4,421,54;140.6,434,55;135.9,446,56;131.3,458,57;126.8,470,57;122.5,481,58;118.6,491,59;114.9,500,60;111.7,509,60;108.9,516,61;106.6,522,61;104.8,527,62;103.7,530,62;103.2,531,63;103.4,531,63;104.1,531,63;105.1,531,64;106.5,531,64;108.1,531,64;109.7,531,65;111.4,531,65;113,531,66;114.5,531,66;115.7,531,66;116.5,531,67;116.9,531,67;116.7,531,67;115.6,534,68;113.8,539,68;111.4,545,69;108.8,552,69;105.9,559,70;103.1,567,71;100.6,573,71;98.4,579,72;96.8,583,72;96,585,73;96.1,585,73;97.1,585,73;98.9,585,74;101.5,585,74;104.6,585,74;108.4,585,75;112.6,585,75;117.2,585,75;122.2,585,76;127.4,585,76;132.7,585,77;138.1,585,77;143.6,585,77;148.9,585,78;154.1,585,78;159,585,78;163.6,585,79;167.8,585,79;171.5,585,79;174.7,585,80;177.2,585,80;178.9,585,80;179.9,585,81;180,585,81;179.4,587,81;178.5,589,82;177.2,592,82;175.9,596,83;174.6,599,83;173.6,602,84;172.9,604,84;172.8,604,84;173.7,604,85;175.6,604,85;178.4,604,86;181.8,604,86;186,604,86;190.6,604,87;195.7,604,87;201,604,87;206.6,604,88;212.2,604,88;217.8,604,88;223.3,604,89;228.5,604,89;233.4,604,89;237.8,604,90;241.6,604,90;244.7,604,90;247,604,91;248.4,604,91;248.8,604,91;248.7,604,92;248.4,605,92;248,606,93;247.5,607,93;247.1,608,93;246.7,609,94;246.5,610,94;246.4,610,95;247.7,610,95;250.8,610,95;255.2,610,96;260.6,610,96;266.5,610,96;272.3,610,97;277.6,610,97;281.9,610,97;284.9,610,98;286,610,98" data-paras="3,6,10.9">
+      <p class="cuenta" aria-hidden="true"><b><span id="pfM">610</span> m</b> de subida · km <span id="pfK">10.90</span> · <span id="pfT">98</span> min</p>
+      <p class="ej" aria-hidden="true">ejemplo</p>
+      <div class="plano"><svg viewBox="0 0 1000 300" preserveAspectRatio="none" role="img" aria-label="Perfil de ejemplo: 610 metros de subida en 10.9 kilómetros. En el kilómetro 6 ya pasaste los 420 metros, tu máximo en una salida a montaña en 6 semanas."><defs><clipPath id="pfC"><rect id="pfR" x="0" y="0" width="1000" height="300"/></clipPath></defs>
+      <path class="fondo" d="M0.0 286.0L4.4 285.8L8.8 285.3L13.2 284.4L17.6 283.3L22.0 282.1L26.5 280.7L30.9 279.2L35.3 277.8L39.7 276.4L44.1 275.1L48.5 274.0L52.9 273.1L57.3 272.5L61.7 272.3L66.1 272.3L70.5 272.6L75.0 272.9L79.4 273.4L83.8 274.0L88.2 274.6L92.6 275.2L97.0 275.7L101.4 276.2L105.8 276.7L110.2 277.0L114.6 277.1L119.0 277.0L123.5 276.5L127.9 275.6L132.3 274.3L136.7 272.8L141.1 271.0L145.5 268.9L149.9 266.7L154.3 264.3L158.7 261.8L163.1 259.2L167.5 256.6L172.0 253.9L176.4 251.3L180.8 248.7L185.2 246.3L189.6 243.9L194.0 241.8L198.4 239.8L202.8 238.1L207.2 236.6L211.6 235.5L216.0 234.7L220.5 234.3L224.9 234.3L229.3 234.7L233.7 235.3L238.1 236.2L242.5 237.3L246.9 238.5L251.3 239.7L255.7 240.8L260.1 241.9L264.5 242.8L269.0 243.5L273.4 243.9L277.8 243.9L282.2 243.5L286.6 242.6L291.0 241.3L295.4 239.7L299.8 237.8L304.2 235.5L308.6 233.0L313.0 230.3L317.5 227.3L321.9 224.2L326.3 221.0L330.7 217.7L335.1 214.4L339.5 211.0L343.9 207.6L348.3 204.3L352.7 201.0L357.1 197.9L361.5 194.9L366.0 192.0L370.4 189.4L374.8 187.1L379.2 185.0L383.6 183.2L388.0 181.8L392.4 180.8L396.8 180.2L401.2 180.1L405.6 180.3L410.0 180.9L414.5 181.8L418.9 182.8L423.3 183.8L427.7 184.9L432.1 185.9L436.5 186.6L440.9 187.2L445.3 187.3L449.7 186.9L454.1 185.8L458.5 184.1L463.0 181.9L467.4 179.1L471.8 175.9L476.2 172.2L480.6 168.3L485.0 164.1L489.4 159.6L493.8 155.0L498.2 150.2L502.6 145.4L507.0 140.6L511.5 135.9L515.9 131.3L520.3 126.8L524.7 122.5L529.1 118.6L533.5 114.9L537.9 111.7L542.3 108.9L546.7 106.6L551.1 104.8L555.5 103.7L560.0 103.2L564.4 103.4L568.8 104.1L573.2 105.1L577.6 106.5L582.0 108.1L586.4 109.7L590.8 111.4L595.2 113.0L599.6 114.5L604.0 115.7L608.5 116.5L612.9 116.9L617.3 116.7L621.7 115.6L626.1 113.8L630.5 111.4L634.9 108.8L639.3 105.9L643.7 103.1L648.1 100.6L652.5 98.4L657.0 96.8L661.4 96.0L665.8 96.1L670.2 97.1L674.6 98.9L679.0 101.5L683.4 104.6L687.8 108.4L692.2 112.6L696.6 117.2L701.0 122.2L705.5 127.4L709.9 132.7L714.3 138.1L718.7 143.6L723.1 148.9L727.5 154.1L731.9 159.0L736.3 163.6L740.7 167.8L745.1 171.5L749.5 174.7L754.0 177.2L758.4 178.9L762.8 179.9L767.2 180.0L771.6 179.4L776.0 178.5L780.4 177.2L784.8 175.9L789.2 174.6L793.6 173.6L798.0 172.9L802.5 172.8L806.9 173.7L811.3 175.6L815.7 178.4L820.1 181.8L824.5 186.0L828.9 190.6L833.3 195.7L837.7 201.0L842.1 206.6L846.5 212.2L851.0 217.8L855.4 223.3L859.8 228.5L864.2 233.4L868.6 237.8L873.0 241.6L877.4 244.7L881.8 247.0L886.2 248.4L890.6 248.8L895.0 248.7L899.5 248.4L903.9 248.0L908.3 247.5L912.7 247.1L917.1 246.7L921.5 246.5L925.9 246.4L930.3 247.7L934.7 250.8L939.1 255.2L943.5 260.6L948.0 266.5L952.4 272.3L956.8 277.6L961.2 281.9L965.6 284.9L970.0 286.0L970.0 300L0.0 300Z"/><g clip-path="url(#pfC)"><path class="a1" d="M0.0 286.0L4.4 285.8L8.8 285.3L13.2 284.4L17.6 283.3L22.0 282.1L26.5 280.7L30.9 279.2L35.3 277.8L39.7 276.4L44.1 275.1L48.5 274.0L52.9 273.1L57.3 272.5L61.7 272.3L66.1 272.3L70.5 272.6L75.0 272.9L79.4 273.4L83.8 274.0L88.2 274.6L92.6 275.2L97.0 275.7L101.4 276.2L105.8 276.7L110.2 277.0L114.6 277.1L119.0 277.0L123.5 276.5L127.9 275.6L132.3 274.3L136.7 272.8L141.1 271.0L145.5 268.9L149.9 266.7L154.3 264.3L158.7 261.8L163.1 259.2L167.5 256.6L172.0 253.9L176.4 251.3L180.8 248.7L185.2 246.3L189.6 243.9L194.0 241.8L198.4 239.8L202.8 238.1L207.2 236.6L211.6 235.5L216.0 234.7L220.5 234.3L224.9 234.3L229.3 234.7L233.7 235.3L238.1 236.2L242.5 237.3L246.9 238.5L251.3 239.7L255.7 240.8L260.1 241.9L264.5 242.8L269.0 243.5L273.4 243.9L277.8 243.9L282.2 243.5L286.6 242.6L291.0 241.3L295.4 239.7L299.8 237.8L304.2 235.5L308.6 233.0L313.0 230.3L317.5 227.3L321.9 224.2L326.3 221.0L330.7 217.7L335.1 214.4L339.5 211.0L343.9 207.6L348.3 204.3L352.7 201.0L357.1 197.9L361.5 194.9L366.0 192.0L370.4 189.4L374.8 187.1L379.2 185.0L383.6 183.2L388.0 181.8L392.4 180.8L396.8 180.2L401.2 180.1L405.6 180.3L410.0 180.9L414.5 181.8L418.9 182.8L423.3 183.8L427.7 184.9L432.1 185.9L436.5 186.6L440.9 187.2L445.3 187.3L449.7 186.9L454.1 185.8L458.5 184.1L463.0 181.9L467.4 179.1L471.8 175.9L476.2 172.2L480.6 168.3L485.0 164.1L489.4 159.6L493.8 155.0L498.2 150.2L502.6 145.4L502.6 300L0.0 300Z"/><path class="a2" d="M502.6 145.4L507.0 140.6L511.5 135.9L515.9 131.3L520.3 126.8L524.7 122.5L529.1 118.6L533.5 114.9L537.9 111.7L542.3 108.9L546.7 106.6L551.1 104.8L555.5 103.7L560.0 103.2L564.4 103.4L568.8 104.1L573.2 105.1L577.6 106.5L582.0 108.1L586.4 109.7L590.8 111.4L595.2 113.0L599.6 114.5L604.0 115.7L608.5 116.5L612.9 116.9L617.3 116.7L621.7 115.6L626.1 113.8L630.5 111.4L634.9 108.8L639.3 105.9L643.7 103.1L648.1 100.6L652.5 98.4L657.0 96.8L661.4 96.0L665.8 96.1L670.2 97.1L674.6 98.9L679.0 101.5L683.4 104.6L687.8 108.4L692.2 112.6L696.6 117.2L701.0 122.2L705.5 127.4L709.9 132.7L714.3 138.1L718.7 143.6L723.1 148.9L727.5 154.1L731.9 159.0L736.3 163.6L740.7 167.8L745.1 171.5L749.5 174.7L754.0 177.2L758.4 178.9L762.8 179.9L767.2 180.0L771.6 179.4L776.0 178.5L780.4 177.2L784.8 175.9L789.2 174.6L793.6 173.6L798.0 172.9L802.5 172.8L806.9 173.7L811.3 175.6L815.7 178.4L820.1 181.8L824.5 186.0L828.9 190.6L833.3 195.7L837.7 201.0L842.1 206.6L846.5 212.2L851.0 217.8L855.4 223.3L859.8 228.5L864.2 233.4L868.6 237.8L873.0 241.6L877.4 244.7L881.8 247.0L886.2 248.4L890.6 248.8L895.0 248.7L899.5 248.4L903.9 248.0L908.3 247.5L912.7 247.1L917.1 246.7L921.5 246.5L925.9 246.4L930.3 247.7L934.7 250.8L939.1 255.2L943.5 260.6L948.0 266.5L952.4 272.3L956.8 277.6L961.2 281.9L965.6 284.9L970.0 286.0L970.0 300L502.6 300Z"/><path class="l1" d="M0.0 286.0L4.4 285.8L8.8 285.3L13.2 284.4L17.6 283.3L22.0 282.1L26.5 280.7L30.9 279.2L35.3 277.8L39.7 276.4L44.1 275.1L48.5 274.0L52.9 273.1L57.3 272.5L61.7 272.3L66.1 272.3L70.5 272.6L75.0 272.9L79.4 273.4L83.8 274.0L88.2 274.6L92.6 275.2L97.0 275.7L101.4 276.2L105.8 276.7L110.2 277.0L114.6 277.1L119.0 277.0L123.5 276.5L127.9 275.6L132.3 274.3L136.7 272.8L141.1 271.0L145.5 268.9L149.9 266.7L154.3 264.3L158.7 261.8L163.1 259.2L167.5 256.6L172.0 253.9L176.4 251.3L180.8 248.7L185.2 246.3L189.6 243.9L194.0 241.8L198.4 239.8L202.8 238.1L207.2 236.6L211.6 235.5L216.0 234.7L220.5 234.3L224.9 234.3L229.3 234.7L233.7 235.3L238.1 236.2L242.5 237.3L246.9 238.5L251.3 239.7L255.7 240.8L260.1 241.9L264.5 242.8L269.0 243.5L273.4 243.9L277.8 243.9L282.2 243.5L286.6 242.6L291.0 241.3L295.4 239.7L299.8 237.8L304.2 235.5L308.6 233.0L313.0 230.3L317.5 227.3L321.9 224.2L326.3 221.0L330.7 217.7L335.1 214.4L339.5 211.0L343.9 207.6L348.3 204.3L352.7 201.0L357.1 197.9L361.5 194.9L366.0 192.0L370.4 189.4L374.8 187.1L379.2 185.0L383.6 183.2L388.0 181.8L392.4 180.8L396.8 180.2L401.2 180.1L405.6 180.3L410.0 180.9L414.5 181.8L418.9 182.8L423.3 183.8L427.7 184.9L432.1 185.9L436.5 186.6L440.9 187.2L445.3 187.3L449.7 186.9L454.1 185.8L458.5 184.1L463.0 181.9L467.4 179.1L471.8 175.9L476.2 172.2L480.6 168.3L485.0 164.1L489.4 159.6L493.8 155.0L498.2 150.2L502.6 145.4"/><path class="l2" d="M502.6 145.4L507.0 140.6L511.5 135.9L515.9 131.3L520.3 126.8L524.7 122.5L529.1 118.6L533.5 114.9L537.9 111.7L542.3 108.9L546.7 106.6L551.1 104.8L555.5 103.7L560.0 103.2L564.4 103.4L568.8 104.1L573.2 105.1L577.6 106.5L582.0 108.1L586.4 109.7L590.8 111.4L595.2 113.0L599.6 114.5L604.0 115.7L608.5 116.5L612.9 116.9L617.3 116.7L621.7 115.6L626.1 113.8L630.5 111.4L634.9 108.8L639.3 105.9L643.7 103.1L648.1 100.6L652.5 98.4L657.0 96.8L661.4 96.0L665.8 96.1L670.2 97.1L674.6 98.9L679.0 101.5L683.4 104.6L687.8 108.4L692.2 112.6L696.6 117.2L701.0 122.2L705.5 127.4L709.9 132.7L714.3 138.1L718.7 143.6L723.1 148.9L727.5 154.1L731.9 159.0L736.3 163.6L740.7 167.8L745.1 171.5L749.5 174.7L754.0 177.2L758.4 178.9L762.8 179.9L767.2 180.0L771.6 179.4L776.0 178.5L780.4 177.2L784.8 175.9L789.2 174.6L793.6 173.6L798.0 172.9L802.5 172.8L806.9 173.7L811.3 175.6L815.7 178.4L820.1 181.8L824.5 186.0L828.9 190.6L833.3 195.7L837.7 201.0L842.1 206.6L846.5 212.2L851.0 217.8L855.4 223.3L859.8 228.5L864.2 233.4L868.6 237.8L873.0 241.6L877.4 244.7L881.8 247.0L886.2 248.4L890.6 248.8L895.0 248.7L899.5 248.4L903.9 248.0L908.3 247.5L912.7 247.1L917.1 246.7L921.5 246.5L925.9 246.4L930.3 247.7L934.7 250.8L939.1 255.2L943.5 260.6L948.0 266.5L952.4 272.3L956.8 277.6L961.2 281.9L965.6 284.9L970.0 286.0"/></g></svg>
+      <i class="marca" style="left:50.26%;top:48.47%" aria-hidden="true"><span>420 m: tu máximo <br>en montaña</span></i><i class="punto" id="pfP" aria-hidden="true" style="left:97%;top:95.33%"></i><input type="range" id="pfS" min="0" max="10.9" step="0.01" value="10.9" aria-label="Recorre el perfil" aria-valuetext="Kilómetro 10.9, 610 m de subida, 98 min"></div>
+      <p class="chico eje" aria-hidden="true"><span>km 0</span><span class="pista">Arrastra para recorrerla</span><span>km 10.9</span></p>
     </div>
-    <!-- las dos herramientas, embebidas como hoy -->
-    <div class="herr" id="herramientas" style="display:grid;gap:1.3rem">
-    <div class="tabs" id="herrElige" role="group" aria-label="Elige una herramienta">
-      <button class="tab" type="button" id="tabTenis" aria-controls="tenisPanel" aria-expanded="false" data-w="tenis"><span class="k">Tenis ideal</span><b>¿Qué tenis de trail te conviene?</b><span class="ir">Empezar →</span></button>
-      <button class="tab" type="button" id="tabNutri" aria-controls="wPanel" aria-expanded="false" data-w="nutricion"><span class="k">Nutrición ideal</span><b>¿Qué llevar en la sesión de mañana?</b><span class="ir">Empezar →</span></button>
+    <ol class="paras" id="paras"><li class="ya"><b>km 3</b><div><h3>147 m de subida</h3><p>26 min</p></div></li><li class="ya"><b>km 6</b><div><h3>Ya pasaste los 420 m</h3><p>60 min. Era tu máximo en una salida a montaña en 6 semanas.</p></div></li><li class="ya"><b>km 10.9</b><div><h3>610 m de subida</h3><p>98 min. Terminas y te escribo.</p></div></li></ol></div>
+    <p class="chico pie">Números de ejemplo. Te llega el mensaje, no la gráfica.</p>
+  </div>
+</section>
+
+<section class="tramo alto" id="asi">
+  <div class="in">
+    <header class="dos"><div><h2>Tu reloj mide.<br>Runcierge te lo explica.</h2></div>
+      <div class="intro"><h3 class="t3">La misma corrida, lado a lado</h3><p>Leo cada entrenamiento y lo comparo con tu historial y con tu plan.</p></div></header>
+    <div class="vs">
+      <div class="quien"><p><b>Tu reloj</b><span>Garmin Enduro 2</span></p><p><i aria-hidden="true">R</i><b>Runcierge</b><span>Garmin Enduro 2</span></p></div>
+      <ul><li><p class="dato"><b>128 ppm</b>Frecuencia cardiaca media</p><div class="dice"><div class="globo"><p>Tu pulso promedio fue de 128; tu plan pedía de 125 a 140.</p></div></div></li><li><p class="dato"><b>1:30:18</b>Tiempo total</p><div class="dice"><div class="globo"><p>Es lo más largo que has corrido fuera de montaña en los tres meses que tengo de ti. La anterior duró 75 min.</p></div></div></li><li><p class="dato"><b>13.98 km</b>Distancia</p><div class="dice"><p class="chico">En la noche</p><div class="globo"><p>Tu semana: 3 h 40 min en 5 entrenamientos.</p></div></div></li></ul>
+    </div>
+    <p class="chico pie">Parte de lo que da tu reloj. Sesión real, con permiso de quien la corrió, y con su plan.</p>
+  </div>
+</section>
+
+<section class="tramo" id="tu">
+  <div class="in">
+    <header class="dos">
+      <div><h2>Pruébalo hoy, sin conectar nada.</h2></div>
+      <div class="intro"><h3 class="t3">Cuéntame tu último entrenamiento</h3><p>Te contesto con reglas fijas, sin inteligencia artificial, y no guardo nada.</p></div>
+    </header>
+    <div class="dos prueba">
+      <div class="probe">
+        <div class="campo"><span class="q">Tu último entrenamiento fue</span><div class="seg" data-p="que" role="group" aria-label="Qué hiciste"><button type="button" data-v="facil" aria-pressed="false">Trote fácil</button><button type="button" data-v="largo" aria-pressed="false">Largo</button><button type="button" data-v="fuerte" aria-pressed="false">Cuestas o series</button><button type="button" data-v="carrera" aria-pressed="false">Carrera</button></div></div>
+        <div class="campo"><label for="pDur">Arrastra: duró <output id="pDurV" for="pDur">1 h 15</output></label><input id="pDur" type="range" min="20" max="240" step="5" value="75"></div>
+        <div class="campo"><span class="q">¿Cómo terminaste?</span><div class="seg" data-p="sens" role="group" aria-label="Cómo terminaste"><button type="button" data-v="fresco" aria-pressed="false">Fresco</button><button type="button" data-v="normal" aria-pressed="false">Cansado, lo normal</button><button type="button" data-v="pesado" aria-pressed="false">Pesado</button><button type="button" data-v="pase" aria-pressed="false">Me pasé</button></div></div>
+      </div>
+      <article class="msg" aria-live="polite"><div class="hd"><i>R</i>Runcierge<span></span></div><div class="globo"><div id="pOut"><p class="ph">Elige qué hiciste y cómo terminaste. Aquí aparece mi respuesta.</p></div><time>ahora</time></div></article>
+      <p class="chico">En tu cuenta, lo de mañana sale de tu plan.</p>
+      <div class="acciones" id="pCta"><a class="btn" href="#cierre">Quiero ser de los primeros</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="tramo alto" id="decide">
+  <div class="in">
+    <header><h2>Dos decisiones que puedes resolver ahora mismo.</h2></header>
+    <div class="herr" id="herramientas">
+    <div class="dos tabs" id="herrElige" role="group" aria-label="Elige una herramienta">
+      <button class="tab" type="button" id="tabTenis" aria-controls="tenisPanel" aria-expanded="false" data-w="tenis"><span class="foto"><img src="img/tenis.jpg" alt="" loading="lazy" decoding="async"></span><span class="k">Tenis ideal</span><b>¿Qué tenis de trail te conviene?</b><span class="de">Contestas unas preguntas y te da un par y dos alternativas, con dónde comprarlos. Sin cuenta.</span><span class="ir">Empezar →</span></button>
+      <button class="tab" type="button" id="tabNutri" aria-controls="wPanel" aria-expanded="false" data-w="nutricion"><span class="foto"><img src="img/nutricion.jpg" alt="" loading="lazy" decoding="async"></span><span class="k">Nutrición ideal</span><b>¿Qué llevar en la sesión de mañana?</b><span class="de">Carbohidratos, líquido y sodio por hora para tu próximo largo, con qué productos. Sin cuenta.</span><span class="ir">Empezar →</span></button>
     </div>
     <div class="herr-barra" id="herrBarra" hidden><div class="t"><span class="k" id="hbK"></span><b id="hbT"></b></div><button class="liga" type="button" id="hbCambia"></button></div>
     <div class="tn" id="tenisPanel" hidden>
@@ -535,57 +963,42 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
       <div class="tn-lado" id="tnLado" aria-live="polite"></div>
     </div>
     <div class="marco" id="wPanel" hidden><iframe id="wFrame" title="Nutrición ideal" loading="lazy"></iframe></div>
-    <div class="marco-pie" id="wPie" hidden><span id="wPieT">Es la herramienta publicada, tal cual.</span><a class="liga" id="wAbrir" href="nutricion/" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a></div>
+    <div class="marco-pie" id="wPie" hidden><span id="wPieT">También está en su propia página.</span><a class="liga" id="wAbrir" href="nutricion/" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a></div>
     </div>
   </div>
 </section>
 
-<section class="bloque" id="garmin">
+<section class="tramo" id="cierre">
   <div class="in">
-    <h3 class="pos"><b>05</b>Acceso a tu Garmin</h3>
-    <ul class="hs"><li class="hoy">Lee tus actividades por la conexión oficial de Garmin.</li><li class="hoy">Tu contraseña la escribes en Garmin, nunca aquí.</li></ul>
-  </div>
-</section>
-
-<section class="bloque" id="ia">
-  <div class="in">
-    <h2>Lo que tu IA no hace</h2>
-    <ul class="hs"><li class="hoy">Escribirte sin que le preguntes: al terminar cada entrenamiento.</li><li class="hoy">Compararte contra tus propios meses, con la misma regla cada vez.</li></ul>
-  </div>
-</section>
-
-<section class="bloque" id="tu">
-  <div class="in">
-    <p class="ceja">Pruébalo hoy, sin conectar nada</p>
-    <h2>Cuéntame tu último entrenamiento.</h2>
-    <ul class="hs"><li class="hoy">Elige qué hiciste, cuánto duró y cómo terminaste. Te contesto con reglas fijas: aquí no hay inteligencia artificial y no guardo nada.</li><li class="hoy">En tu cuenta, si pegas tu plan, cada noche te digo qué te toca mañana.</li></ul>
-    <div class="par">
-      <div class="probe">
-        <div class="campo"><span class="q">Tu último entrenamiento fue</span><div class="seg" data-p="que" role="group" aria-label="Qué hiciste"><button type="button" data-v="facil" aria-pressed="false">Trote fácil</button><button type="button" data-v="largo" aria-pressed="false">Largo</button><button type="button" data-v="fuerte" aria-pressed="false">Cuestas o series</button><button type="button" data-v="carrera" aria-pressed="false">Carrera</button></div></div>
-        <div class="campo"><label for="pDur">Arrastra: duró <output id="pDurV" for="pDur">1 h 15</output></label><input id="pDur" type="range" min="20" max="240" step="5" value="75"></div>
-        <div class="campo"><span class="q">¿Cómo terminaste?</span><div class="seg" data-p="sens" role="group" aria-label="Cómo terminaste"><button type="button" data-v="fresco" aria-pressed="false">Fresco</button><button type="button" data-v="normal" aria-pressed="false">Cansado, lo normal</button><button type="button" data-v="pesado" aria-pressed="false">Pesado</button><button type="button" data-v="pase" aria-pressed="false">Me pasé</button></div></div>
-      </div>
-      <div>
-        <article class="msg" aria-live="polite"><div class="hd"><i>R</i>Runcierge<span>ahora</span></div><div id="pOut"><p class="ph">Elige qué hiciste y cómo terminaste. Aquí aparece mi respuesta.</p></div></article>
-        <div class="acciones" id="pCta"><a class="btn" href="#cierre">Quiero ser de los primeros</a></div>
-      </div>
+    <header><h2>Si quieres ser parte de los primeros, solicita un código aquí.</h2><p class="lista">Tu correo queda en una lista: los códigos se mandan a mano y todavía no hay fecha.</p></header>
+    <div class="dos fin">
+      <div><form class="form" id="wl" novalidate><label for="wlMail">Tu correo<input id="wlMail" type="email" inputmode="email" autocomplete="email" placeholder="tú@correo.com" required aria-describedby="eWl"></label><button class="btn" type="submit">Solicitar código</button></form>
+      <p class="err" id="eWl" aria-live="polite"></p></div>
+      <div class="garmin"><h3 class="t3">Acceso a tu Garmin</h3><ul><li>Leo tus actividades por la conexión oficial de Garmin.</li><li>Tu contraseña la escribes en Garmin, nunca aquí.</li></ul></div>
     </div>
-  </div>
-</section>
-
-<section class="bloque" id="cierre">
-  <div class="in">
-    <button class="inv" type="button" data-abre="codigo" style="justify-self:start">¿Tienes código? Entra</button>
-    <h2>Si quieres ser parte de los primeros, solicita un código aquí.</h2>
-    <form class="form" id="wl" novalidate><label for="wlMail">Tu correo<input id="wlMail" type="email" inputmode="email" autocomplete="email" placeholder="tú@correo.com" required aria-describedby="eWl"></label><button class="btn" type="submit">Solicitar código</button></form>
-    <p class="nota">Solo tu correo. Tu contraseña de Garmin nunca te la pido.</p>
-    <p class="err" id="eWl" aria-live="polite"></p>
-    <footer>
-      <nav aria-label="Pie"><a href="privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a></nav>
-    </footer>
+    <footer><nav aria-label="Pie"><a href="privacidad.html" target="_blank" rel="noopener">Aviso de privacidad</a></nav></footer>
   </div>
 </section>
 </main>
+<script>
+(function(){
+  var v=document.getElementById("viaje"), c=document.getElementById("perfil"); if(!c) return;
+  var p=c.dataset.p.split(";").map(function(x){return x.split(",").map(Number)}), n=p.length-1, H=+c.dataset.h, K=+c.dataset.km, X=c.dataset.paras.split(",").map(Number), li=[].slice.call(document.getElementById("paras").children), $=function(i){return document.getElementById(i)},
+      R=$("pfR"), D=$("pfP"), M=$("pfM"), Q=$("pfK"), T=$("pfT"), S=$("pfS"), MA=c.querySelector(".marca"), km=K, meta=0, anda=0, espera=0, mano=false;
+  function pon(k){ km=k; var u=k/K, i=Math.round(u*n); R.setAttribute("width",u*975); D.style.left=u*97+"%"; D.style.top=p[i][0]/H*100+"%"; M.textContent=p[i][1]; Q.textContent=k.toFixed(2); T.textContent=p[i][2];
+    S.value=k; S.setAttribute("aria-valuetext","Kilómetro "+k.toFixed(2)+", "+p[i][1]+" m de subida, "+p[i][2]+" min");
+    MA.classList.toggle("falta2",p[i][1]<420); var ult=-1; X.forEach(function(x,j){ if(k>=x-.001) ult=j; }); li.forEach(function(e,j){ e.className=(j<=ult?"ya":"")+(j==ult?" va":""); }); }
+  function toma(k){ mano=true; pon(Math.max(0,Math.min(K,k))); }
+  S.addEventListener("input",function(){ toma(+S.value); });
+  S.addEventListener("keydown",function(e){ var m={ArrowRight:.25,ArrowUp:.25,ArrowLeft:-.25,ArrowDown:-.25,PageUp:1,PageDown:-1}[e.key]; if(m){ e.preventDefault(); toma(km+m); } });
+  c.classList.add("viva");
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  function paso(t){ if(mano){ anda=0; return; } if(t<espera){ requestAnimationFrame(paso); return; } var f=meta-km; if(f<.01){ if(f>0) pon(meta); anda=0; return; }
+    var z=Math.min(meta,km+Math.max(.012,Math.min(.06,f*.12))); X.forEach(function(x){ if(km<x-.001&&z>=x){ z=x; espera=t+(x<K?550:0); } }); pon(z); requestAnimationFrame(paso); }
+  function sigue(){ if(mano){ removeEventListener("scroll",sigue); return; } var r=v.getBoundingClientRect(), h=innerHeight, a=h*.78, z=Math.min(h*.45,h-r.height-24), u=Math.max(0,Math.min(1,(a-r.top)/Math.max(160,a-z))); if(u*K>meta){ meta=u*K; if(!anda){ anda=1; requestAnimationFrame(paso); } } if(meta>=K) removeEventListener("scroll",sigue); }
+  if(v.getBoundingClientRect().bottom>innerHeight){ pon(0); addEventListener("scroll",sigue,{passive:true}); sigue(); }
+})();
+</script>
 
 <div class="flujo" id="flujo" hidden role="dialog" aria-modal="true" aria-labelledby="flT">
   <div class="fl-top"><div class="in">
@@ -1520,7 +1933,7 @@ document.getElementById("wl").addEventListener("submit",e=>{ e.preventDefault();
   em.removeAttribute("aria-invalid"); const f=e.target;
   ocupado(f.querySelector("button"),async()=>{ const r=await api("POST","/api/waitlist",{email:v,origen:"home"});
     if(!r.ok){ $("eWl").textContent=r.mensaje; return; } $("eWl").textContent="";
-    const o=document.createElement("p"); o.className="ok"; o.textContent="Recibido: "+v+" quedó en la lista. Los códigos se mandan a mano y todavía no hay fecha."; f.replaceWith(o); }); });
+    const o=document.createElement("p"); o.className="ok"; o.textContent="Recibido: "+v+" quedó en la lista."; f.replaceWith(o); }); });
 })();
 
 /* herramientas. Tenis ideal: nativo, con el motor del widget extraído tal cual (ver MOTOR-TENIS).
@@ -2209,7 +2622,7 @@ function recomendarTenis(p){
     hbT.textContent=k==="tenis"?"¿Qué tenis de trail te conviene?":"¿Qué llevar en la sesión de mañana?";
     hbC.textContent=k==="tenis"?"Cambiar a Nutrición ideal":"Cambiar a Tenis ideal";
     panelT.hidden=k!=="tenis"; panelN.hidden=k!=="nutricion"; pie.hidden=false;
-    document.getElementById("wPieT").textContent=k==="tenis"?"También está en su propia página.":"Es la herramienta publicada, tal cual.";
+    document.getElementById("wPieT").textContent=k==="tenis"?"También está en su propia página.":"También está en su propia página.";
     document.getElementById("wAbrir").href=k==="tenis"?"tenis/":"nutricion/";
     if(k==="nutricion" && !fr.src){ fr.src="nutricion/"; }
   }
