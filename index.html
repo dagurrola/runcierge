@@ -189,6 +189,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 .est .k{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lima);font-weight:700}
 .est .v{font-size:1.15rem;font-weight:700}
 .est .s{color:var(--dim);font-size:.92rem}
+#ePer{grid-column:1/-1;outline:0} #perQ{display:grid;gap:.6rem;justify-items:start} #ePer p{margin:0} #perQ+.ok{margin-top:.5rem} #perQ .err:empty,#perOk:empty{display:none} #perQ .fila-btn{gap:.7rem} #perQ .btn{min-height:44px}
 .estm{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ambar);margin-left:.4rem}
 .est3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:760px){ .est3{grid-template-columns:minmax(0,1fr)} }
@@ -1030,7 +1031,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
     <p class="hora">Acceso por invitación</p>
     <h2>Para leer tu Garmin, necesito tu permiso.</h2>
     <p class="lead">Esto leo y esto hago con tus datos:</p>
-    <label class="check"><input type="checkbox" class="cons" id="c1"><span><b>Leo tus actividades.</b> Los números de cada entrenamiento, como ritmo y pulso, y el pulso que tú me des, solo para escribirte a ti. Según tu reloj, también me llegan sueño, variabilidad de la frecuencia cardiaca, estrés y Body Battery: los guardo y no los uso.</span></label>
+    <label class="check"><input type="checkbox" class="cons" id="c1"><span><b>Leo tus actividades.</b> Los números de cada entrenamiento, como ritmo y pulso, y el pulso que tú me des, solo para escribirte a ti. Según tu reloj, también leo cuánto dormiste y tu Body Battery, para tu mensaje de la noche. Variabilidad de la frecuencia cardiaca y estrés me llegan, los guardo y no los uso.</span></label>
     <label class="check"><input type="checkbox" class="cons" id="c3"><span><b>Puedes desconectar y borrar todo cuando quieras.</b> Las dos cosas, desde tu perfil. En Garmin Connect solo puedes desconectar.</span></label>
     <p class="nota">Detalle completo en el <a href="privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a>.</p>
     <p class="err" id="eAlta" aria-live="polite"></p>
@@ -1141,6 +1142,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
     <h2 id="eHola">Tu perfil</h2>
     <p class="nota" id="eErr" hidden></p>
     <div class="est">
+      <div id="ePer" hidden tabindex="-1"><div id="perQ"><span class="v">¿Uso tu sueño y tu Body Battery en tu mensaje de la noche?</span><p>Hoy los guardo y no los uso. Con tu permiso, te digo cuánto dormiste y te aviso si tu Body Battery está baja antes de una sesión fuerte.</p><a href="privacidad.html" target="_blank" rel="noopener">Aviso de privacidad nuevo</a>
+        <p class="err" id="perE" role="alert"></p><div class="fila-btn"><button class="btn" type="button" id="perSi">Acepto</button><button class="btn sec" type="button" id="perNo">Ahora no</button></div></div><p class="ok" id="perOk" role="status"></p></div>
       <div><span class="k" id="eConK">Conexión</span><span class="v" id="eCon">[tu Garmin]</span><span class="s" id="eConS">Entra con tu invitación para ver tu perfil.</span><button class="atras" type="button" id="bCon" style="justify-self:start" hidden></button></div>
       <div id="eRelC" hidden><span class="k">Tu reloj</span><span class="v" id="eRel"></span><p class="ok" id="relOk" role="status"></p><button class="atras" type="button" id="bRel" style="justify-self:start"></button>
         <form id="relF" novalidate hidden><div class="campo"><label for="pReloj">¿Cuál usas?</label><select id="pReloj"><option value="">Elige uno</option><option>Forerunner</option><option>Fenix</option><option>Enduro</option><option>Epix</option><option>Instinct</option><option>Otro Garmin</option></select></div>
@@ -1239,7 +1242,7 @@ const S={canal:"Telegram"}; let hist=[];
 const $=id=>document.getElementById(id);
 /* servidor del alta. En localhost apunta a una copia local (o a ?api=...), nunca a producción. */
 const API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?(new URLSearchParams(location.search).get("api")||"http://127.0.0.1:8031"):"https://api.runcierge.me";
-const AVISO="2026-12-16", LLAVE="rc_sesion"; /* AVISO = fecha de "Última actualización" de privacidad.html */
+const AVISO="2026-12-17", LLAVE="rc_sesion"; /* AVISO = fecha de "Última actualización" de privacidad.html */
 const tok={ get(){ if(S.token) return S.token; try{ return localStorage.getItem(LLAVE); }catch(e){ return null; } },
   set(v){ if((v||"")!==(this.get()||"")) try{ ["Tel","Gar","His"].forEach(k=>sessionStorage.removeItem("rc_salto_"+k)); }catch(e){}
     S.token=v||""; try{ v?localStorage.setItem(LLAVE,v):localStorage.removeItem(LLAVE); }catch(e){} pintaEntrar(); } };
@@ -1254,7 +1257,7 @@ async function ocupado(boton,fn){ if(boton.dataset.ocupado) return; boton.datase
 /* si este dispositivo ya tiene cuenta, trae su estado real */
 async function cargar(){ if(!tok.get()) return false; const r=await api("GET","/api/yo"); if(r.status===401){ tok.set(null); return false; } if(!r.ok){ S.errCarga=r.mensaje; return false; } S.cargado=true; S.errCarga="";
   S.historial=r.historial||null; S.req=r.requisitos||{}; S.bot=r.telegram_bot||""; S.estadoCuenta=r.estado||""; S.ultimo=r.ultimo_mensaje||null; S.marca=r.marca||null;
-  S.planAbierto="plan" in r; S.planE=r.plan||null;
+  S.perRec=r.permiso_recuperacion; S.planAbierto="plan" in r; S.planE=r.plan||null;
   const u=r.setup||{}; S.sobreTi=!!r.setup; S.mail=r.email; S.garmin=!!r.garmin; S.garminAbierto=!!r.garmin_abierto; S.telegram=!!r.telegram; S.telegramAbierto=!!r.telegram_abierto; S.reloj=u.reloj||""; S.ritmo=u.ritmo||""; S.pulso=u.pulso_suave!=null?String(u.pulso_suave):""; S.tenis=u.tenis||""; S.km=u.km!=null?String(u.km):""; S.obj=u.objetivo||""; S.plan=u.plan_tiene||""; S.planTxt=u.plan_texto||"";
   $("fReloj").value=S.reloj; $("fRitmo").value=S.ritmo; $("fPulso").value=S.pulso; $("fTenis").value=S.tenis; $("fKm").value=S.km; $("fPlan").value=S.planTxt; return true; }
 function ver(nombre,push=true){ const cur=pasos.find(p=>!p.hidden); if(push&&cur&&cur.dataset.paso!==nombre) hist.push(cur.dataset.paso);
@@ -1383,6 +1386,7 @@ function pintaEstado(){ const hay=!!tok.get();
   if(hay&&borrada){ borrada=false; $("borrado").hidden=true; $("ayuda").hidden=false; }
   pasos.find(x=>x.dataset.paso==="estado").classList.toggle("borrada",borrada); if(borrada){ $("eHola").textContent="Tu perfil"; return; }
   const espera=hay&&!S.cargado; document.querySelectorAll("[data-paso=estado] .est").forEach(e=>e.hidden=espera); $("eErr").textContent=espera?S.errCarga||"":""; $("eErr").hidden=!(espera&&S.errCarga); if(espera) return;
+  pintaPermiso(hay);
   $("eCon").textContent=!hay?"[tu Garmin]":S.garmin?"Garmin conectado":"Garmin sin conectar"; $("eConK").classList.toggle("falta",hay&&!S.garmin);
   $("eConS").textContent=!hay?"Entra con tu invitación para ver tu perfil.":S.garmin?"Tus entrenamientos me llegan unos minutos después de que tu reloj sincroniza con Garmin Connect.":S.garminAbierto?"Te llevo a la pantalla oficial de Garmin. La contraseña la escribes allá, nunca aquí.":"La conexión oficial todavía no está abierta en esta beta. En cuanto lo esté, la haces aquí.";
   $("bCon").hidden=!hay||(!S.garmin&&!S.garminAbierto); $("bCon").textContent=S.garmin?"Desconectar Garmin":"Conectar mi Garmin";
@@ -1397,6 +1401,13 @@ function pintaEstado(){ const hay=!!tok.get();
   pintaReloj(hay); pintaObjetivo(hay); pintaPlan(hay);
   pintaHistorialYMensajes(hay,faltaTel,hayLink);
   pintaRitmo(hay); pintaPulso(hay); pintaTenis(hay); $("eHola").textContent="Tu perfil"; PLAN.estado(hay); }
+/* quien aceptó un aviso anterior: ¿se usan su sueño y su Body Battery? Solo sale si el servicio contesta que todavía no lo acepta.
+   «Ahora no» no quita nada ni se guarda: la tarjeta se queda. */
+function pintaPermiso(hay){ const falta=hay&&S.perRec===false; $("ePer").hidden=!falta&&!(hay&&S.perListo); $("perQ").hidden=!falta; if(falta&&!S.perNo) $("perOk").textContent=""; }
+$("perNo").addEventListener("click",()=>{ S.perNo=true; $("perE").textContent=""; $("perOk").textContent="Tu mensaje te llega igual, sin eso."; });
+$("perSi").addEventListener("click",()=>ocupado($("perSi"),async()=>{ $("perE").textContent=""; $("perOk").textContent="";
+  const r=await api("POST","/api/aviso",{version_aviso:AVISO}); if(!r.ok){ $("perE").textContent=r.mensaje; return; }
+  S.perRec=true; S.perListo=true; pintaPermiso(true); $("perOk").textContent="Listo. Los uso a partir de tu próximo mensaje de la noche."; $("ePer").focus(); }));
 /* lo que anotó se cambia en su tarjeta: se abre, se guarda o se queda como estaba. Solo se manda ese campo. */
 function pintaReloj(hay){ $("eRelC").hidden=!hay; if(!$("relF").hidden) return; $("eRel").textContent=S.reloj||"Sin anotar"; $("bRel").textContent=S.reloj?"Cambiarlo":"Ponerlo"; }
 function pintaObjetivo(hay){ $("eObjC").hidden=hay&&!S.obj; if(!$("objF").hidden) return; const b=[...$("sObj").querySelectorAll("button")].find(x=>x.dataset.v===S.obj);
