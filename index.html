@@ -7,7 +7,19 @@
 </style><style>.ini .portada .sub.que{color:#F3F5F0;font-weight:700;line-height:1.32;max-width:44rem;text-wrap:pretty}
 .ini .portada .sub.que b{display:block;color:#86DC5F}
 @media(min-width:861px){.ini .portada .sub.que{font-size:1.75rem}}
-@media(max-width:860px){.ini .portada .sub.que{font-size:1.25rem}}</style>
+@media(max-width:860px){.ini .portada .sub.que{font-size:1.25rem}}
+/* el plan por Telegram */
+.mandar{background:var(--card);border:1px solid var(--borde);border-radius:12px;padding:1.1rem 1.1rem .8rem;display:grid;gap:.8rem;margin-top:.5rem}
+.mandar h3{font-size:1.3rem;line-height:1.2}
+.mio{justify-self:end;max-width:100%;display:grid;gap:.25rem}
+.mio small{font-size:.8rem;color:var(--dim);text-align:right}
+.mio p{background:var(--wash);border-radius:12px 4px 12px 12px;padding:.7rem .9rem;font-size:1rem;line-height:1.5;white-space:pre-line}
+.dos-vias{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem;align-items:center}
+.btn.sec.chat{border-color:var(--dim)}
+.dos-vias .atras{font-size:.95rem;display:inline-flex;align-items:center}
+.est .dos-vias{margin:.5rem 0 .2rem}
+.mandar:not([hidden])+label{margin-top:1.1rem}
+</style>
 </head><body>
 <title>Runcierge · Solo preocúpate por correr</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1086,7 +1098,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
     <div class="campo"><span class="q">Tu objetivo</span><div class="seg" id="sObj" role="group" aria-label="Objetivo"><button type="button" data-v="Competencia" aria-pressed="false">Una carrera</button><button type="button" data-v="Mejorar base" aria-pressed="false">Mejorar mi base</button><button type="button" data-v="Mantenimiento" aria-pressed="false">Mantenerme</button><button type="button" data-v="No sé todavía" aria-pressed="false">No sé todavía</button></div></div>
     <p class="nota">Lo ves y lo cambias en tu perfil; todavía no lo uso.</p>
     <div class="campo"><span class="q">¿Tienes plan o entrenador?</span><div class="seg" id="sPlan" role="group" aria-label="Plan"><button type="button" data-v="si" aria-pressed="false">Sí</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
-    <div class="campo" id="cPlan" hidden><span class="nota conv" id="nConv" hidden></span><label for="fPlan">Pega tu plan como te lo mandaron.</label><textarea id="fPlan" placeholder="Miércoles: 40 min suave. Jueves: fartlek 30 min. Domingo: 1 h en sendero…"></textarea><p class="nota" id="nArmo">Lo guardo con tu cuenta; todavía no lo uso.</p></div>
+    <div class="campo" id="cPlan" hidden><span class="nota conv" id="nConv" hidden></span><div class="mandar" id="cTg" hidden></div><label for="fPlan">Pega tu plan como te lo mandaron.</label><textarea id="fPlan" placeholder="Miércoles: 40 min suave. Jueves: fartlek 30 min. Domingo: 1 h en sendero…"></textarea><p class="nota" id="nArmo">Lo guardo con tu cuenta; todavía no lo uso.</p></div>
     <p class="nota" id="nPlan" hidden>Sin plan no pasa nada.</p>
     <p class="err" id="eEnt" aria-live="polite"></p>
     <div class="fila-btn"><button class="btn" type="submit">Terminar</button><button class="atras" type="button" data-atras>Atrás</button></div>
@@ -1168,7 +1180,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
       <div id="eMar" hidden><span class="k">Semana más larga</span><span class="v" id="eMarV"></span><span class="s" id="eMarS"></span></div>
       <div><span class="k" id="eMsgK">Último mensaje</span><span class="v" id="eMsg">[último mensaje]</span><span class="s" id="eMsgS"></span><button class="atras" type="button" id="bTel" style="justify-self:start" hidden>Conectar Telegram</button><a class="btn" id="aTel" style="justify-self:start" target="_blank" rel="noopener" hidden>Abrir Telegram</a><button class="atras" type="button" id="bTelOtro" style="justify-self:start" hidden>Pedir otro enlace</button></div>
     </div>
-    <p class="nota">Lo que te llega por Telegram: la lectura de tus últimos meses cuando subes tu historial, un mensaje después de cada entrenamiento y, si pegaste tu plan, qué te toca mañana, en la noche.</p>
+    <p class="nota" id="eLlega">Lo que te llega por Telegram: la lectura de tus últimos meses cuando subes tu historial, un mensaje después de cada entrenamiento y, si pegaste tu plan, qué te toca mañana, en la noche.</p>
     <p class="q">Herramientas</p>
     <div class="est">
       <div><span class="k">Tenis</span><span class="v" id="eTen">[tenis]</span><span class="s" id="eTenS">[km]</span><p class="ok" id="tenOk" role="status"></p><button class="atras" type="button" id="bTen" style="justify-self:start" hidden></button>
@@ -1258,8 +1270,8 @@ async function ocupado(boton,fn){ if(boton.dataset.ocupado) return; boton.datase
 /* si este dispositivo ya tiene cuenta, trae su estado real */
 async function cargar(){ if(!tok.get()) return false; const r=await api("GET","/api/yo"); if(r.status===401){ tok.set(null); return false; } if(!r.ok){ S.errCarga=r.mensaje; return false; } S.cargado=true; S.errCarga="";
   S.historial=r.historial||null; S.req=r.requisitos||{}; S.bot=r.telegram_bot||""; S.estadoCuenta=r.estado||""; S.ultimo=r.ultimo_mensaje||null; S.marca=r.marca||null;
-  S.perRec=r.permiso_recuperacion; S.planAbierto="plan" in r; S.planE=r.plan||null;
-  const u=r.setup||{}; S.sobreTi=!!r.setup; S.mail=r.email; S.garmin=!!r.garmin; S.garminAbierto=!!r.garmin_abierto; S.telegram=!!r.telegram; S.telegramAbierto=!!r.telegram_abierto; S.reloj=u.reloj||""; S.ritmo=u.ritmo||""; S.pulso=u.pulso_suave!=null?String(u.pulso_suave):""; S.tenis=u.tenis||""; S.km=u.km!=null?String(u.km):""; S.obj=u.objetivo||""; S.plan=u.plan_tiene||""; S.planTxt=u.plan_texto||"";
+  S.perRec=r.permiso_recuperacion; S.planAbierto="plan" in r; S.planE=r.plan||null; S.planChat=S.planAbierto&&r.plan_chat===true;
+  const u=r.setup||{}; S.sobreTi=!!r.setup; S.mail=r.email; S.garmin=!!r.garmin; S.garminAbierto=!!r.garmin_abierto; S.telegram=!!r.telegram; S.telegramAbierto=!!r.telegram_abierto; S.reloj=u.reloj||""; S.ritmo=u.ritmo||""; S.pulso=u.pulso_suave!=null?String(u.pulso_suave):""; S.tenis=u.tenis||""; S.km=u.km!=null?String(u.km):""; S.obj=u.objetivo||""; S.plan=u.plan_tiene||""; S.planTxt=S.planSrv=u.plan_texto||"";
   $("fReloj").value=S.reloj; $("fRitmo").value=S.ritmo; $("fPulso").value=S.pulso; $("fTenis").value=S.tenis; $("fKm").value=S.km; $("fPlan").value=S.planTxt; return true; }
 function ver(nombre,push=true){ const cur=pasos.find(p=>!p.hidden); if(push&&cur&&cur.dataset.paso!==nombre) hist.push(cur.dataset.paso);
   pasos.forEach(p=>p.hidden=p.dataset.paso!==nombre); bar.parentElement.style.visibility=/^(entrar|estado$)/.test(nombre)||(nombre==="plan"&&!PLAN.esAlta())?"hidden":""; /* el perfil no es un paso del alta */ bar.style.width=Math.round((nombre==="plan"?orden.indexOf("entreno")+1.5:orden.indexOf(nombre)+1)/orden.length*100)+"%"; fl.scrollTop=0;
@@ -1362,8 +1374,10 @@ sel("sObj",v=>S.obj=v);
 sel("sPlan",v=>{ S.plan=v; $("eEnt").textContent=""; $("cPlan").hidden=v!=="si"; $("nPlan").hidden=v!=="no"; });
 form("entreno").addEventListener("submit",e=>{ e.preventDefault(); if(!S.obj||!S.plan){ $("eEnt").textContent="Elige un objetivo y dime si tienes plan. \"No sé todavía\" también vale."; return; } $("eEnt").textContent=""; $("fPlan").removeAttribute("aria-invalid");
   if(S.plan==="si"&&!cabePlan($("fPlan").value)){ $("eEnt").textContent=PLAN_LARGO; $("fPlan").setAttribute("aria-invalid","true"); $("fPlan").focus(); return; } S.planTxt=S.plan==="si"?$("fPlan").value.trim():"";
-  ocupado(e.target.querySelector("button.btn"),async()=>{ const r=await api("POST","/api/setup",{objetivo:S.obj,plan_tiene:S.plan,plan_texto:S.planTxt});
-    if(!r.ok){ $("eEnt").textContent=r.mensaje; return; } if(!await PLAN.alta()) ver("listo"); }); });
+  /* con el plan por Telegram, el cuadro se manda solo si cambió: mandarlo vacío borraría el plan que acaba de escribir en el chat */
+  const b={objetivo:S.obj,plan_tiene:S.plan}; if(!PLAN.chat()||S.planTxt!==S.planSrv) b.plan_texto=S.planTxt;
+  ocupado(e.target.querySelector("button.btn"),async()=>{ const r=await api("POST","/api/setup",b);
+    if(!r.ok){ $("eEnt").textContent=r.mensaje; return; } S.planSrv=(r.setup||{}).plan_texto||""; if(PLAN.chat()) S.planTxt=S.planSrv; if(!await PLAN.alta()) ver("listo"); }); });
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const ph=s=>`<span class="pend">[${s}]</span>`;
 /* Listo · qué sigue: el avance de lo que ya quedó y lo que falta. En el teléfono sin historial, «va en computadora»;
@@ -1583,6 +1597,24 @@ function pintaHistorialYMensajes(hay,faltaTel,hayLink){
    pasa por esc(). */
 const PLAN=(()=>{
 const TP={
+  "llega":"Lo que te llega por Telegram: la lectura de tus últimos meses cuando subes tu historial, un mensaje después de cada entrenamiento y, si pegaste tu plan, qué te toca mañana, en la noche.",
+  "llega.tg":"Lo que te llega por Telegram: la lectura de tus últimos meses cuando subes tu historial, un mensaje después de cada entrenamiento y, con tu plan, qué te toca mañana, en la noche.",
+  "plan.otravez.tg":"Escribirlo de nuevo",
+  "tg.titulo":"Mándame tu plan por Telegram.",
+  "tg.como":"Cópialo como te lo mandaron o escríbelo así:",
+  "tg.ejemplo":"Semana del {f}\nMartes: correr 45 min suave\nMiércoles: gym 40 min\nSábado: correr larga de 90 min en montaña",
+  "tg.sigue":"Te digo qué entendí. Con tu «sí», cada noche te escribo qué te toca mañana.",
+  "tg.boton":"Abrir el chat",
+  "tg.cuando":"Puedes mandarlo ahora o después de terminar aquí. ¿Ya está en tu Garmin? Mándamelo también: todavía no leo ese calendario.",
+  "tg.pegar":"Prefiero pegarlo aquí",
+  "tg.nota":"Lo guardo con tu cuenta.",
+  "tg.sinplan":"Sin plan también te escribo. Cuando tengas uno, mándamelo por Telegram.",
+  "tg.aqui":"Pegarlo aquí",
+  "card.nin.s.tg":"Mándame tu plan por Telegram y cada noche te escribo algo así.",
+  "card.fin.s.tg":"Tu plan terminó el {f}. Mándame el que sigue por Telegram y cada noche te digo qué te toca mañana.",
+  "card.resto.s.tg":"Termina el {f}. Mándame el que sigue por Telegram.",
+  "card.vigente.s.tg":"Tu próxima sesión. El plan termina el {f}. Si cambia un día, mándamelo por Telegram.",
+  "plan.garmin.tg":"¿Ya está en tu Garmin? Mándamelo también: todavía no leo ese calendario.",
   "plan.hora":"Tu plan",
   "plan.titulo":"¿Leí bien tu plan?",
   "plan.descanso":"Descanso",
@@ -1853,7 +1885,7 @@ function confirma(){ const l=E.l.map((x,i)=>[x,i]).sort((a,b)=>(a[0].d||"9").loc
   if(E.fuera.length&&!falta) h+=`<div class="fuera"><p class="q">${tx("plan.fuera")}</p>${E.fuera.map(s=>`<p class="nota">«${esc(s)}»</p>`).join("")}</div>`;
   const sin=falta?0:E.l.filter(x=>x.nada&&!x.d).length, cp=falta?0:E.l.filter(x=>espera(x)&&!x.causas.includes("fecha")).length, copio=cp&&no-sin?"los":cp?"por":no-sin?"no":"", cu=(k,n,q)=>n?tx(n===1?k+".1":k,{x:tx(q,{n:dia_(n)})})+" ":"", fu=cu("rev.falta",por,"rev.fuera.por")+cu("rev.fuera",sin,"rev.fuera.sin");
   if(c) h+=`<p class="cuenta" aria-live="polite">${fu?`<b>${fu}</b>`:""}${tx("plan.uso")}${copio?" "+tx("rev.copio."+copio):""}${por?" "+tx("rev.luego"):""}</p>`;
-  return h+fallo()+`<div class="fila-btn">${btn("plan.confirmar","confirmar","btn",c?"":" disabled")}${btn("plan.otravez","repegar","atras")}${E.alta?"":btn("plan.cancelar","salir","atras")}</div>`; }
+  return h+fallo()+`<div class="fila-btn">${btn("plan.confirmar","confirmar","btn",c?"":" disabled")}${btn(kt("plan.otravez"),"repegar","atras")}${E.alta?"":btn("plan.cancelar","salir","atras")}</div>`; }
 const fallo=()=>E.fallo?`<p class="err" role="alert">${esc(E.fallo)}</p>`:"";
 /* el ejemplo lleva las fechas de su semana, no unas fijas */
 function ejemplo(){ const h=E.hoy||iso(new Date()), lun=mas(h,-((D(h).getDay()+6)%7)), a=mas(lun,2)<h?7:0, d=n=>DS[D(mas(lun,n+a)).getDay()]+" "+D(mas(lun,n+a)).getDate(); return [d(2)+": 40 min, pulso hasta 140",d(4)+": descanso",d(6)+": 12 km"]; }
@@ -1893,25 +1925,33 @@ caja.addEventListener("click",ev=>{ const b=ev.target.closest("[data-a]"); if(!b
 caja.addEventListener("input",ev=>{ if(/^eR[nqu]\d$/.test(ev.target.id)){ lee(); $("eG").innerHTML=grupo(E.e); } });      // solo ese grupo: lo escrito en los demás campos se queda
 caja.addEventListener("change",ev=>{ if(/^(eS|eQ)$/.test(ev.target.id)){ lee(); pinta(); } });
 /* ── Mi estado: la tarjeta del plan ── */
+const chat=()=>!!(S.planChat&&S.telegram&&S.bot), aChat=k=>`<a class="${k}" href="https://t.me/${esc(S.bot)}" target="_blank" rel="noopener">${tx("tg.boton")}</a>`, kt=k=>chat()?k+".tg":k;
+const vias=hoy=>chat()?`<div class="dos-vias">${aChat("btn")}${btn("tg.aqui","pegar","atras")}</div>`:hoy;
+const lunes=()=>{ const d=new Date(); d.setDate(d.getDate()+((8-d.getDay())%7||7)); return d.getDate()+" de "+MESES[d.getMonth()]; };
 const EJ=()=>`<span class="orig ejn">${tx("plan.noche")}</span>`;
 const dia_=n=>n===1?"1 día":n+" días";
-function tarjetaPlan(hay){ const c=$("ePla"), p=hay&&S.planAbierto?S.planE:null; c.hidden=!p; if(!p) return;
+function tarjetaPlan(hay){ $("eLlega").innerHTML=tx(kt("llega")); const c=$("ePla"), p=hay&&S.planAbierto?S.planE:null; c.hidden=!p; if(!p) return;
   const t=(k,falta,v,s,b,ej="")=>`<span class="k${falta?" falta":""}">${tx(k)}</span><span class="v">${v}</span>${ej}<span class="s">${s}</span>`+b, x=p.proxima&&de(p.proxima,"",1), fin=p.termina?fecha(p.termina):"";
   const prox=()=>{ if(x.sus&&!x.junto) return esc(x.sus); if(x.m&&!x.nada){ const r=x.m==="r"?x.reps.map(q=>tx("plan.reps",{n:q.n,x:rx(q)})).join(" + "):total(x); return x.m==="r"?r:esc(r)+(x.dep?" de "+tx("dep."+x.dep):""); } return "«"+esc(x.o.replace(/^[^:\n]{1,24}:\s*/,""))+"»"; };
   c.innerHTML=p.sin_confirmar?t("card.plan",1,tx("card.sin.v"),tx("card.sin.s"),btn("card.sin.b","revisar","btn iz"))
    :p.por_revisar&&!p.proxima?t("card.plan",1,tx("card.rev.v",{n:dia_(p.por_revisar)}),tx(p.por_revisar===1?"card.rev.s.1":"card.rev.s"),btn("card.rev.b","ver","btn iz"))
-   :p.estado==="vigente"?t("card.plan",0,fecha(x.d)+" · "+prox(),tx("card.vigente.s",{f:fin})+(p.por_revisar?"<br>"+tx("card.rev.v",{n:dia_(p.por_revisar)})+": "+tx(p.por_revisar===1?"card.rev.s.1":"card.rev.s").replace(/^./,z=>z.toLowerCase()):""),btn(p.por_revisar?"card.rev.b":"card.ver","ver","atras iz"))
+   :p.estado==="vigente"?t("card.plan",0,fecha(x.d)+" · "+prox(),tx(kt("card.vigente.s"),{f:fin})+(p.por_revisar?"<br>"+tx("card.rev.v",{n:dia_(p.por_revisar)})+": "+tx(p.por_revisar===1?"card.rev.s.1":"card.rev.s").replace(/^./,z=>z.toLowerCase()):""),(b=>chat()?`<div class="dos-vias">${b}${aChat("atras")}</div>`:b)(btn(p.por_revisar?"card.rev.b":"card.ver","ver",chat()?"atras":"atras iz")))
    :p.estado==="pausa"?t("card.plan",1,tx("card.pausa.v"),tx("card.pausa.s"),btn("card.pausa.b","ver","btn iz"))
-   :p.estado==="descansos"?t("card.plan",0,tx("card.resto.v"),tx("card.resto.s",{f:fin}),btn("card.fin.b","pegar","btn iz"))
-   :p.estado==="terminado"?t("card.fin.k",1,tx("card.fin.v"),tx("card.fin.s",{f:fin}),btn("card.fin.b","pegar","btn iz")+`<span class="s">${tx("plan.garmin")}</span>`)
-   :t("card.plan",0,tx("card.nin.v"),tx("card.nin.s"),btn("card.nin.b","pegar","btn iz")+`<span class="s">${tx("plan.garmin")}</span>`,EJ()); }
+   :p.estado==="descansos"?t("card.plan",0,tx("card.resto.v"),tx(kt("card.resto.s"),{f:fin}),vias(btn("card.fin.b","pegar","btn iz")))
+   :p.estado==="terminado"?t("card.fin.k",1,tx("card.fin.v"),tx(kt("card.fin.s"),{f:fin}),vias(btn("card.fin.b","pegar","btn iz")+`<span class="s">${tx("plan.garmin")}</span>`))
+   :t("card.plan",0,tx("card.nin.v"),tx(kt("card.nin.s")),vias(btn("card.nin.b","pegar","btn iz"))+`<span class="s">${tx(kt("plan.garmin"))}</span>`,EJ()); }
 $("ePla").addEventListener("click",ev=>{ const b=ev.target.closest("[data-a]"); if(!b) return; const a=b.dataset.a; if(a==="pegar"){ E={v:"pega",l:[],frases:[],fuera:[],txt:""}; ver("plan"); return; }
   ocupado(b,async()=>{ const no=r=>{ $("ePla").querySelector(".s").textContent=r.mensaje; };
     if(a==="revisar"){ E={v:"pega",l:[],frases:[],fuera:[],txt:S.planTxt}; const r=await leer({}); if(r.ok) ver("plan"); else if(r.error==="sin_plan"){ await cargar(); pintaEstado(); } else no(r); return; }
     const r=await api("GET","/api/plan"); if(!r.ok){ no(r); return; } S.planE=r; if(!/^(vigente|pausa)$/.test(r.estado)){ pintaEstado(); return; }
     E={v:"confirma",cambio:1,pausa:r.estado==="pausa",hoy:r.hoy,fuera:[],frases:[],txt:"",l:r.sesiones.map(s=>de(s,r.hoy,1))}; ver("plan"); }); });
 return { alta, abre:()=>pinta(1), esAlta:()=>!!E.alta, ejemplo:()=>TP["plan.ejemplo"],
-  textosAlta:()=>{ const si=!!S.planAbierto; $("nConv").hidden=!si; if(!si) return; $("nConv").innerHTML=tx("alta.noche")+EJ(); $("nArmo").innerHTML=tx("plan.conviene")+"<br><br>"+tx("alta.plan.nota"); $("nPlan").innerHTML=tx("alta.sinplan"); $("fPlan").placeholder=TP["plan.ejemplo"]; },
+  chat,
+  textosAlta:()=>{ const si=!!S.planAbierto, tg=si&&chat(), caja=$("cTg"), pegar=[document.querySelector("label[for=fPlan]"),$("fPlan"),$("nArmo")], abierto=!!$("fPlan").value.trim();
+    caja.hidden=!tg; pegar.forEach(e=>e.hidden=tg&&!abierto);
+    if(tg){ caja.innerHTML=`<h3>${tx("tg.titulo")}</h3><p class="nota">${tx("tg.como")}</p><div class="mio"><small>Tú</small><p>${tx("tg.ejemplo",{f:lunes()})}</p></div><p class="nota">${tx("tg.sigue")}</p><div class="dos-vias">${aChat("btn sec chat")}${abierto?"":`<button class="atras" type="button" id="bPegar">${tx("tg.pegar")}</button>`}</div><p class="nota">${tx("tg.cuando")}</p>`;
+      const b=$("bPegar"); if(b) b.onclick=()=>{ b.remove(); pegar.forEach(e=>e.hidden=false); $("fPlan").focus(); };
+      $("nConv").hidden=true; $("nArmo").innerHTML=tx("plan.conviene")+"<br><br>"+tx("tg.nota"); $("nPlan").innerHTML=tx("tg.sinplan"); $("fPlan").placeholder=TP["plan.ejemplo"]; return; } $("nConv").hidden=!si; if(!si) return; $("nConv").innerHTML=tx("alta.noche")+EJ(); $("nArmo").innerHTML=tx("plan.conviene")+"<br><br>"+tx("alta.plan.nota"); $("nPlan").innerHTML=tx("alta.sinplan"); $("fPlan").placeholder=TP["plan.ejemplo"]; },
   estado:tarjetaPlan, limpia:()=>{ E={v:"pega",l:[],frases:[],fuera:[]}; } };
 })();
 function porHash(){ const h=location.hash.slice(1); if(h==="entrar") abrir("codigo"); else if(h==="mi-estado") abrir("estado"); }
