@@ -354,6 +354,24 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 .alt em{grid-column:1/-1;font-style:normal;color:var(--dim);font-size:.88rem}
 .listo-movil{display:none;color:var(--lima);font-weight:700;text-decoration:none;min-height:44px;align-items:center}
 @media (max-width:860px){ .listo-movil.si{display:inline-flex} }
+/* perfil: confirmar antes de desconectar Garmin o borrar la cuenta. Dos salidas del mismo tamaño y «Mejor no» aparte */
+.pg .marca{position:static;width:auto;height:auto;margin:0;border:0;background:none} /* «.marca» también es el punto del mapa del inicio y encimaba CONFIRMA */
+.sale{display:grid;gap:.8rem;outline:0}
+.sale p{margin:0;max-width:44em}
+.sale .q1{color:var(--dim)} .sale .q1 b{display:block;color:var(--texto);font-size:1.15rem;line-height:1.3;margin-bottom:.25rem;text-wrap:balance}
+.sale .va-q{color:var(--dim);min-height:44px} .sale .va-q:empty,.sale .err:empty,.est .ok:empty{display:none}
+.sale .err{min-height:0}
+.est>#eConC.abierta{grid-column:1/-1;border-color:var(--ambar);gap:.6rem;padding-bottom:.7rem}
+.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;max-width:30rem}
+.dos button{display:grid;align-content:center;min-height:76px;padding:.7rem 1rem;border:1.5px solid var(--ambar);border-radius:12px;text-align:left;line-height:1.25;font-size:.95rem}
+.dos b{display:block;font-size:1.3rem;letter-spacing:-.01em}
+.sale .una{justify-self:start;min-height:50px;padding:.7rem 1.4rem;border:1.5px solid var(--ambar);border-radius:12px;font-weight:700}
+.sale .atras{justify-self:start;padding-right:1rem}
+.pg .dos button{background:var(--ambar);color:var(--sobre-lima)}
+.sale button[disabled]{cursor:default}
+.sale button[disabled]:not([aria-busy]){opacity:.35}
+@media (hover:hover){.est .dos button:not([disabled]):hover,.sale .una:not([disabled]):hover{background:rgba(224,184,74,.12)}}
+@media (max-width:359px){.dos{gap:.6rem}.dos button{padding:.7rem .75rem}}
 /* tras borrar la cuenta, el perfil deja solo el aviso */
 [data-paso=estado].borrada>:not(.hora):not(#eHola):not(#borrado){display:none!important}
 /* la caja de ayuda del historial abre a la vista, con aire abajo */
@@ -1157,7 +1175,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
     <div class="est">
       <div id="ePer" hidden tabindex="-1"><div id="perQ"><span class="v">¿Uso tu sueño y tu Body Battery en tu mensaje de la noche?</span><p>Hoy los guardo y no los uso. Con tu permiso, te digo cuánto dormiste, te aviso si tu Body Battery está baja antes de una sesión fuerte y guardo el modelo de tu reloj, para nombrarlo junto a tus datos.</p><a href="privacidad.html" target="_blank" rel="noopener">Aviso de privacidad nuevo</a>
         <p class="err" id="perE" role="alert"></p><div class="fila-btn"><button class="btn" type="button" id="perSi">Acepto</button><button class="btn sec" type="button" id="perNo">Ahora no</button></div></div><p class="ok" id="perOk" role="status"></p></div>
-      <div><span class="k" id="eConK">Conexión</span><span class="v" id="eCon">[tu Garmin]</span><span class="s" id="eConS">Entra con tu invitación para ver tu perfil.</span><button class="atras" type="button" id="bCon" style="justify-self:start" hidden></button></div>
+      <div id="eConC"><span class="k" id="eConK">Conexión</span><span class="v" id="eCon">[tu Garmin]</span><p class="ok" id="conOk" role="status"></p><span class="s" id="eConS">Entra con tu invitación para ver tu perfil.</span><button class="atras" type="button" id="bCon" style="justify-self:start" hidden></button>
+        <div class="sale" id="conF" role="group" aria-labelledby="conT" tabindex="-1" hidden></div></div>
       <div id="eRelC" hidden><span class="k">Tu reloj</span><span class="v" id="eRel"></span><p class="ok" id="relOk" role="status"></p><button class="atras" type="button" id="bRel" style="justify-self:start"></button>
         <form id="relF" novalidate hidden><div class="campo"><label for="pReloj">¿Cuál usas?</label><select id="pReloj"><option value="">Elige uno</option><option>Forerunner</option><option>Fenix</option><option>Enduro</option><option>Epix</option><option>Instinct</option><option>Otro Garmin</option></select></div>
           <p class="err" id="relE" role="alert"></p><div class="fila-btn"><button class="btn" type="submit">Guardar</button><button class="atras" type="button" id="relNo">Dejarlo así</button></div></form></div>
@@ -1197,11 +1216,10 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
       <li><button type="button" aria-expanded="false" data-r="La conversación con Runcierge está en Telegram." data-tel>Abrir Telegram</button></li>
       <li><button type="button" aria-expanded="false" class="peligro" data-borrar>Borrar mi cuenta</button></li>
     </ul>
-    <div class="pg" id="borrar" hidden>
+    <div class="pg" id="borrar" role="group" aria-labelledby="borT" tabindex="-1" hidden>
       <p class="marca">CONFIRMA</p>
-      <p>Se borra todo: tus sesiones, tus mensajes, tus tenis y tu correo. Garmin queda desconectado. No se puede deshacer.</p>
-      <div class="fila-btn"><button class="btn peligro" type="button" id="bBorrar">Sí, borrar todo</button><button class="atras" type="button" id="bNoBorrar">Mejor no</button></div>
-      <p class="err" id="eBor" aria-live="polite"></p>
+      <p id="borT">Se borra todo: tus sesiones, tus mensajes, tus tenis y tu correo. Garmin queda desconectado. No se puede deshacer.</p>
+      <div class="sale" id="borF"></div>
     </div>
     <p class="ok" id="borrado" hidden>Listo. Tu cuenta y tus datos están borrados.</p>
   </div>
@@ -1270,7 +1288,7 @@ async function ocupado(boton,fn){ if(boton.dataset.ocupado) return; boton.datase
 /* si este dispositivo ya tiene cuenta, trae su estado real */
 async function cargar(){ if(!tok.get()) return false; const r=await api("GET","/api/yo"); if(r.status===401){ tok.set(null); return false; } if(!r.ok){ S.errCarga=r.mensaje; return false; } S.cargado=true; S.errCarga="";
   S.historial=r.historial||null; S.req=r.requisitos||{}; S.bot=r.telegram_bot||""; S.estadoCuenta=r.estado||""; S.ultimo=r.ultimo_mensaje||null; S.marca=r.marca||null;
-  S.perRec=r.permiso_recuperacion; S.planAbierto="plan" in r; S.planE=r.plan||null; S.planChat=S.planAbierto&&r.plan_chat===true;
+  S.perRec=r.permiso_recuperacion; S.puesto=r.plan_en_garmin||""; S.planAbierto="plan" in r; S.planE=r.plan||null; S.planChat=S.planAbierto&&r.plan_chat===true;
   const u=r.setup||{}; S.sobreTi=!!r.setup; S.mail=r.email; S.garmin=!!r.garmin; S.garminAbierto=!!r.garmin_abierto; S.telegram=!!r.telegram; S.telegramAbierto=!!r.telegram_abierto; S.reloj=u.reloj||""; S.ritmo=u.ritmo||""; S.pulso=u.pulso_suave!=null?String(u.pulso_suave):""; S.tenis=u.tenis||""; S.km=u.km!=null?String(u.km):""; S.obj=u.objetivo||""; S.plan=u.plan_tiene||""; S.planTxt=S.planSrv=u.plan_texto||"";
   $("fReloj").value=S.reloj; $("fRitmo").value=S.ritmo; $("fPulso").value=S.pulso; $("fTenis").value=S.tenis; $("fKm").value=S.km; $("fPlan").value=S.planTxt; return true; }
 function ver(nombre,push=true){ const cur=pasos.find(p=>!p.hidden); if(push&&cur&&cur.dataset.paso!==nombre) hist.push(cur.dataset.paso);
@@ -1280,7 +1298,7 @@ function ver(nombre,push=true){ const cur=pasos.find(p=>!p.hidden); if(push&&cur
   /* «Tu cuenta ya existía»: solo arriba del primer paso que se muestra al volver con la invitación */
   const el=pasos.find(p=>p.dataset.paso===nombre), av=$("avRetoma");
   if(S.retomo){ const h=el.querySelector(".hora"); if(h) h.after(av); else el.prepend(av); av.hidden=false; S.retomo=false; } else av.hidden=true;
-  if(nombre==="estado"){ PLAN.limpia(); cierraReloj(); cierraObjetivo(); cierraPlan(); cierraRitmo(); cierraPulso(); cierraTenis(); pintaEstado(); } if(nombre==="entreno") PLAN.textosAlta(); if(nombre==="plan") PLAN.abre(); if(nombre==="listo") pintaListo(); if(nombre==="historial") pintaHistorial(); if(nombre==="setup") pintaSetup(); if(nombre==="telegram") pintaTelegram(); if(nombre==="conGarmin") panelGarmin(); }
+  if(nombre==="estado"){ PLAN.limpia(); cierraCon(); cierraReloj(); cierraObjetivo(); cierraPlan(); cierraRitmo(); cierraPulso(); cierraTenis(); pintaEstado(); } if(nombre==="entreno") PLAN.textosAlta(); if(nombre==="plan") PLAN.abre(); if(nombre==="listo") pintaListo(); if(nombre==="historial") pintaHistorial(); if(nombre==="setup") pintaSetup(); if(nombre==="telegram") pintaTelegram(); if(nombre==="conGarmin") panelGarmin(); }
 function caduco(si){ $("enCaduco").hidden=!si; $("enLead").hidden=!!si; }
 function abrir(nombre){ const habia=!!tok.get(); caduco(false); fl.hidden=false; document.body.style.overflow="hidden"; hist=[]; ver(nombre==="estado"&&!habia?"entrar":(nombre||"codigo"),false); try{ history.replaceState(null,"","#"+(nombre==="estado"?"mi-estado":"entrar")); }catch(e){}
   /* con cuenta en este dispositivo: «Mi perfil» muestra lo real y "Tengo invitación" retoma donde se quedó (el código ya se usó) */
@@ -1405,7 +1423,7 @@ function pintaEstado(){ const hay=!!tok.get();
   pintaPermiso(hay);
   $("eCon").textContent=!hay?"[tu Garmin]":S.garmin?"Garmin conectado":"Garmin sin conectar"; $("eConK").classList.toggle("falta",hay&&!S.garmin);
   $("eConS").textContent=!hay?"Entra con tu invitación para ver tu perfil.":S.garmin?"Tus entrenamientos me llegan unos minutos después de que tu reloj sincroniza con Garmin Connect.":S.garminAbierto?"Te llevo a la pantalla oficial de Garmin. La contraseña la escribes allá, nunca aquí.":"La conexión oficial todavía no está abierta en esta beta. En cuanto lo esté, la haces aquí.";
-  $("bCon").hidden=!hay||(!S.garmin&&!S.garminAbierto); $("bCon").textContent=S.garmin?"Desconectar Garmin":"Conectar mi Garmin";
+  $("bCon").hidden=!hay||(!S.garmin&&!S.garminAbierto)||!$("conF").hidden; $("bCon").textContent=S.garmin?"Desconectar Garmin":"Conectar mi Garmin";
   /* «Problemas con Garmin» y «Reconectar mi Garmin» solo cuando la conexión oficial está abierta */
   document.querySelectorAll("#ayuda [data-si-garmin]").forEach(li=>li.hidden=!S.garminAbierto);
   /* Telegram: sin chat ligado no hay por dónde escribirle; la tarjeta lo dice y lo conecta */
@@ -1467,7 +1485,43 @@ sel("pTiene",()=>{ $("plaE").textContent=""; verPlan(); });
 const cierraPlan=tarjeta("pla","bPla",["ePlan","ePlanS"],{pPlaT:"planTxt"},pintaPlan,mal=>{ const v=marcado("pTiene"), x=$("pPlaT").value;
   if(v==="si"&&!cabePlan(x)){ mal(PLAN_LARGO,$("pPlaT")); return null; } return {plan_tiene:v,plan_texto:v==="si"?x.trim():""}; },()=>{ const b=marca("pTiene",S.plan); verPlan(); return b; });
 $("bCon").addEventListener("click",()=>ocupado($("bCon"),async()=>{ if(!S.garmin){ await irGarmin($("eConS")); return; }
-  const r=await api("DELETE","/api/garmin"); if(!r.ok){ $("eConS").textContent=r.mensaje; return; } S.garmin=false; await cargar(); pintaEstado(); }));
+  abreCon(); }));
+/* Desconectar Garmin y borrar la cuenta: siempre se confirma, y si hay algo de su plan en su Garmin se pregunta si también se quita.
+   S.puesto: "si" hay algo que quitar · "sin_permiso" lo hay y ya no se puede · "" nada. */
+const SALE={"confirma": "Si desconectas tu Garmin, ya no recibo tus entrenamientos y dejo de escribirte. Lo que ya tengo se queda hasta que borres tu cuenta.", "confirma.botones": ["Sí, desconectar", "Mejor no"], "confirma.listo": "Listo. Desconecté tu Garmin.", "quitando": "Estoy quitando lo que puse de tu plan en tu Garmin. Puede tardar un poco.", "desconectar": "¿Quito también lo que puse de tu plan en tu Garmin? Después de desconectar ya no puedo. Lo que ya corriste sigue en tu Garmin.", "desconectar.botones": ["Quitarlo y desconectar", "Dejarlo y desconectar", "Mejor no"], "desconectar.quitado": "Listo. Quité lo que puse de tu plan y desconecté tu Garmin. Sincroniza tu reloj para que ya no salga.", "desconectar.dejado": "Listo. Desconecté tu Garmin. Lo que puse de tu plan se quedó ahí.", "desconectar.quitado_sin_desconectar": "Ya quité lo que puse de tu plan: sincroniza tu reloj para que ya no salga. No pude desconectar tu Garmin. Intenta de nuevo en unos minutos o hazlo desde Garmin Connect.", "desconectar.no_pude": "No pude quitarlo todo. Tu Garmin sigue conectado. Intenta de nuevo en unos minutos o elige dejarlo.", "borrar": "¿Quito también lo que puse de tu plan en tu Garmin? Después de borrar ya no puedo. Lo que ya corriste sigue en tu Garmin.", "borrar.botones": ["Borrar todo y quitarlo", "Borrar todo y dejarlo", "Mejor no"], "borrar.quitado": "También quité lo que puse de tu plan en tu Garmin. Sincroniza tu reloj para que ya no salga.", "borrar.dejado": "Lo que puse de tu plan se quedó en tu Garmin.", "borrar.no_pude": "No pude quitarlo todo. Tu cuenta sigue igual. Intenta de nuevo en unos minutos o elige dejarlo.", "sin_permiso": "Lo que puse de tu plan se queda en tu Garmin: ya no tengo permiso para quitarlo. Puedes borrarlo tú en el calendario de Garmin Connect."};
+function botonSale(texto,clase,fn){ const b=document.createElement("button"); b.type="button"; b.className=clase; b.addEventListener("click",fn);
+  if(clase!=="doble"){ b.textContent=texto; return b; }
+  /* lo que distingue a cada botón, «quitarlo» o «dejarlo», va en grande; lo que se repite, en chico */
+  const i=texto.indexOf(" y "); [texto.slice(0,i),texto.slice(i+1)].forEach((x,n)=>{ const s=document.createElement(/(quitar|dejar)lo/i.test(x)?"b":"span"); s.textContent=x; if(n) b.append(" "); b.append(s); }); return b; }
+/* pinta la pregunta en `caja`. `o`: {textos:[...], botones:[[texto,quitar]], una:clase del botón único, hacer(quitar)→mensaje de error o "", no()} */
+function pintaSale(caja,o){ caja.textContent=""; const abierta=Date.now();
+  o.textos.forEach((x,i)=>{ const p=document.createElement("p"); if(!i&&o.id) p.id=o.id; const q=x.indexOf("? ")+1;
+    if(x[0]==="¿"&&q){ const b=document.createElement("b"); b.textContent=x.slice(0,q); p.className="q1"; p.append(b,x.slice(q)); } else p.textContent=x; caja.appendChild(p); });
+  const err=document.createElement("p"); err.className="err"; err.setAttribute("role","alert"); caja.appendChild(err);
+  const todos=[], toca=(quitar,b)=>{ if(b.disabled||Date.now()-abierta<700) return; /* un doble toque al abrir no contesta la pregunta */
+    err.textContent=""; todos.forEach(x=>x.disabled=true); b.setAttribute("aria-busy","true"); if(quitar){ no.hidden=true; va.textContent=SALE.quitando; va.scrollIntoView({block:"nearest"}); }
+    o.hacer(quitar).then(m=>{ if(m===null) return; todos.forEach(x=>x.disabled=false); b.removeAttribute("aria-busy"); va.textContent=""; no.hidden=false; err.textContent=m; caja.focus({preventScroll:true}); err.scrollIntoView({block:"nearest"}); }); };
+  const pon=(donde,texto,clase,quitar)=>{ const b=botonSale(texto,clase,()=>toca(quitar,b)); todos.push(b); donde.appendChild(b); };
+  if(o.botones.length>1){ const d=document.createElement("div"); d.className="dos"; o.botones.forEach(([x,q])=>pon(d,x,"doble",q)); caja.appendChild(d); }
+  const no=botonSale(o.no_,"atras",()=>{ if(!no.disabled) o.no(); }); todos.push(no);
+  const va=document.createElement("p"); va.className="va-q"; va.setAttribute("role","status");
+  if(o.botones.length===1&&o.una==="btn peligro"){ const d=document.createElement("div"); d.className="fila-btn"; pon(d,o.botones[0][0],o.una,o.botones[0][1]); d.appendChild(no); caja.appendChild(d); }
+  else { if(o.botones.length===1) pon(caja,o.botones[0][0],"una",o.botones[0][1]); caja.append(no,va); } }
+/* el foco va a la pregunta, nunca a un botón: nada se desconecta ni se borra con otro Enter */
+const alFrente=x=>{ x.focus({preventScroll:true}); x.scrollIntoView({block:"nearest"}); };
+const escNo=(x,no)=>x.addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.stopPropagation(); no(); } });
+function cierraCon(foco){ $("conF").hidden=true; $("eConS").hidden=false; $("eConC").classList.remove("abierta"); if(foco){ pintaEstado(); $("bCon").focus(); } else $("conOk").textContent=""; }
+function pintaCon(){ const hay=S.puesto==="si", [quita,deja,no]=SALE["desconectar.botones"];
+  pintaSale($("conF"),{id:"conT",textos:[SALE.confirma].concat(hay?SALE.desconectar:S.puesto==="sin_permiso"?SALE.sin_permiso:[]),
+    botones:hay?[[quita,true],[deja,false]]:[[SALE["confirma.botones"][0],false]],no_:no,no:()=>cierraCon(true),
+    hacer:async quitar=>{ const r=await api("DELETE","/api/garmin"+(hay?"?plan="+(quitar?"quitar":"dejar"):""));
+      if(!r.ok){ if(r.error==="plan") return SALE["desconectar.no_pude"];
+        /* se quitó, pero Garmin no contestó al desconectar: ya no hay nada que preguntar */
+        if(quitar&&r.error==="garmin"){ await cargar(); pintaCon(); $("conF").querySelector(".err").textContent=SALE["desconectar.quitado_sin_desconectar"]; alFrente($("conF")); return null; }
+        return r.mensaje; }
+      S.garmin=false; await cargar(); cierraCon(true); $("conOk").textContent=SALE[!hay?"confirma.listo":quitar?"desconectar.quitado":"desconectar.dejado"]; $("eConC").scrollIntoView({block:"nearest"}); return null; } }); }
+function abreCon(){ $("conOk").textContent=""; pintaCon(); $("eConS").hidden=true; $("bCon").hidden=true; $("eConC").classList.add("abierta"); $("conF").hidden=false; alFrente($("conF")); }
+escNo($("conF"),()=>{ const n=$("conF").querySelector(".atras"); if(n&&!n.disabled) n.click(); });
 /* pide un enlace de un solo uso y lo deja listo para tocar: al abrirlo, el bot liga este chat con la cuenta */
 /* el enlace dura 15 minutos y sirve una vez: «Pedir otro enlace» trae uno nuevo sin recargar (el servidor borra el anterior) */
 async function pedirEnlace(err){ const r=await api("POST","/api/telegram/enlace"); if(!r.ok){ err.textContent=r.mensaje; return null; } return r; }
@@ -1499,18 +1553,23 @@ const ay=[...$("ayuda").querySelectorAll("button")];
 ay.forEach(b=>b.addEventListener("click",()=>{ const li=b.parentElement, old=li.querySelector(".resp"), on=b.getAttribute("aria-expanded")==="true";
   ay.forEach(x=>{ x.setAttribute("aria-expanded","false"); const r=x.parentElement.querySelector(".resp"); if(r) r.remove(); }); $("borrar").hidden=true;
   if(on) return; b.setAttribute("aria-expanded","true");
-  if(b.hasAttribute("data-borrar")){ $("borrar").hidden=false; $("bBorrar").focus(); return; }
+  if(b.hasAttribute("data-borrar")){ abreBorrar(); return; }
   /* con la cuenta en pausa (o sin Telegram), primero lo que falta, con las palabras de la tarjeta de Mensajes */
   const pausa=b.hasAttribute("data-mensajes")&&tok.get()&&$("eMsgK").textContent==="Mensajes";
   const p=document.createElement("p"); p.className="resp"; p.textContent=pausa?$("eMsg").textContent+". "+$("eMsgS").textContent:b.dataset.r; li.appendChild(p);
   if(b.hasAttribute("data-garmin")&&tok.get()&&S.garminAbierto){ const g=document.createElement("button"); g.type="button"; g.className="atras"; g.textContent="Ir a la pantalla de Garmin"; g.addEventListener("click",()=>ocupado(g,()=>irGarmin(p))); p.appendChild(document.createTextNode(" ")); p.appendChild(g); }
   if(b.hasAttribute("data-tel")&&S.bot){ const a=document.createElement("a"); a.className="atras"; a.href="https://t.me/"+S.bot; a.target="_blank"; a.rel="noopener"; a.textContent="Abrir el chat"; p.appendChild(document.createTextNode(" ")); p.appendChild(a); } }));
-$("bNoBorrar").addEventListener("click",()=>{ $("borrar").hidden=true; ay.forEach(x=>x.setAttribute("aria-expanded","false")); });
-$("bBorrar").addEventListener("click",()=>ocupado($("bBorrar"),async()=>{ $("eBor").textContent="";
-  if(!tok.get()){ $("borrar").hidden=true; $("borrado").textContent="No hay una cuenta abierta en este dispositivo."; $("borrado").hidden=false; return; }
-  const r=await api("DELETE","/api/yo"); if(!r.ok&&r.status!==401){ $("eBor").textContent=r.mensaje; return; }
-  tok.set(null); Object.keys(S).forEach(k=>delete S[k]); S.canal="Telegram"; fl.querySelectorAll("form").forEach(f=>f.reset()); cons.forEach(c=>c.disabled=false); $("bGarmin").disabled=true; $("bGarmin").hidden=false; $("gOk").hidden=true; $("gSigFila").hidden=true;
-  $("borrar").hidden=true; $("ayuda").hidden=true; $("borrado").textContent="Listo. Tu cuenta y tus datos están borrados."; $("borrado").hidden=false; borrada=true; pintaEstado(); }));
+function cierraBorrar(){ $("borrar").hidden=true; ay.forEach(x=>x.setAttribute("aria-expanded","false")); $("ayuda").querySelector("[data-borrar]").focus(); }
+function abreBorrar(){ const hay=S.puesto==="si", [quita,deja,no]=SALE["borrar.botones"];
+  pintaSale($("borF"),{textos:hay?[SALE.borrar]:S.puesto==="sin_permiso"?[SALE.sin_permiso]:[],
+    botones:hay?[[quita,true],[deja,false]]:[["Sí, borrar todo",false]],una:"btn peligro",no_:no,no:cierraBorrar,
+    hacer:async quitar=>{
+      if(!tok.get()){ $("borrar").hidden=true; $("borrado").textContent="No hay una cuenta abierta en este dispositivo."; $("borrado").hidden=false; return null; }
+      const r=await api("DELETE","/api/yo"+(hay?"?plan="+(quitar?"quitar":"dejar"):"")); if(!r.ok&&r.status!==401) return r.error==="plan"?SALE["borrar.no_pude"]:r.mensaje;
+      tok.set(null); Object.keys(S).forEach(k=>delete S[k]); S.canal="Telegram"; fl.querySelectorAll("form").forEach(f=>f.reset()); cons.forEach(c=>c.disabled=false); $("bGarmin").disabled=true; $("bGarmin").hidden=false; $("gOk").hidden=true; $("gSigFila").hidden=true;
+      $("borrar").hidden=true; $("ayuda").hidden=true; $("borrado").textContent="Listo. Tu cuenta y tus datos están borrados."+(hay?" "+SALE[quitar?"borrar.quitado":"borrar.dejado"]:""); $("borrado").hidden=false; borrada=true; pintaEstado(); fl.scrollTop=0; return null; } });
+  $("borrar").hidden=false; alFrente($("borrar")); }
+escNo($("borrar"),()=>{ const n=$("borrar").querySelector(".atras"); if(n&&!n.disabled) n.click(); });
 /* 2 · Tu historial. El archivo se manda tal cual; el servidor lo lee y no lo guarda. */
 const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 /* ancho de la PANTALLA del aparato, no de la ventana: una laptop con la ventana angosta no queda fuera */
