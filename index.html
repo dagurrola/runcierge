@@ -1255,7 +1255,7 @@ const S={canal:"Telegram"}; let hist=[];
 const $=id=>document.getElementById(id);
 /* servidor del alta. En localhost apunta a una copia local (o a ?api=...), nunca a producción. */
 const API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?(new URLSearchParams(location.search).get("api")||"http://127.0.0.1:8031"):"https://api.runcierge.me";
-const AVISO="2026-12-20", LLAVE="rc_sesion"; /* AVISO = fecha de "Última actualización" de privacidad.html */
+const AVISO="2026-12-21", LLAVE="rc_sesion"; /* AVISO = fecha de "Última actualización" de privacidad.html */
 const tok={ get(){ if(S.token) return S.token; try{ return localStorage.getItem(LLAVE); }catch(e){ return null; } },
   set(v){ if((v||"")!==(this.get()||"")) try{ ["Tel","Gar","His"].forEach(k=>sessionStorage.removeItem("rc_salto_"+k)); }catch(e){}
     S.token=v||""; try{ v?localStorage.setItem(LLAVE,v):localStorage.removeItem(LLAVE); }catch(e){} pintaEntrar(); } };
