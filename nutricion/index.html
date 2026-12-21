@@ -171,6 +171,7 @@
     font-weight: 700;
     color: var(--accent);
   }
+  .stat .num.sed { font-size: 16px; line-height: 30px; white-space: nowrap; }
   .stat .lbl {
     font-size: 11px;
     color: var(--text-dim);
@@ -257,6 +258,7 @@
     border-radius: 0 8px 8px 0;
   }
   .nota-sodio b { color: var(--text); }
+  .nota-sodio:empty { display: none; }
   .or-divider {
     display: flex;
     align-items: center;
@@ -459,7 +461,7 @@
   <header>
     <div class="kicker">Runcierge · Nutrición ideal</div>
     <h1>¿Qué llevar en la sesión de mañana?</h1>
-    <p>Carbohidratos, líquido y qué producto usar — calculado, no adivinado.</p>
+    <p>Carbohidratos, sodio y qué producto usar — calculado, no adivinado.</p>
   </header>
 
   <div class="card">
@@ -467,7 +469,6 @@
       <label>Tu experiencia con fueling</label>
       <div class="seg">
         <button type="button" class="seg-btn active" id="nivPrincipiante" onclick="setNivel('principiante')">Principiante</button>
-        <button type="button" class="seg-btn" id="nivIntermedio" onclick="setNivel('intermedio')">Intermedio</button>
         <button type="button" class="seg-btn" id="nivAvanzado" onclick="setNivel('avanzado')">Avanzado</button>
       </div>
     </div>
@@ -481,34 +482,6 @@
     <div class="field">
       <label for="duracion">¿Cuántos minutos vas a correr?</label>
       <input type="number" id="duracion" placeholder="ej. 90" min="1" inputmode="numeric">
-    </div>
-
-    <!-- Principiante: chips en lenguaje humano -->
-    <div class="field solo-simple">
-      <label>¿Cómo es el terreno?</label>
-      <div class="seg">
-        <button type="button" class="seg-btn active" data-chip="terreno" data-val="0" onclick="chip(this)">Plano</button>
-        <button type="button" class="seg-btn" data-chip="terreno" data-val="300" onclick="chip(this)">Con subidas</button>
-        <button type="button" class="seg-btn" data-chip="terreno" data-val="700" onclick="chip(this)">Montaña</button>
-      </div>
-    </div>
-    <div class="field solo-simple">
-      <label>¿Va a hacer calor?</label>
-      <div class="seg">
-        <button type="button" class="seg-btn active" data-chip="calor" data-val="" onclick="chip(this)">Templado</button>
-        <button type="button" class="seg-btn" data-chip="calor" data-val="28" onclick="chip(this)">Calor</button>
-        <button type="button" class="seg-btn" data-chip="calor" data-val="33" onclick="chip(this)">Mucho calor</button>
-      </div>
-    </div>
-
-    <!-- Intermedio/Avanzado: números crudos -->
-    <div class="field solo-detalle">
-      <label for="desnivel">Desnivel positivo estimado (m D+) <span class="opt">0 si es plano/asfalto</span></label>
-      <input type="number" id="desnivel" placeholder="ej. 400" min="0" inputmode="numeric">
-    </div>
-    <div class="field solo-detalle">
-      <label for="temp">Temperatura esperada (°C) <span class="opt">opcional</span></label>
-      <input type="number" id="temp" placeholder="ej. 28" inputmode="numeric">
     </div>
 
     <!-- Solo avanzado: fat-adapted -->
@@ -534,14 +507,27 @@
         <div class="lbl">g carbs / h</div>
       </div>
       <div class="stat">
-        <div class="num" id="statLiqH">—</div>
-        <div class="lbl">ml líquido / h</div>
+        <div class="num sed">Según tu sed</div>
+        <div class="lbl">líquido</div>
       </div>
     </div>
 
     <div class="why" id="whyTotales"></div>
     <div class="why" id="whyToma"></div>
     <div class="why" id="whyIntestino"></div>
+
+    <h3 class="section">Cuánto beber</h3>
+    <div class="why" id="beber">
+      <b>Bebe cuando tengas sed. Si no la tienes, no te obligues:</b> beber de más puede ser peligroso.<br><br>
+      Con calor puede darte más sed. Lleva más agua, pero tampoco te obligues a tomarla.<br><br>
+      Si al terminar pesas más que al empezar, bebiste de más. Pero si no pesas más, no lo descartes.
+    </div>
+    <div class="why" id="alarma">
+      <b>Dolor de cabeza, náusea o hinchazón:</b> detente, no te obligues a beber y busca ayuda.<br>
+      <b>Confusión, desmayo, convulsiones o falta de aire que no se quita al parar:</b> es una emergencia, pide ayuda médica ya.<br><br>
+      Pueden empezar durante la sesión o horas después, por beber de más o por un golpe de calor. No intentes adivinar cuál es.<br><br>
+      Si tienes una enfermedad del riñón o del corazón, o tomas diuréticos, sigue lo que te diga tu médico.
+    </div>
 
     <h3 class="section">Cuánto llevar en total</h3>
     <div class="producto">
@@ -553,18 +539,12 @@
     </div>
     <div class="producto">
       <div>
-        <div class="nombre">Líquido total</div>
-        <div class="detalle" id="detLiqTot"></div>
-      </div>
-      <div class="carbs" id="valLiqTot"></div>
-    </div>
-    <div class="producto">
-      <div>
         <div class="nombre">Sodio total <span class="detalle">· ACSM, 300–600 mg/h</span></div>
         <div class="detalle" id="detNaTot"></div>
       </div>
       <div class="carbs" id="valNaTot"></div>
     </div>
+    <p class="nota-sodio" id="salNoProtege"><b>La sal no te protege si bebes de más.</b></p>
 
     <h3 class="section">Cómo llegar a esos carbos</h3>
     <div class="total-anchor">
@@ -592,11 +572,10 @@
     <details class="fuentes">
       <summary>¿En qué se basa esto?</summary>
       <div class="fuentes-body">
-        <p><b>Carbs y líquido por hora</b> — rangos de <i>Training for the Uphill Athlete</i> (House/Johnston/Jornet, cap. 13) + Jeukendrup & Gleeson, <i>Nutrition for Endurance Athletes</i> (2018).</p>
+        <p><b>Carbs por hora</b> — rangos de <i>Training for the Uphill Athlete</i> (House/Johnston/Jornet, cap. 13) + Jeukendrup & Gleeson, <i>Nutrition for Endurance Athletes</i> (2018).</p>
         <p><b>Menos carbs si eres fat-adapted en entreno</b> — estrategia "train low": entrenar la vía de la grasa a baja intensidad. En competencia se fuela alto ("race high"), no se limita el día del esfuerzo máximo.</p>
-        <p><b>Ajuste por desnivel (D+)</b> — +5–10% carbs y +5–7% líquido por cada 100m de ascenso sostenido. Sunny B. Lau, <i>Ultramarathon Nutrition Guidelines</i> (2020).</p>
-        <p><b>Ajuste por calor</b> — +10% líquido por cada 5°C sobre 20°C. Stacy Sims, <i>Roar</i> (2015).</p>
-        <p><b>Techo de 90 g/h</b> — límite de absorción intestinal con un solo tipo de carbohidrato (~60 g/h); llegar más alto requiere mezclar transportadores (glucosa+fructosa). Jeukendrup, <i>Curr Opin Clin Nutr Metab Care</i> (2014); ACSM.</p>
+        <p><b>Beber según la sed</b> — no damos mililitros: ninguna cantidad fija por hora sirve para todos. Hew-Butler et al., <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5334560/" target="_blank" rel="noopener" style="color:inherit"><i>Frontiers in Medicine</i></a> (2017); guía de la Wilderness Medical Society, resumida en <a href="https://www.aafp.org/pubs/afp/issues/2021/0215/p252.html" target="_blank" rel="noopener" style="color:inherit"><i>American Family Physician</i></a> (2021).</p>
+        <p><b>Más de 60 g/h</b> — con un solo tipo de carbohidrato, el cuerpo aprovecha hasta ~60 g/h; mezclando glucosa y fructosa, hasta ~90. Jeukendrup, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4008807/" target="_blank" rel="noopener" style="color:inherit"><i>Sports Medicine</i></a> (2014).</p>
         <p><b>Orden de las opciones</b> — por ratio glucosa:fructosa, de perfil más limpio (menos fructosa, menos molestia GI) a menos. La fructosa alta no es mala, pero como fuente única y repetida cansa el estómago — mejor combinar.</p>
         <p><b>Sodio, 300–600 mg/h</b> — ACSM, vía Veniamakis et al., <i>Nutrients</i> (2022). Rango poblacional, no ajustado por tasa de sudoración individual. La evidencia de que pastillas de sal específicamente mejoren el rendimiento (vs. obtenerlo de bebida/comida) es débil e inconsistente — mismo review.</p>
       </div>
@@ -630,27 +609,26 @@ function trackEvent(evento, extra) {
 }
 
 // ── Datos — copiados del motor de nutrición y su catálogo ──
-// (methodology.md §10, Scout Echo-trail rondas 1-3 + research Cowork 1 jul 2026)
-// Alcance v1: solo banda por DURACIÓN. Ajustes por D+/clima existen en la
-// metodología pero no se aplican aquí — requieren datos que este widget no pide,
-// aplicarlos sin el dato sería alucinar un ajuste (mismo principio del motor real).
+// Solo por DURACIÓN. Sin líquido, sin subida y sin calor a propósito (20 dic 2026): el ajuste por subida total se
+// aplicaba a cada hora y sin tope, y llegaba a recomendar 3 litros por hora. Beber de más es peligroso: no regresar
+// mililitros aquí. La banda más alta es de 75 g/h, abajo del tope de 90.
 
 const BANDAS = [
-  // [techo_min_exclusivo, carbs_std, carbs_fat, liquido_ml, primera_toma]
-  [60,  [0, 30],   [0, 20],   [400, 500],  null],
-  [90,  [30, 45],  [25, 35],  [500, 600],  "min 45–50"],
-  [120, [45, 60],  [35, 45],  [600, 800],  "min 45–50"],
-  [null,[60, 75],  [45, 55],  [800, 1000], "min 45, cada 30 min"],
+  // [techo_min_exclusivo, carbs_std, carbs_fat, primera_toma]
+  [60,  [0, 30],   [0, 20],   null],
+  [90,  [30, 45],  [25, 35],  "min 45–50"],
+  [120, [45, 60],  [35, 45],  "min 45–50"],
+  [null,[60, 75],  [45, 55],  "min 45, cada 30 min"],
 ];
 
 function bandaPara(duracionMin) {
-  for (const [techo, carbsStd, carbsFat, liquido, toma] of BANDAS) {
+  for (const [techo, carbsStd, carbsFat, toma] of BANDAS) {
     if (techo === null || duracionMin < techo) {
-      return { carbsStd, carbsFat, liquido, toma };
+      return { carbsStd, carbsFat, toma };
     }
   }
   const ultima = BANDAS[BANDAS.length - 1];
-  return { carbsStd: ultima[1], carbsFat: ultima[2], liquido: ultima[3], toma: ultima[4] };
+  return { carbsStd: ultima[1], carbsFat: ultima[2], toma: ultima[3] };
 }
 
 // Catálogo — GENERADO por generar_catalogo_fueling.py, no editar a mano.
@@ -668,7 +646,7 @@ const CATALOGO = [
   { nombre: "Dátil Medjool", carbs_g: 18, unidad: "pieza", plural: "dátiles", grupo: "Comida real", porque: "natural, denso, con potasio; fructosa alta — mejor combinado con algo de glucosa", limpieza: 0, sodio: "1–2 mg" },
   { nombre: "Plátano mediano", carbs_g: 28, unidad: "pieza", plural: "plátanos", grupo: "Comida real", porque: "barato y accesible; mejor en la primera hora, luego el volumen estorba", limpieza: 1, sodio: "1 mg" },
   { nombre: "Gomitas", carbs_g: 32, unidad: "puño 40g", plural: "puños", grupo: "Comida real", porque: "azúcar rápido y barato; rompe la fatiga de comer solo geles. Suma sodio aparte", limpieza: 1, sodio: null },
-  { nombre: "Tailwind (mezcla)", carbs_g: 25, unidad: "porción", plural: "porciones", grupo: "Bebida", porque: "carbs + sodio en el mismo líquido — resuelve hidratación y fuel de un solo golpe", limpieza: 1, sodio: "303 mg" },
+  { nombre: "Tailwind (mezcla)", carbs_g: 25, unidad: "porción", plural: "porciones", grupo: "Bebida", porque: "carbs + sodio en la misma bebida", limpieza: 1, sodio: "303 mg" },
   { nombre: "Maurten Drink Mix 320", carbs_g: 80, unidad: "sobre", plural: "sobres", grupo: "Bebida", porque: "80g en un solo sobre — cubre casi toda la sesión sin cargar geles; premium e importado, confirma disponibilidad antes de contar con él", limpieza: 1, sodio: null },
 ];
 // CATALOGO:END
@@ -677,25 +655,11 @@ let NIVEL = "principiante";
 function setNivel(n) {
   NIVEL = n;
   document.getElementById("nivPrincipiante").classList.toggle("active", n === "principiante");
-  document.getElementById("nivIntermedio").classList.toggle("active", n === "intermedio");
   document.getElementById("nivAvanzado").classList.toggle("active", n === "avanzado");
-  // Principiante: chips en lenguaje humano. Intermedio/Avanzado: números crudos.
   // Fat-adapted solo en avanzado — es una adaptación entrenada, no una preferencia;
   // mostrarla a un principiante es jerga que no le aplica.
-  document.querySelectorAll(".solo-simple").forEach(el => el.style.display = (n === "principiante") ? "" : "none");
-  document.querySelectorAll(".solo-detalle").forEach(el => el.style.display = (n === "principiante") ? "none" : "");
   document.querySelectorAll(".solo-avanzado").forEach(el => el.style.display = (n === "avanzado") ? "" : "none");
   if (n !== "avanzado") document.getElementById("fatAdapted").checked = false;
-}
-
-function chip(btn) {
-  const grupo = btn.dataset.chip;
-  document.querySelectorAll(`[data-chip="${grupo}"]`).forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-}
-function chipVal(grupo) {
-  const activo = document.querySelector(`[data-chip="${grupo}"].active`);
-  return activo ? activo.dataset.val : "";
 }
 
 let TIPO = "entreno";
@@ -712,15 +676,7 @@ function setTipo(t) {
 
 function calcular() {
   const duracion = parseInt(document.getElementById("duracion").value, 10);
-  // Principiante responde chips ("con subidas" ≈ 300m D+, "calor" ≈ 28°C — aproximaciones
-  // declaradas, no medidas); intermedio/avanzado dan el número crudo.
-  const esSimple = NIVEL === "principiante";
-  const desnivel = esSimple
-    ? (parseInt(chipVal("terreno"), 10) || 0)
-    : (parseInt(document.getElementById("desnivel").value, 10) || 0);
-  const temp = esSimple
-    ? parseInt(chipVal("calor"), 10)
-    : parseInt(document.getElementById("temp").value, 10);
+  const esPrincipiante = NIVEL === "principiante";
   const errorEl = document.getElementById("error");
   const resEl = document.getElementById("resultado");
 
@@ -734,11 +690,10 @@ function calcular() {
   if (duracion < 60) {
     resEl.style.display = "block";
     document.getElementById("statCarbsH").textContent = "0–30";
-    document.getElementById("statLiqH").textContent = "400–500";
     document.getElementById("whyTotales").innerHTML =
       "<b>Menos de 60 min:</b> no amerita fueling estructurado — agua basta para la mayoría de atletas.";
-    ["whyToma","whyIntestino","detCarbsTot","detLiqTot","detNaTot"].forEach(id => document.getElementById(id).textContent = "");
-    ["valCarbsTot","valLiqTot","valNaTot"].forEach(id => document.getElementById(id).textContent = "—");
+    ["whyToma","whyIntestino","detCarbsTot","detNaTot"].forEach(id => document.getElementById(id).textContent = "");
+    ["valCarbsTot","valNaTot"].forEach(id => document.getElementById(id).textContent = "—");
     document.getElementById("opciones").innerHTML = "";
     document.getElementById("notaSodio").innerHTML = "";
     document.getElementById("totalAnchorNum").textContent = "—";
@@ -752,59 +707,23 @@ function calcular() {
   // fat-adapted solo aplica en ENTRENO (train low). En competencia se fuela alto (race high).
   const esCompetencia = TIPO === "competencia";
   const fatAdapted = document.getElementById("fatAdapted").checked && !esCompetencia;
-  const { carbsStd, carbsFat, liquido, toma } = bandaPara(duracion);
-  let carbs = (fatAdapted ? carbsFat : carbsStd).slice();
-  let liq = liquido.slice();
+  const { carbsStd, carbsFat, toma } = bandaPara(duracion);
+  const carbs = fatAdapted ? carbsFat : carbsStd;
   const horas = duracion / 60;
-
-  // Ajuste por D+ (methodology §10, Sunny B. Lau): +5–10% carbs y +5–7% líquido por 100m.
-  // Usamos el punto medio de cada rango de % para no inflar el rango final más de la cuenta.
-  const notas = [];
-  if (desnivel >= 100) {
-    const cient = Math.floor(desnivel / 100);          // bloques de 100m
-    const pctCarb = (duracion < 90 ? 0.05 : 0.085) * cient;  // 5% <90min · ~8.5% (medio de 7-10) largo
-    const pctLiq  = (duracion < 90 ? 0.05 : 0.06) * cient;
-    carbs = [carbs[0]*(1+pctCarb), carbs[1]*(1+pctCarb)];
-    liq   = [liq[0]*(1+pctLiq),   liq[1]*(1+pctLiq)];
-    notas.push(`+${Math.round(pctCarb*100)}% carbs y +${Math.round(pctLiq*100)}% líquido por ${desnivel}m D+`);
-  }
-  // Ajuste por temperatura (Sims): +10% líquido por cada 5°C sobre 20°C.
-  if (!isNaN(temp) && temp > 20) {
-    const pasos = Math.floor((temp - 20) / 5);
-    if (pasos > 0) {
-      const pctT = 0.10 * pasos;
-      liq = [liq[0]*(1+pctT), liq[1]*(1+pctT)];
-      notas.push(`+${Math.round(pctT*100)}% líquido por ${temp}°C`);
-    }
-  }
-
-  // Techo fisiológico: el intestino absorbe ~90 g/h máx (consenso, transportadores
-  // glucosa+fructosa saturados). Ningún ajuste por D+/calor puede rebasarlo sin volverse
-  // ficción — se capa y se avisa.
-  let capAviso = false;
-  if (carbs[1] > 90) { capAviso = true; carbs = [Math.min(carbs[0], 90), 90]; }
 
   const r = x => Math.round(x);
   const carbsH = [r(carbs[0]), r(carbs[1])];
-  const liqH   = [r(liq[0]), r(liq[1])];
-  if (capAviso) notas.push("carbs tope 90 g/h (límite de absorción intestinal)");
   const carbsTot = [r(carbs[0]*horas), r(carbs[1]*horas)];
-  const liqTot   = [r(liq[0]*horas), r(liq[1]*horas)];
   const medio = (carbsTot[0] + carbsTot[1]) / 2;
 
   // Sodio: 300–600 mg/h es el rango de ACSM para ejercicio prolongado
-  // (Veniamakis et al. 2022, PMC8955583) — NO escalamos por calor/D+ porque esa
-  // fuente no da un factor numérico para eso (a diferencia del líquido, donde
-  // Sims sí lo da); inventar un multiplicador aquí sería el mismo trap que v1
-  // evitó siempre. El calor SÍ importa más para sodio, pero eso se dice en
-  // texto, no en un número que no viene de ninguna parte.
+  // (Veniamakis et al. 2022, PMC8955583). La fuente no da un factor por calor: no se inventa uno.
   const NA_H = [300, 600];
   const naTot = [r(NA_H[0]*horas), r(NA_H[1]*horas)];
 
   const rango = (a, b) => a === b ? `${a}` : `${a}–${b}`;
   resEl.style.display = "block";
   document.getElementById("statCarbsH").textContent = rango(carbsH[0], carbsH[1]);
-  document.getElementById("statLiqH").textContent = rango(liqH[0], liqH[1]);
 
   // Por qué — según tipo
   let porTipo;
@@ -815,8 +734,7 @@ function calcular() {
   } else {
     porTipo = "<b>Entreno estándar:</b> rango de nutrición deportiva sin reducción por adaptación a grasa.";
   }
-  document.getElementById("whyTotales").innerHTML = porTipo +
-    (notas.length ? `<br><br><b>Ajustes aplicados:</b> ${notas.join(" · ")}.` : "");
+  document.getElementById("whyTotales").innerHTML = porTipo;
 
   document.getElementById("whyToma").innerHTML = toma
     ? `<b>Primera toma:</b> ${toma}${fatAdapted ? " — coincide con tu práctica de salir en ayunas y fuelear cuando el cuerpo lo pide" : ""}.`
@@ -834,7 +752,7 @@ function calcular() {
   if (carbsH[1] > 60) {
     avisoIntestino = `<b>Arriba de 60 g/h necesitas mezclar tipos de carbohidrato</b> (glucosa+fructosa, no un solo producto repetido) — un solo tipo tiene techo de absorción ~60 g/h. Revisa que tu combinación de abajo no sea del mismo tipo repetido.`;
   }
-  if (esSimple && !esCompetencia) {
+  if (esPrincipiante && !esCompetencia) {
     avisoIntestino += (avisoIntestino ? " " : "") +
       `<b>Primera vez fueleando así:</b> arranca cerca del extremo bajo del rango — la tolerancia intestinal se entrena con la práctica, no hay atajo ni protocolo único para acelerarlo.`;
   }
@@ -842,8 +760,6 @@ function calcular() {
 
   document.getElementById("detCarbsTot").textContent = `${carbsH[0]}–${carbsH[1]} g/h × ${horas.toFixed(1)} h`;
   document.getElementById("valCarbsTot").textContent = `${carbsTot[0]}–${carbsTot[1]} g`;
-  document.getElementById("detLiqTot").textContent = `${liqH[0]}–${liqH[1]} ml/h × ${horas.toFixed(1)} h`;
-  document.getElementById("valLiqTot").textContent = `${liqTot[0]}–${liqTot[1]} ml`;
   document.getElementById("detNaTot").textContent = `${NA_H[0]}–${NA_H[1]} mg/h × ${horas.toFixed(1)} h`;
   document.getElementById("valNaTot").textContent = `${naTot[0]}–${naTot[1]} mg`;
 
@@ -886,6 +802,7 @@ function calcular() {
     const items = CATALOGO.filter(p => p.grupo === g).sort((a, b) => b.limpieza - a.limpieza);
     if (!items.length) continue;
     html += `<div class="grupo-lbl">${g}</div>`;
+    if (g === "Bebida") html += `<div class="hint">No te obligues a terminarla: si no tienes sed, completa los carbohidratos con comida o gel.</div>`;
     html += items.map((p, i) => {
       const u = unidadesTexto(p);
       // Sodio: dato del catálogo, nunca inventado. "sin dato" cuando la
@@ -907,17 +824,13 @@ function calcular() {
   document.getElementById("opciones").innerHTML = html;
 
   // Nota de sodio — el número de arriba (300-600mg/h, ACSM) es rango
-  // poblacional, no ajustado por calor/sudoración individual (esa fuente no da
-  // un factor — inventar uno sería el mismo trap que v1 evitó con D+/clima).
+  // poblacional, no ajustado por calor ni sudoración individual (esa fuente no da un factor).
   // Evidencia de que las CÁPSULAS de sal específicamente mejoren rendimiento es
   // débil/inconsistente (Veniamakis 2022) — se dice explícito para no sobre-
   // vender el producto más caro cuando bebida/comida ya alcanzan.
-  const calorAlto = !isNaN(temp) && temp >= 25;
   document.getElementById("notaSodio").innerHTML =
     `<b>Sobre el sodio:</b> los geles casi no traen (0–125 mg por sobre); las bebidas de mezcla ` +
     `y la comida salada sí — revisa el número de cada opción arriba para acercarte a tu total. ` +
-    (calorAlto
-      ? `<b>Con el calor que marcaste, el sodio importa más de lo normal.</b> ` : ``) +
     `El rango de arriba es poblacional (ACSM), no tu tasa de sudoración real, que es individual. ` +
     `Nota honesta: la evidencia de que las pastillas de sal específicamente mejoren el rendimiento es débil — ` +
     `para la mayoría, bebida con electrolitos o comida salada ya cubre el número sin gastar en cápsulas.`;
@@ -1018,7 +931,7 @@ document.getElementById("waitlistForm").addEventListener("submit", function (ev)
     });
 });
 
-// Estado inicial: principiante (chips visibles, números ocultos, sin fat-adapted)
+// Estado inicial: principiante (sin fat-adapted)
 setNivel("principiante");
 </script>
 </body>
