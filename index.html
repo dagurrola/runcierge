@@ -1116,7 +1116,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
     <div class="campo"><span class="q">Tu objetivo</span><div class="seg" id="sObj" role="group" aria-label="Objetivo"><button type="button" data-v="Competencia" aria-pressed="false">Una carrera</button><button type="button" data-v="Mejorar base" aria-pressed="false">Mejorar mi base</button><button type="button" data-v="Mantenimiento" aria-pressed="false">Mantenerme</button><button type="button" data-v="No sé todavía" aria-pressed="false">No sé todavía</button></div></div>
     <p class="nota">Lo ves y lo cambias en tu perfil; todavía no lo uso.</p>
     <div class="campo"><span class="q">¿Tienes plan o entrenador?</span><div class="seg" id="sPlan" role="group" aria-label="Plan"><button type="button" data-v="si" aria-pressed="false">Sí</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
-    <div class="campo" id="cPlan" hidden><span class="nota conv" id="nConv" hidden></span><div class="mandar" id="cTg" hidden></div><label for="fPlan">Pega tu plan como te lo mandaron.</label><textarea id="fPlan" placeholder="Miércoles: 40 min suave. Jueves: fartlek 30 min. Domingo: 1 h en sendero…"></textarea><p class="nota" id="nArmo">Lo guardo con tu cuenta; todavía no lo uso.</p></div>
+    <div class="campo" id="cPlan" hidden><span class="nota conv" id="nConv" hidden></span><div class="mandar" id="cTg" hidden></div><label for="fPlan">Pega tu plan como te lo mandaron.</label><textarea id="fPlan" placeholder="Miércoles: 40 min suave. Jueves: fartlek 30 min. Domingo: 1 h en sendero…"></textarea><p class="nota" id="nArmo">Lo guardo con tu cuenta.</p></div>
     <p class="nota" id="nPlan" hidden>Sin plan no pasa nada.</p>
     <p class="err" id="eEnt" aria-live="polite"></p>
     <div class="fila-btn"><button class="btn" type="submit">Terminar</button><button class="atras" type="button" data-atras>Atrás</button></div>
@@ -1141,7 +1141,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
     <p class="hora">Tu historial</p>
     <div id="hA" style="display:grid;gap:1.15rem">
       <h2>Es hora de conocerte mejor.</h2>
-      <p class="lead">Para leer cómo vienes necesito lo que entrenaste en los últimos tres meses. Garmin no me lo manda: lo bajas tú en un archivo y lo subes aquí.</p>
+      <p class="lead">Para leer cómo vienes necesito lo que entrenaste en los últimos tres meses, o por lo menos en ocho semanas. Garmin no me lo manda: lo bajas tú en un archivo y lo subes aquí.</p>
+      <p class="nota" id="hAntes">Antes de bajarlo, pon Garmin Connect en español y en kilómetros: en otro idioma o en millas no lo leo bien.</p>
       <ol class="pasos-h">
         <li><p class="nota">Lee primero el punto 2. Garmin se abre en otra pestaña; luego regresas a esta.</p><a class="btn" id="hAbrir" href="https://connect.garmin.com/modern/activities" target="_blank" rel="noopener" style="justify-self:start">Abrir Garmin</a></li>
         <li><div class="esq" aria-hidden="true"><div class="bar">Actividades <b>Exportar a CSV</b></div><div class="filas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -1185,7 +1186,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
           <p class="err" id="objE" role="alert"></p><div class="fila-btn"><button class="btn" type="submit">Guardar</button><button class="atras" type="button" id="objNo">Dejarlo así</button></div></form></div>
       <div id="ePlaC"><span class="k">Tu plan</span><span class="v" id="ePlan">[plan]</span><span class="s" id="ePlanS"></span><p class="ok" id="plaOk" role="status"></p><button class="atras" type="button" id="bPla" style="justify-self:start"></button>
         <form id="plaF" novalidate hidden><div class="campo"><span class="q">¿Tienes plan o entrenador?</span><div class="seg" id="pTiene" role="group" aria-label="¿Tienes plan o entrenador?"><button type="button" data-v="si" aria-pressed="false">Sí</button><button type="button" data-v="no" aria-pressed="false">No</button></div></div>
-          <div class="campo" id="pPlanC" hidden><label for="pPlaT">Pégalo como te lo mandaron.</label><textarea id="pPlaT" placeholder="Miércoles: 40 min suave. Jueves: fartlek 30 min. Domingo: 1 h en sendero…" aria-describedby="pPlanN"></textarea><p class="nota" id="pPlanN">Lo guardo con tu cuenta; todavía no lo uso.</p></div>
+          <div class="campo" id="pPlanC" hidden><label for="pPlaT">Pégalo como te lo mandaron.</label><textarea id="pPlaT" placeholder="Miércoles: 40 min suave. Jueves: fartlek 30 min. Domingo: 1 h en sendero…" aria-describedby="pPlanN"></textarea><p class="nota" id="pPlanN">Lo guardo con tu cuenta.</p></div>
           <p class="nota" id="pPlanB" hidden>Al guardar, borro el plan que pegaste.</p>
           <p class="err" id="plaE" role="alert"></p><div class="fila-btn"><button class="btn" type="submit">Guardar</button><button class="atras" type="button" id="plaNo">Dejarlo así</button></div></form></div>
       <div id="eRitC" hidden><span class="k">Tu ritmo cómodo</span><span class="v" id="eRit"></span><span class="s" id="eRitS"></span><p class="ok" id="ritOk" role="status"></p><button class="atras" type="button" id="bRit" style="justify-self:start"></button>
@@ -1447,7 +1448,7 @@ function pintaReloj(hay){ $("eRelC").hidden=!hay; if(!$("relF").hidden) return; 
 function pintaObjetivo(hay){ $("eObjC").hidden=hay&&!S.obj; if(!$("objF").hidden) return; const b=[...$("sObj").querySelectorAll("button")].find(x=>x.dataset.v===S.obj);
   $("eObj").textContent=S.obj?(b?b.textContent:S.obj):"[objetivo]"; $("eObjS").hidden=!S.obj||S.obj==="No sé todavía"; $("bObj").hidden=!hay; $("bObj").textContent="Cambiarlo"; }
 function pintaPlan(hay){ $("ePlaC").hidden=hay&&(!S.plan||S.planAbierto); if(!$("plaF").hidden) return; const si=S.plan==="si";
-  $("ePlan").textContent=si?"Con plan":S.plan==="no"?"Sin plan":"[plan]"; $("ePlanS").textContent=si?(S.planTxt?"Está en tu cuenta; todavía no lo uso.":"Si quieres, pégalo."):""; $("ePlanS").hidden=!si; $("bPla").hidden=!hay; $("bPla").textContent="Cambiarlo"; }
+  $("ePlan").textContent=si?"Con plan":S.plan==="no"?"Sin plan":"[plan]"; $("ePlanS").textContent=si?(S.planTxt?"Está en tu cuenta.":"Si quieres, pégalo."):""; $("ePlanS").hidden=!si; $("bPla").hidden=!hay; $("bPla").textContent="Cambiarlo"; }
 function pintaRitmo(hay){ const r=leeRitmo(S.ritmo||""), mal=S.ritmo&&!r; $("eRitC").hidden=!hay; if(!$("ritF").hidden) return;
   $("eRit").textContent=r?r+" por km":mal?"No entendí «"+S.ritmo+"»":"Todavía no lo sé";
   $("eRitS").textContent=r?"Lo comparo con tus corridas en plano.":mal?"Escribe minutos y segundos por km, como 6:30 o 6.30.":"Es el ritmo al que hoy corres en plano y platicas en frases completas, sin que te falte el aire. No el de carrera ni el de tu mejor época."; $("bRit").textContent=S.ritmo?"Cambiarlo":"Ponerlo"; }
@@ -1661,7 +1662,8 @@ const TP={
   "plan.otravez.tg":"Escribirlo de nuevo",
   "tg.titulo":"Mándame tu plan por Telegram.",
   "tg.como":"Cópialo como te lo mandaron o escríbelo así:",
-  "tg.ejemplo":"Semana del {f}\nMartes: correr 45 min suave\nMiércoles: gym 40 min\nSábado: correr larga de 90 min en montaña",
+  "tg.ejemplo":"Semana del {f}\nMartes: correr 45 min suave, pulso hasta …\nMiércoles: gym 40 min\nSábado: correr larga de 90 min en montaña",
+  "tg.reglas":"Un día por renglón, y cada semana con su fecha. El pulso va en el mismo renglón, después de una coma, como el martes, con tu número.",
   "tg.sigue":"Te digo qué entendí. Con tu «sí», cada noche te escribo qué te toca mañana.",
   "tg.boton":"Abrir el chat",
   "tg.cuando":"Puedes mandarlo ahora o después de terminar aquí. ¿Ya está en tu Garmin? Mándamelo también: todavía no leo ese calendario.",
@@ -1796,7 +1798,7 @@ const TP={
   "plan.reps.u":"Medida",
   "plan.reps.r":"Ritmo",
   "plan.conviene":"Una semana, o varias si cada una trae su fecha. Si hay gym o bici, escribe también qué días son de correr.",
-  "plan.ejemplo":"Miércoles: 40 min suave, pulso hasta 140. Jueves: 6x800 a 4:10 por km. Domingo: 1 h en sendero…",
+  "plan.ejemplo":"Miércoles: 40 min suave, pulso hasta … Jueves: 6x800 a 4:10 por km. Domingo: 1 h en sendero…",
   "plan.pega.nota":"Lo guardo con tu cuenta. ¿Ya está en tu Garmin? Ponlo aquí también: todavía no leo ese calendario.",
   "alta.plan.nota":"Lo guardo con tu cuenta. ¿Ya está en tu Garmin? Ponlo aquí también: todavía no leo ese calendario.",
   "alta.sinplan":"Sin plan también te escribo. Cuando tengas uno, lo pegas en tu perfil.",
@@ -2008,7 +2010,7 @@ return { alta, abre:()=>pinta(1), esAlta:()=>!!E.alta, ejemplo:()=>TP["plan.ejem
   chat,
   textosAlta:()=>{ const si=!!S.planAbierto, tg=si&&chat(), caja=$("cTg"), pegar=[document.querySelector("label[for=fPlan]"),$("fPlan"),$("nArmo")], abierto=!!$("fPlan").value.trim();
     caja.hidden=!tg; pegar.forEach(e=>e.hidden=tg&&!abierto);
-    if(tg){ caja.innerHTML=`<h3>${tx("tg.titulo")}</h3><p class="nota">${tx("tg.como")}</p><div class="mio"><small>Tú</small><p>${tx("tg.ejemplo",{f:lunes()})}</p></div><p class="nota">${tx("tg.sigue")}</p><div class="dos-vias">${aChat("btn sec chat")}${abierto?"":`<button class="atras" type="button" id="bPegar">${tx("tg.pegar")}</button>`}</div><p class="nota">${tx("tg.cuando")}</p>`;
+    if(tg){ caja.innerHTML=`<h3>${tx("tg.titulo")}</h3><p class="nota">${tx("tg.como")}</p><div class="mio"><small>Tú</small><p>${tx("tg.ejemplo",{f:lunes()})}</p></div><p class="nota">${tx("tg.reglas")}</p><p class="nota">${tx("tg.sigue")}</p><div class="dos-vias">${aChat("btn sec chat")}${abierto?"":`<button class="atras" type="button" id="bPegar">${tx("tg.pegar")}</button>`}</div><p class="nota">${tx("tg.cuando")}</p>`;
       const b=$("bPegar"); if(b) b.onclick=()=>{ b.remove(); pegar.forEach(e=>e.hidden=false); $("fPlan").focus(); };
       $("nConv").hidden=true; $("nArmo").innerHTML=tx("plan.conviene")+"<br><br>"+tx("tg.nota"); $("nPlan").innerHTML=tx("tg.sinplan"); $("fPlan").placeholder=TP["plan.ejemplo"]; return; } $("nConv").hidden=!si; if(!si) return; $("nConv").innerHTML=tx("alta.noche")+EJ(); $("nArmo").innerHTML=tx("plan.conviene")+"<br><br>"+tx("alta.plan.nota"); $("nPlan").innerHTML=tx("alta.sinplan"); $("fPlan").placeholder=TP["plan.ejemplo"]; },
   estado:tarjetaPlan, limpia:()=>{ E={v:"pega",l:[],frases:[],fuera:[]}; } };
