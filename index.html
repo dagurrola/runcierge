@@ -196,6 +196,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 .ok-g{display:flex;gap:.6rem;align-items:center;color:var(--lima);font-weight:700}
 .ok-g::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--lima)}
 .aviso{background:var(--wash);border:1px solid var(--lima-d);border-radius:12px;padding:.9rem 1rem;color:var(--texto);font-size:.97rem}
+#ePer{order:-2} #ePla.primero{order:-1;grid-column:1/-1}
 .est{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
 @media (max-width:560px){ .est{grid-template-columns:minmax(0,1fr)} }
 .est > div{background:var(--card);border:1px solid var(--borde);border-radius:12px;padding:1rem 1.1rem;display:grid;gap:.3rem;min-width:0}
@@ -1307,6 +1308,9 @@ function abrir(nombre){ const habia=!!tok.get(); caduco(false); fl.hidden=false;
     /* sin respuesta buena: si el servidor ya no reconoce la sesión (la borró cargar), toca volver a entrar */
     if(!hay){ if(cur==="estado"&&!tok.get()){ caduco(habia); ver("entrar",false); } else if(cur==="estado") pintaEstado(); return; }
     if(cur==="estado") pintaEstado(); else if(cur==="codigo") ver(siguiente()||"estado",false); }); }
+/* al terminar el alta o el historial: a su perfil, que dice lo que sigue (antes cerraba y caía en el inicio) */
+function alPerfil(){ hist=[]; ver("estado",false); try{ history.replaceState(null,"","#mi-estado"); }catch(e){}
+  cargar().then(()=>{ const cur=pasos.find(p=>!p.hidden); if(!fl.hidden&&cur&&cur.dataset.paso==="estado") pintaEstado(); }); }
 function cerrar(){ fl.hidden=true; document.body.style.overflow=""; try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
 document.querySelectorAll("[data-abre]").forEach(b=>b.addEventListener("click",()=>abrir(b.dataset.abre==="estado"?"estado":"codigo")));
 pintaEntrar();
@@ -1411,7 +1415,7 @@ function pintaListo(){ const tel=esTelefono()&&!S.historial;
     a.className="k"; a.textContent=k; b.className=v==="✓"||v.length<16?"v":"s"; b.textContent=v; d.append(a,b); $("lLista").appendChild(d); });
   $("lTit").textContent=tel?"Falta tu historial, y va en computadora.":"Lo último: tu historial.";
   $("lPc").hidden=!tel; $("lPcBtn").hidden=!tel; $("lTraer").hidden=tel||!!S.historial; $("lDespues").hidden=tel||!!S.historial; }
-$("lPcBtn").addEventListener("click",()=>{ eventoUnaVez("lo_dejo"); cerrar(); });
+$("lPcBtn").addEventListener("click",()=>{ eventoUnaVez("lo_dejo"); alPerfil(); });
 $("lTraer").addEventListener("click",()=>ver("historial"));
 $("lDespues").addEventListener("click",()=>{ eventoUnaVez("lo_dejo"); salto('His'); irA(sigue()); });
 let borrada=false;
@@ -1587,7 +1591,7 @@ function siguiente(){ if(!tok.get()) return "codigo";
   if(!S.historial&&!esTelefono()&&!salto_("His")) return "historial";
   return null; }
 const sigue=()=>siguiente()||"fin";
-function irA(nombre){ if(nombre==="fin"){ cerrar(); return; } ver(nombre); }
+function irA(nombre){ if(nombre==="fin"){ alPerfil(); return; } ver(nombre); }
 const yaMandado={};
 function evento(nombre){ api("POST","/api/historial/evento",{evento:nombre}); }
 function eventoUnaVez(nombre){ if(yaMandado[nombre]) return; yaMandado[nombre]=1; evento(nombre); }
@@ -1992,6 +1996,8 @@ const lunes=()=>{ const d=new Date(); d.setDate(d.getDate()+((8-d.getDay())%7||7
 const EJ=()=>`<span class="orig ejn">${tx("plan.noche")}</span>`;
 const dia_=n=>n===1?"1 día":n+" días";
 function tarjetaPlan(hay){ $("eLlega").innerHTML=tx(kt("llega")); const c=$("ePla"), p=hay&&S.planAbierto?S.planE:null; c.hidden=!p; if(!p) return;
+  /* va primero cuando pide algo: dijo que tiene plan y no lo ha mandado, o falta confirmarlo, revisarlo o el que sigue */
+  c.classList.toggle("primero",!!(p.sin_confirmar||(p.por_revisar&&!p.proxima)||(S.plan==="si"&&p.estado!=="vigente")));
   const t=(k,falta,v,s,b,ej="")=>`<span class="k${falta?" falta":""}">${tx(k)}</span><span class="v">${v}</span>${ej}<span class="s">${s}</span>`+b, x=p.proxima&&de(p.proxima,"",1), fin=p.termina?fecha(p.termina):"";
   const prox=()=>{ if(x.sus&&!x.junto) return esc(x.sus); if(x.m&&!x.nada){ const r=x.m==="r"?x.reps.map(q=>tx("plan.reps",{n:q.n,x:rx(q)})).join(" + "):total(x); return x.m==="r"?r:esc(r)+(x.dep?" de "+tx("dep."+x.dep):""); } return "«"+esc(x.o.replace(/^[^:\n]{1,24}:\s*/,""))+"»"; };
   c.innerHTML=p.sin_confirmar?t("card.plan",1,tx("card.sin.v"),tx("card.sin.s"),btn("card.sin.b","revisar","btn iz"))
