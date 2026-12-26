@@ -224,6 +224,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 .suelta.sobre{border-color:var(--lima);background:var(--wash)}
 .suelta input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 .suelta .nota{margin:0}
+.suelta.cerrada{opacity:.45;cursor:not-allowed} .suelta.cerrada .btn{pointer-events:none}
 .barras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;align-items:end;border-bottom:1px solid var(--borde);padding-top:1rem}
 .barras div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.3rem}
 .barras i{display:block;width:100%;max-width:56px;background:var(--lima-d);border-radius:6px 6px 0 0}
@@ -1144,11 +1145,13 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
       <h2>Es hora de conocerte mejor.</h2>
       <p class="lead">Para leer cómo vienes necesito lo que entrenaste en los últimos tres meses, o por lo menos en ocho semanas. Garmin no me lo manda: lo bajas tú en un archivo y lo subes aquí.</p>
       <p class="nota" id="hAntes">Antes de bajarlo, pon Garmin Connect en español y en kilómetros: en otro idioma o en millas no lo leo bien.</p>
+      <div class="campo" id="hUnidadC"><span class="q">¿Tu Garmin Connect está en kilómetros o en millas?</span><div class="seg" id="hUnidad" role="group" aria-label="Unidad de Garmin Connect"><button type="button" data-v="km" aria-pressed="false">Kilómetros</button><button type="button" data-v="mi" aria-pressed="false">Millas</button></div>
+        <p class="nota" id="hMillas" aria-live="polite" hidden>Pon Garmin Connect en kilómetros y toca Kilómetros. Exporta tu archivo después del cambio, aunque ya lo hayas bajado.</p></div>
       <ol class="pasos-h">
         <li><p class="nota">Lee primero el punto 2. Garmin se abre en otra pestaña; luego regresas a esta.</p><a class="btn" id="hAbrir" href="https://connect.garmin.com/modern/activities" target="_blank" rel="noopener" style="justify-self:start">Abrir Garmin</a></li>
         <li><div class="esq" aria-hidden="true"><div class="bar">Actividades <b>Exportar a CSV</b></div><div class="filas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
           <p class="nota" id="hMes">En tu lista de Garmin, baja hasta ver septiembre: carga más cada vez que llegas al fondo. Toca Exportar a CSV solo cuando lo veas: si exportas antes, el archivo sale corto.</p></li>
-        <li><label class="suelta" id="hSuelta"><span>Suelta aquí Activities.csv</span><span class="btn sec">Elegir archivo</span><input type="file" id="hArchivo" accept=".csv,text/csv"><span class="nota">No lo vendo ni entrena ningún modelo.</span></label></li>
+        <li><label class="suelta cerrada" id="hSuelta" aria-disabled="true"><span>Suelta aquí Activities.csv</span><span class="btn sec">Elegir archivo</span><input type="file" id="hArchivo" accept=".csv,text/csv" disabled><span class="nota">No lo vendo ni entrena ningún modelo.</span></label></li>
       </ol>
       <p class="err" id="hErr" aria-live="polite"></p>
       <div class="fila-btn"><button class="atras" type="button" id="hDespues">Lo hago después</button><button class="atras" type="button" id="hAyuda" aria-expanded="false">¿Necesitas ayuda?</button></div>
@@ -1624,7 +1627,10 @@ function hRechazo(r){ $("hDTxt").textContent=r.mensaje; $("hDPaso").textContent=
       if(!x.ok){ $("hDTxt").textContent=x.mensaje; return; } $("hDTxt").textContent=x.texto; $("hDPaso").hidden=true; caja.textContent=""; caja.appendChild(hBoton(x.boton||"Entendido","btn",()=>{ salto('His'); irA(sigue()); })); }))); return; }
     caja.appendChild(hBoton(t,clase,()=>{ $("hArchivo").value=""; hMuestra("hA"); })); });
   hMuestra("hD"); const f=caja.querySelector("a,button"); if(f) f.focus(); }
-async function subirHistorial(archivo){ if(!archivo) return; $("hErr").textContent="";
+/* La unidad se pregunta antes de poder elegir el archivo: con «Millas» no se sube nada (c6c03aa en el servidor sigue de segunda red). */
+const hKm=()=>marcado("hUnidad")==="km";
+sel("hUnidad",v=>{ const km=v==="km"; $("hMillas").hidden=km; $("hArchivo").disabled=!km; $("hSuelta").classList.toggle("cerrada",!km); $("hSuelta").setAttribute("aria-disabled",String(!km)); if(!km) $("hArchivo").value=""; });
+async function subirHistorial(archivo){ if(!archivo||!hKm()) return; $("hErr").textContent="";
   if(!tok.get()){ $("hErr").textContent="Entra a tu cuenta para traer tu historial."; return; }
   await ocupado($("hSuelta"),async()=>{ let r, d={};
     try{ r=await fetch(API+"/api/historial",{method:"POST",headers:{"Content-Type":"text/csv",Authorization:"Bearer "+tok.get()},body:archivo}); }
@@ -1635,7 +1641,7 @@ async function subirHistorial(archivo){ if(!archivo) return; $("hErr").textConte
     if(r.status===422&&d.botones){ hRechazo(d); return; }
     $("hErr").textContent=d.mensaje||"Algo falló de mi lado. Vuelve a intentar en un momento."; }); }
 $("hArchivo").addEventListener("change",e=>subirHistorial(e.target.files[0]));
-["dragenter","dragover"].forEach(t=>$("hSuelta").addEventListener(t,e=>{ e.preventDefault(); $("hSuelta").classList.add("sobre"); }));
+["dragenter","dragover"].forEach(t=>$("hSuelta").addEventListener(t,e=>{ e.preventDefault(); if(hKm()) $("hSuelta").classList.add("sobre"); }));
 ["dragleave","drop"].forEach(t=>$("hSuelta").addEventListener(t,e=>{ e.preventDefault(); $("hSuelta").classList.remove("sobre"); }));
 $("hSuelta").addEventListener("drop",e=>subirHistorial(e.dataTransfer&&e.dataTransfer.files[0]));
 /* el texto del setup cambia cuando ya tengo el historial */
