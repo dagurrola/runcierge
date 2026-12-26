@@ -596,10 +596,13 @@
 // El correo va a nuestra lista de espera, la misma del home. A Formspree solo va el uso, sin el correo.
 const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? (new URLSearchParams(location.search).get("api") || "http://127.0.0.1:8031") : "https://api.runcierge.me";
 const ANALYTICS_ENDPOINT = "https://formspree.io/f/xeeyzloo";
+// Solo runcierge.me registra uso: una copia de prueba (127.0.0.1, archivo suelto) no manda nada.
+const REGISTRA_USO = /(^|\.)runcierge\.me$/.test(location.hostname);
 
 // Analítica mínima, fire-and-forget: nunca debe romper el widget si falla o si
 // el endpoint no contesta.
 function trackEvent(evento, extra) {
+  if (!REGISTRA_USO) return;
   fetch(ANALYTICS_ENDPOINT, {
     method: "POST",
     headers: { "Content-Type": "application/json", "Accept": "application/json" },

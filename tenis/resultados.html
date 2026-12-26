@@ -118,6 +118,11 @@ h1{font-size:1.25rem;font-weight:700;margin-bottom:8px;color:var(--text)}
 <body>
 <div class="container"><div id="app"></div></div>
 <script>
+// Solo runcierge.me registra uso: una copia de prueba (127.0.0.1, archivo suelto) no manda nada.
+function registrarUso(opciones) {
+    if (!/(^|\.)runcierge\.me$/.test(location.hostname)) return Promise.resolve();
+    return fetch('https://formspree.io/f/xrejzqow', opciones);
+}
 const data = JSON.parse(localStorage.getItem('trailResult') || 'null');
 
 if (!data) {
@@ -373,7 +378,7 @@ if (!data) {
         window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
         // Registrar clic en WhatsApp
         try {
-            fetch('https://formspree.io/f/xrejzqow', {
+            registrarUso({
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify({
@@ -485,7 +490,7 @@ if (!data) {
                 if (buyBtn) {
                     buyBtn.addEventListener('click', function() {
                         try {
-                            fetch('https://formspree.io/f/xrejzqow', {
+                            registrarUso({
                                 method: 'POST',
                                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                                 body: JSON.stringify({
@@ -513,7 +518,7 @@ if (!data) {
             filtrarYRenderizar();
             // Track apertura de exploración
             try {
-                fetch('https://formspree.io/f/xrejzqow', {
+                registrarUso({
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                     body: JSON.stringify({ evento: 'ver_mas_click', version: 'C', terreno: wTerreno, nivel: wNivel, _subject: 'Trail — Ver más click' })
@@ -558,7 +563,7 @@ if (!data) {
                 budget_badge_1: z[0] ? z[0].budgetBadge : '',
                 _subject: 'Trail Shoe Coach — nueva sesión (' + (data.terreno||'') + ' / ' + (data.presupuesto||'') + ')'
             };
-            fetch('https://formspree.io/f/xrejzqow', {
+            registrarUso({
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
                 body: JSON.stringify(payload)
