@@ -224,7 +224,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 .suelta.sobre{border-color:var(--lima);background:var(--wash)}
 .suelta input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 .suelta .nota{margin:0}
-.suelta.cerrada{opacity:.45;cursor:not-allowed} .suelta.cerrada .btn{pointer-events:none}
+.suelta.cerrada{opacity:.45;cursor:default}
+#hFalta{margin:.6rem 0 0}
 .barras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;align-items:end;border-bottom:1px solid var(--borde);padding-top:1rem}
 .barras div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.3rem}
 .barras i{display:block;width:100%;max-width:56px;background:var(--lima-d);border-radius:6px 6px 0 0}
@@ -1151,7 +1152,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
         <li><p class="nota">Lee primero el punto 2. Garmin se abre en otra pestaña; luego regresas a esta.</p><a class="btn" id="hAbrir" href="https://connect.garmin.com/modern/activities" target="_blank" rel="noopener" style="justify-self:start">Abrir Garmin</a></li>
         <li><div class="esq" aria-hidden="true"><div class="bar">Actividades <b>Exportar a CSV</b></div><div class="filas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
           <p class="nota" id="hMes">En tu lista de Garmin, baja hasta ver septiembre: carga más cada vez que llegas al fondo. Toca Exportar a CSV solo cuando lo veas: si exportas antes, el archivo sale corto.</p></li>
-        <li><label class="suelta cerrada" id="hSuelta" aria-disabled="true"><span>Suelta aquí Activities.csv</span><span class="btn sec">Elegir archivo</span><input type="file" id="hArchivo" accept=".csv,text/csv" disabled><span class="nota">No lo vendo ni entrena ningún modelo.</span></label></li>
+        <li><label class="suelta cerrada" id="hSuelta"><span>Suelta aquí Activities.csv</span><span class="btn sec">Elegir archivo</span><input type="file" id="hArchivo" accept=".csv,text/csv" aria-disabled="true" aria-describedby="hFalta"><span class="nota">No lo vendo ni entrena ningún modelo.</span></label>
+          <p class="err" id="hFalta" aria-live="polite" hidden></p></li>
       </ol>
       <p class="err" id="hErr" aria-live="polite"></p>
       <div class="fila-btn"><button class="atras" type="button" id="hDespues">Lo hago después</button><button class="atras" type="button" id="hAyuda" aria-expanded="false">¿Necesitas ayuda?</button></div>
@@ -1629,7 +1631,14 @@ function hRechazo(r){ $("hDTxt").textContent=r.mensaje; $("hDPaso").textContent=
   hMuestra("hD"); const f=caja.querySelector("a,button"); if(f) f.focus(); }
 /* La unidad se pregunta antes de poder elegir el archivo: con «Millas» no se sube nada (c6c03aa en el servidor sigue de segunda red). */
 const hKm=()=>marcado("hUnidad")==="km";
-sel("hUnidad",v=>{ const km=v==="km"; $("hMillas").hidden=km; $("hArchivo").disabled=!km; $("hSuelta").classList.toggle("cerrada",!km); $("hSuelta").setAttribute("aria-disabled",String(!km)); if(!km) $("hArchivo").value=""; });
+/* La caja no se deshabilita: así el clic, el teclado y el lector de pantalla llegan, y se dice qué falta (Focux, ronda 2). */
+const H_FALTA={nada:"Primero contesta la pregunta de arriba.", mi:"Marcaste Millas: así no lo subo. Arriba te digo qué cambiar."};  /* PLUMA 70bfe4b */
+function hFalta(){ const v=marcado("hUnidad"), f=$("hFalta"); f.textContent=""; f.hidden=false;
+  requestAnimationFrame(()=>{ f.textContent=H_FALTA[v==="mi"?"mi":"nada"]; });
+  const b=$("hUnidad").querySelector('[aria-pressed="true"]')||$("hUnidad").querySelector("button"); b.focus(); }
+sel("hUnidad",v=>{ const km=v==="km"; $("hMillas").hidden=km; $("hArchivo").setAttribute("aria-disabled",String(!km)); $("hSuelta").classList.toggle("cerrada",!km);
+  $("hFalta").hidden=true; $("hFalta").textContent=""; if(!km) $("hArchivo").value=""; });
+$("hArchivo").addEventListener("click",e=>{ if(!hKm()){ e.preventDefault(); hFalta(); } });
 async function subirHistorial(archivo){ if(!archivo||!hKm()) return; $("hErr").textContent="";
   if(!tok.get()){ $("hErr").textContent="Entra a tu cuenta para traer tu historial."; return; }
   await ocupado($("hSuelta"),async()=>{ let r, d={};
@@ -1643,7 +1652,7 @@ async function subirHistorial(archivo){ if(!archivo||!hKm()) return; $("hErr").t
 $("hArchivo").addEventListener("change",e=>subirHistorial(e.target.files[0]));
 ["dragenter","dragover"].forEach(t=>$("hSuelta").addEventListener(t,e=>{ e.preventDefault(); if(hKm()) $("hSuelta").classList.add("sobre"); }));
 ["dragleave","drop"].forEach(t=>$("hSuelta").addEventListener(t,e=>{ e.preventDefault(); $("hSuelta").classList.remove("sobre"); }));
-$("hSuelta").addEventListener("drop",e=>subirHistorial(e.dataTransfer&&e.dataTransfer.files[0]));
+$("hSuelta").addEventListener("drop",e=>{ if(!hKm()){ hFalta(); return; } subirHistorial(e.dataTransfer&&e.dataTransfer.files[0]); });
 /* el texto del setup cambia cuando ya tengo el historial */
 function pintaSetup(){ $("sGarOk").hidden=!S.garminRecien; S.garminRecien=false; }
 $("bHis").addEventListener("click",()=>ver("historial"));
