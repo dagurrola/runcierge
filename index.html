@@ -365,16 +365,16 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 .sale .va-q{color:var(--dim);min-height:44px} .sale .va-q:empty,.sale .err:empty,.est .ok:empty{display:none}
 .sale .err{min-height:0}
 .est>#eConC.abierta{grid-column:1/-1;border-color:var(--ambar);gap:.6rem;padding-bottom:.7rem}
-.dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;max-width:30rem}
-.dos button{display:grid;align-content:center;min-height:76px;padding:.7rem 1rem;border:1.5px solid var(--ambar);border-radius:12px;text-align:left;line-height:1.25;font-size:.95rem}
-.dos b{display:block;font-size:1.3rem;letter-spacing:-.01em}
+.sale .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;max-width:30rem}
+.sale .dos button{display:grid;align-content:center;min-height:76px;padding:.7rem 1rem;border:1.5px solid var(--ambar);border-radius:12px;text-align:left;line-height:1.25;font-size:.95rem}
+.sale .dos b{display:block;font-size:1.3rem;letter-spacing:-.01em}
 .sale .una{justify-self:start;min-height:50px;padding:.7rem 1.4rem;border:1.5px solid var(--ambar);border-radius:12px;font-weight:700}
 .sale .atras{justify-self:start;padding-right:1rem}
 .pg .dos button{background:var(--ambar);color:var(--sobre-lima)}
 .sale button[disabled]{cursor:default}
 .sale button[disabled]:not([aria-busy]){opacity:.35}
 @media (hover:hover){.est .dos button:not([disabled]):hover,.sale .una:not([disabled]):hover{background:rgba(224,184,74,.12)}}
-@media (max-width:359px){.dos{gap:.6rem}.dos button{padding:.7rem .75rem}}
+@media (max-width:359px){.sale .dos{gap:.6rem}.sale .dos button{padding:.7rem .75rem}}
 /* tras borrar la cuenta, el perfil deja solo el aviso */
 [data-paso=estado].borrada>:not(.hora):not(#eHola):not(#borrado){display:none!important}
 /* la caja de ayuda del historial abre a la vista, con aire abajo */
