@@ -22,6 +22,13 @@
 </style>
 </head><body>
 <title>Runzier · Solo preocúpate por correr</title>
+<meta name="description" content="Correr ya es bastante. Runzier te escribe cómo te fue, comparado con tu historial, y qué sigue en tu plan.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Runzier">
+<meta property="og:title" content="Runzier · Solo preocúpate por correr">
+<meta property="og:description" content="Correr ya es bastante. Runzier te escribe cómo te fue, comparado con tu historial, y qué sigue en tu plan.">
+<meta property="og:url" content="https://runzier.com/">
+<meta property="og:image" content="https://runzier.com/img/sendero.jpg">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Runzier: oscuro siempre, verde lima, Helvetica Neue. */
@@ -524,6 +531,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
 .caso > p{margin:.4rem 0 1.4rem;color:var(--dim)}
 .pareja .caso .msg{flex:1}
 .pareja .caso > p{min-height:4.7em}
+/* el nombre: dos columnas como los tramos, sin fondo, pegado a la portada (Diseño, lugar_texto_runzier) */
+.nombre .in{padding-top:0}
+.nombre .dos{row-gap:1.5rem}
+.nombre .def{font-size:var(--t4);line-height:1.5;color:var(--dim);margin:1rem 0 0;max-width:26em}
+.nombre .intro p{font-size:var(--t4);line-height:1.55}
+.nombre .cierra{color:var(--texto);font-weight:700}
 
 /* cuéntame */
 .prueba{row-gap:1.5rem;align-items:center}
@@ -896,6 +909,13 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
       <article class="msg" aria-label="Mensaje de ejemplo, números inventados"><div class="hd"><i>R</i>Runzier<span>ejemplo</span></div><div class="globo"><p>Es tu salida a montaña con más subida en 6 semanas: 610 m. La que le sigue tuvo 420 m. En montaña, la subida dice más del trabajo que los kilómetros.</p><p>98 min · 10.90 km · 8:59 por km · pulso 151 · 610 m de subida<br>Esta semana: 5 entrenamientos, 4 h 05 min</p><time>9:40</time></div></article>
     </div>
   </div>
+</section>
+
+<section class="tramo nombre" id="nombre">
+  <div class="in"><div class="dos">
+    <div><h2><b>Runzier</b> = <i>run</i> + <i>vizier</i>.</h2><p class="def">Visir: ayudante que cargaba lo pesado, para que quien gobernaba se dedicara a lo suyo.</p></div>
+    <div class="intro"><p>Correr ya es bastante. Lo que cansa es lo otro: saber cómo te fue y acordarte de qué toca mañana.</p><p>De eso se encarga Runzier. Terminas de correr y te escribe cómo te fue, frente a tu historial. Si subiste tu plan, en la noche te dice qué toca.</p><p class="cierra">Tú corre. Lo de después lo lleva Runzier.</p></div>
+  </div></div>
 </section>
 
 <section class="banda" id="diferencia">
