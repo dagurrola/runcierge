@@ -1251,11 +1251,11 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
   <form class="paso" data-paso="entrar" novalidate hidden>
     <p class="hora">Entrar</p>
     <h2>Entra a tu cuenta.</h2>
-    <p class="lead" id="enLead">Es tu misma cuenta: para abrirla aquí te mando un código por Telegram.</p>
-    <p class="lead" id="enCaduco" hidden>Tu sesión caducó: te mando un código por Telegram.</p>
-    <div class="campo"><label for="fEnMail">Tu correo</label><input id="fEnMail" type="email" maxlength="254" inputmode="email" autocomplete="email" placeholder="tú@correo.com"></div>
+    <p class="lead" id="enLead">Es tu misma cuenta. El código te llega por Telegram, no por correo.</p>
+    <p class="lead" id="enCaduco" hidden>Tu sesión caducó. El código te llega por Telegram, no por correo.</p>
+    <div class="campo"><label for="fEnMail">Correo de tu cuenta</label><input id="fEnMail" type="email" maxlength="254" inputmode="email" autocomplete="email" placeholder="tú@correo.com"></div>
     <p class="err" id="eEnMail" aria-live="polite"></p>
-    <div class="fila-btn"><button class="btn" type="submit">Mandar código</button><button class="atras" type="button" data-atras>Atrás</button></div>
+    <div class="fila-btn"><button class="btn" type="submit">Recibir código por Telegram</button><button class="atras" type="button" data-atras>Atrás</button></div>
     <!-- fija a propósito: si dependiera de lo que contesta el servidor, revelaría si un correo tiene cuenta -->
     <p class="nota">¿Todavía sin Telegram? Entra con tu invitación.</p>
     <div class="fila-btn"><button class="btn sec" type="button" data-ir="codigo">Tengo invitación</button></div>
@@ -1264,7 +1264,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem}
   <form class="paso" data-paso="entrarCodigo" novalidate hidden>
     <p class="hora">Entrar</p>
     <h2>Escribe el código que te llegó por Telegram.</h2>
-    <div class="campo"><label for="fEnCod">Código de 6 dígitos</label><input id="fEnCod" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000" style="letter-spacing:.2em;font-variant-numeric:tabular-nums"></div>
+    <!-- fijo a propósito: el mismo para cualquier correo, y antes de entrar S.bot está vacío -->
+    <p class="nota"><a class="atras" href="https://t.me/runzierbot" target="_blank" rel="noopener">Abrir el chat en Telegram</a></p>
+    <div class="campo"><label for="fEnCod">Código de Telegram</label><input id="fEnCod" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000" style="letter-spacing:.2em;font-variant-numeric:tabular-nums"></div>
     <p class="err" id="eEnCod" aria-live="polite"></p>
     <div class="fila-btn"><button class="btn" type="submit">Entrar</button><button class="atras" type="button" id="bEnOtro">No me llegó</button><button class="atras" type="button" data-atras>Atrás</button></div>
     <!-- tras «No me llegó», igual para cualquier correo: no dice si el correo tiene cuenta -->
@@ -1375,7 +1377,7 @@ form("entrarCodigo").addEventListener("submit",e=>{ e.preventDefault(); const c=
 $("bEnOtro").addEventListener("click",()=>ocupado($("bEnOtro"),async()=>{ $("enSinTg").hidden=false; const falta=60-Math.floor((Date.now()-(S.enPedido||0))/1000);
   if(falta>0){ $("eEnCod").textContent="Revisa que sea el correo de tu cuenta. Puedo mandar otro en "+falta+" segundos."; return; }
   const r=await api("POST","/api/entrar/codigo",{email:S.enMail}); if(!r.ok){ $("eEnCod").textContent=r.mensaje; return; }
-  S.enPedido=Date.now(); $("eEnCod").textContent="Te mandé otro. El anterior ya no sirve."; }));
+  S.enPedido=Date.now(); $("eEnCod").textContent="Te mandé otro por Telegram. El anterior ya no sirve."; }));
 const cons=[...fl.querySelectorAll(".cons")];
 cons.forEach(c=>c.addEventListener("change",()=>{ $("bGarmin").disabled=!cons.every(x=>x.checked); }));
 /* el alta ocurre aquí: código + correo + los 3 permisos. La conexión oficial con Garmin es el paso que sigue. */
