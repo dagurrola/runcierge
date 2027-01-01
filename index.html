@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,">
 <title>Tú corre. Lo demás lo lleva Runzier.</title><meta name="description" content="Correr ya es bastante. Runzier te escribe cómo te fue, comparado con tu historial, y qué sigue en tu plan."><meta property="og:type" content="website"><meta property="og:site_name" content="Runzier"><meta property="og:title" content="Tú corre. Lo demás lo lleva Runzier."><meta property="og:description" content="Correr ya es bastante. Runzier te escribe cómo te fue, comparado con tu historial, y qué sigue en tu plan."><meta property="og:url" content="https://runzier.com/"><meta property="og:image" content="https://runzier.com/img/sendero.jpg">
 <link rel="preload" href="fonts/Sora-wght.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="css/home.css">
@@ -1078,11 +1078,11 @@ const pinta=k=>{$('r1').setAttribute('d',tr(k));$('rf').setAttribute('d',tr(k)+`
  $('m').textContent=m;$('s').textContent=`de subida en ${k.toFixed(1)} km`;if($('hito').textContent!=h)$('hito').textContent=h;R.classList.toggle('paso6',k>=6);
  $('km').value=k;$('km').setAttribute('aria-valuetext',`Kilómetro ${k.toFixed(1)}, ${m} metros de subida`)};
 $('km').addEventListener('input',e=>pinta(+e.target.value));
-const go=()=>{w=0;if(D.open)return;const b=R.getBoundingClientRect(),p=Math.min(1,Math.max(0,-b.top/(b.height-innerHeight)));
+const go=()=>{w=0;if(D.hasAttribute('open'))return;const b=R.getBoundingClientRect(),p=Math.min(1,Math.max(0,-b.top/(b.height-innerHeight)));
  st.setProperty('--a',(1-s(.56,.66,p)).toFixed(3));st.setProperty('--d',s(.68,.8,p).toFixed(3));
  pinta(q?10.9:10.9*Math.min(1,Math.max(0,(p-.04)/.54)));
  for(const e of R.querySelectorAll('.paso>*'))e.style.opacity=q?1:1-s(.35,.7,e.getBoundingClientRect().top/innerHeight)};
-const pide=()=>{w||=requestAnimationFrame(go)};addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);go();
+const pide=()=>{w=w||requestAnimationFrame(go)};addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);go();
 const T={que:{facil:"Trote fácil",largo:"Largo",fuerte:"Cuestas o series",carrera:"Carrera"},dur:{d1:"menos de 1 h",d2:"1 h a 1 h 30",d3:"1 h 30 a 2 h",d4:"más de 2 h"}},E={que:null,dur:"d2",sens:null};
 function probeMsg(p){
   const {que,dur,sens}=p, L=[], title=`${T.que[que]} · ${T.dur[dur]}`;
@@ -1107,11 +1107,12 @@ const Q=[...document.querySelectorAll('#f>.q')],N=Q.length;let n=0,vista='';
 const reloj=()=>[...document.querySelectorAll('[name=reloj]:checked')].map(e=>e.value);
 const ver=(v,foco=1)=>{vista=v;$('f').hidden=v!='pedir';$('fin').hidden=v!='fin';
  if(v=='pedir'){Q.forEach((e,i)=>e.hidden=i!=n);[...$('ava').children].forEach((e,i)=>e.className=i<=n?'ya':'');$('ava').setAttribute('aria-label',`Paso ${n+1} de ${N}`);$('atras').hidden=!n;$('sig').textContent=n==N-1?'Solicitar código':'Continuar';$('av').textContent=''}
- if(v=='fin'){const L=reloj(),g=L.includes('Garmin'),T=L.map(x=>x=='Otro'?$('otro').value.trim()||(L.length>1?'tu otro reloj':'tu reloj'):x),r=T.length>1?T.slice(0,-1).join(', ')+' y '+T.at(-1):T[0];
+ if(v=='fin'){const L=reloj(),g=L.includes('Garmin'),T=L.map(x=>x=='Otro'?$('otro').value.trim()||(L.length>1?'tu otro reloj':'tu reloj'):x),r=T.length>1?T.slice(0,-1).join(', ')+' y '+T[T.length-1]:T[0];
   $('ft').textContent=g?'Listo. Pronto recibirás tu código.':'Listo. Te avisamos cuando esté disponible.';
   $('fp').innerHTML=(g?'Te llega por correo a ':'Por ahora Runzier funciona con Garmin. Cuando esté disponible para <b id="fr"></b>, te mandamos un correo a ')+'<b id="fc"></b>.';$('fc').textContent=$('c').value;if(!g)$('fr').textContent=r}
  D.scrollTop=0;if(foco)(v=='fin'?$('ft'):Q[n].querySelector('legend')||$('c')).focus({preventScroll:true})};
-const abre=v=>{if(v=='pedir'&&vista=='fin'){n=0;$('f').reset();cu()}if(!D.open)D.showModal();ver(v)};
+if(typeof D.showModal!='function'){D.showModal=()=>{D.setAttribute('open','');D.classList.add('sin-modal')};D.close=()=>{D.removeAttribute('open');D.classList.remove('sin-modal')}}
+const abre=v=>{if(v=='pedir'&&vista=='fin'){n=0;$('f').reset();cu()}if(!D.hasAttribute('open'))D.showModal();ver(v)};
 document.querySelectorAll('[data-pide]').forEach(b=>b.addEventListener('click',()=>abre('pedir')));$('cerrar').onclick=$('ok').onclick=()=>D.close();D.onclick=e=>{if(e.target==D)D.close()};
 const cu=()=>{$('cual').hidden=!reloj().includes('Otro')};$('f').addEventListener('change',()=>{cu();$('av').textContent=''});$('c').oninput=()=>{$('av').textContent='';$('c').removeAttribute('aria-invalid')};$('atras').onclick=()=>{n--;ver('pedir')};
 $('f').addEventListener('submit',e=>{e.preventDefault();if(n<N-1){if(!Q[n].querySelector(':checked')){$('av').textContent='Elige al menos una opción.';return}n++;ver('pedir');return}
