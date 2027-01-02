@@ -35,6 +35,7 @@ button.calc:active{opacity:.85}
 .hidden-field{display:none!important}
 .hidden{display:none}
 </style>
+<link rel="stylesheet" href="../css/marca-guias.css">
 </head>
 <body>
 <div class="wrap">
@@ -47,18 +48,18 @@ button.calc:active{opacity:.85}
 <form id="recomendationForm">
 
 <div class="field">
-<label>¿Cuál es tu nivel?</label>
+<label for="level" id="lbl-level">¿Cuál es tu nivel?</label>
 <select id="level" class="hidden-field" required>
 <option value="">Seleccionar</option>
 <option value="principiante">Principiante (0-6 meses, carreras 5-10K)</option>
 <option value="intermedio">Intermedio (1-2 años, carreras hasta 21K)</option>
 <option value="avanzado">Avanzado (2+ años, ultras y terreno técnico)</option>
 </select>
-<div class="seg" id="seg-level"></div>
+<div class="seg" id="seg-level" role="group" aria-labelledby="lbl-level"></div>
 </div>
 
 <div class="field">
-<label>¿En qué tipo de terreno lo usarás?</label>
+<label for="terrain" id="lbl-terrain">¿En qué tipo de terreno lo usarás?</label>
 <select id="terrain" class="hidden-field" required>
 <option value="">Seleccionar</option>
 <option value="montaña">Montaña</option>
@@ -66,28 +67,28 @@ button.calc:active{opacity:.85}
 <option value="roca">Roca</option>
 <option value="mixto">Mixto/Variado</option>
 </select>
-<div class="seg" id="seg-terrain"></div>
+<div class="seg" id="seg-terrain" role="group" aria-labelledby="lbl-terrain"></div>
 </div>
 
 <div class="field">
-<label>¿Cuál es tu presupuesto?</label>
+<label for="budget" id="lbl-budget">¿Cuál es tu presupuesto?</label>
 <select id="budget" class="hidden-field" required>
 <option value="">Seleccionar</option>
 <option value="menos2000">Menos de $2,000</option>
 <option value="2000-4000">$2,000 - $4,000</option>
 <option value="mas4000">Más de $4,000</option>
 </select>
-<div class="seg" id="seg-budget"></div>
+<div class="seg" id="seg-budget" role="group" aria-labelledby="lbl-budget"></div>
 </div>
 
 <div class="field">
-<label>¿Cuál es tu objetivo?</label>
+<label for="objective" id="lbl-objective">¿Cuál es tu objetivo?</label>
 <select id="objective" class="hidden-field" required>
 <option value="">Seleccionar</option>
 <option value="entrenamiento">Entrenamiento</option>
 <option value="competencia">Competencia</option>
 </select>
-<div class="seg" id="seg-objective"></div>
+<div class="seg" id="seg-objective" role="group" aria-labelledby="lbl-objective"></div>
 </div>
 
 <div class="field">
@@ -102,24 +103,24 @@ button.calc:active{opacity:.85}
 <option value="humedo">Húmedo / con barro</option>
 <option value="ambos">Ambos</option>
 </select>
-<label class="hidden" id="lbl-humedad">¿El terreno suele estar húmedo?</label>
-<div class="seg hidden" id="seg-humedad"></div>
+<label class="hidden" id="lbl-humedad" for="humedad">¿El terreno suele estar húmedo?</label>
+<div class="seg hidden" id="seg-humedad" role="group" aria-labelledby="lbl-humedad"></div>
 </div>
 
 <details class="advanced">
 <summary>Preferencias avanzadas (opcional)</summary>
 <div class="field">
-<label>¿Cómo es tu pisada?</label>
+<label for="pisada" id="lbl-pisada">¿Cómo es tu pisada?</label>
 <select id="pisada" class="hidden-field">
 <option value="">No sé / prefiero no decir</option>
 <option value="neutral">Neutral</option>
 <option value="pronador">Pronador</option>
 <option value="supinador">Supinador</option>
 </select>
-<div class="seg" id="seg-pisada"></div>
+<div class="seg" id="seg-pisada" role="group" aria-labelledby="lbl-pisada"></div>
 </div>
 <div class="field">
-<label>¿Qué te importa más en un tenis?</label>
+<label for="prioridad" id="lbl-prioridad">¿Qué te importa más en un tenis?</label>
 <select id="prioridad" class="hidden-field">
 <option value="">Sin preferencia</option>
 <option value="ligereza">Ligereza</option>
@@ -127,7 +128,7 @@ button.calc:active{opacity:.85}
 <option value="amortiguacion">Amortiguación / protección</option>
 <option value="estabilidad">Estabilidad</option>
 </select>
-<div class="seg" id="seg-prioridad"></div>
+<div class="seg" id="seg-prioridad" role="group" aria-labelledby="lbl-prioridad"></div>
 </div>
 </details>
 

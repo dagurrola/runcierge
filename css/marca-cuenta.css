@@ -1,0 +1,215 @@
+/* Runzier 1.0 · pantallas de cuenta (código, alta, permisos, perfil, historial, plan y entrar).
+   Va DESPUÉS de css/home.css y css/flujo.css. Todo está dentro de #flujo: no toca la portada.
+   Usa la letra Sora que ya declara home.css. */
+
+/* ── colores: las variables de flujo.css apuntan a los del sistema ── */
+#flujo{
+  --bg:#211B60;--card:#2D2675;--borde:#4B4488;--texto:#F5E2C8;--dim:#CFC4D8;
+  --lima:#16B39C;--lima-d:#16B39C;--ambar:#FFCB57;--wash:#2D2675;--sobre-lima:#211B60;
+  --msg:#F5E2C8;--msg-t:#211B60;--msg-d:#4A4178;
+  --control:#8F87BE;--coral:#FA795E;--coral-sobre:#FB8D75;--coral-toca:#E9674C;--error:#FF9DB0;--foco:#F5E2C8;
+  --no-fondo:#3A3382;--no-texto:#A9A2CC;
+  --sans:"Sora",system-ui,sans-serif;--mono:"Sora",system-ui,sans-serif;
+  --gl:max(24px,env(safe-area-inset-left,0px));--gr:max(24px,env(safe-area-inset-right,0px));
+  color-scheme:dark;color:var(--texto);font:400 16px/1.5 var(--sans);letter-spacing:normal}
+#flujo :focus-visible{outline:3px solid var(--foco);outline-offset:3px;border-radius:4px}
+#flujo *::before,#flujo *::after{box-sizing:border-box}
+#flujo ::selection{background:#F6BD9B;color:#211B60}
+#flujo b{font-weight:600;line-height:1.25}
+:where(#flujo) p{margin:0}      /* sin peso: no borra los márgenes que flujo.css da a propósito (revisión 6d8d24a) */
+#flujo a:not(.btn){color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+
+/* ── barra de arriba ── */
+#flujo .fl-top{border-bottom:1px solid var(--borde)}
+#flujo .fl-top .in{gap:16px;min-height:64px}
+#flujo .logo{flex:none;width:112px;height:20px;font:600 16px/1.25 var(--sans);letter-spacing:normal;text-transform:none;color:transparent;user-select:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1196 203'%3E%3Cpath fill='%23F5E2C8' fill-rule='evenodd' d='M250.8 165.3C225.8 163.2 211.3 152.1 211.3 134.8C211.3 128.6 214.1 118.5 218.5 108.7C219.3 106.9 220 105.2 220 105.1C220 104.8 223.4 96.2 226.2 89.7C227.2 87.2 228.6 83.7 229.3 81.8C231.8 75.3 235 67.5 236.3 64.5C237 62.8 237.8 60.8 238 60C238.2 59.2 239.7 55.4 241.2 51.6C242.8 47.7 244.8 42.6 245.7 40.3C247.8 35 248 34.7 248.9 34.3C249.4 34.1 260.2 34 273.8 34.1L297.8 34.2L297.9 34.8C298.1 35.4 292.7 49.7 286.8 64.3C286 66.4 284.7 69.7 284 71.7C283.3 73.6 281.1 79.2 279.2 84.2C277.2 89.1 275.2 94.3 274.7 95.7C274.2 97 272.7 100.7 271.5 103.8C270.3 107 268.8 110.8 268.2 112.3L267.2 115.2L267.2 119.3L267.2 123.5L268 125.3C271.1 131.9 279 134 300.4 134C329.7 134 340 128.6 347.7 109.4C348.3 107.6 350.5 102.5 352.5 98C354.5 93.5 356.5 88.7 357 87.3C357.5 86 358.9 82.6 360.1 79.8C362.7 73.8 366.4 65.2 368.4 60.2C369.3 58.1 371 54.1 372.2 51.2C373.4 48.2 375.2 44 376.1 41.8C378.3 36.3 379 34.9 379.6 34.4C380.2 34 429 33.8 430.1 34.2C430.9 34.5 430.8 35.5 429.3 39C428.6 40.7 426.6 45.8 424.8 50.3C421.5 58.8 420.1 62.3 415.8 72.7C414.4 76.1 412.9 79.7 412.5 80.8C410.9 85 409 89.8 406.6 95.2C405.3 98.3 403.8 102.2 403.2 103.8C401.2 109.1 396.8 119.9 394.5 124.8C390.9 132.7 388.7 136.2 382.9 143.1C372.1 156 353.2 163.9 329.5 165.3C323.6 165.7 255.2 165.7 250.8 165.3ZM0.9 164.3C0.3 163.9 0.1 163 0.6 162.5C0.8 162.3 2.6 158.2 4.6 153.3C6.7 148.5 9 143.1 9.8 141.3C10.6 139.6 12 136.5 12.8 134.5C13.6 132.5 15.3 128.5 16.5 125.7C17.7 122.8 19.5 118.5 20.6 116.2C21.6 113.8 23.3 109.7 24.5 107C25.6 104.3 27.1 100.9 27.7 99.3C28.3 97.8 29.2 95.6 29.7 94.5C30.3 93.5 31.6 90.5 32.7 87.9C33.7 85.3 35.8 80.5 37.2 77.2C38.6 73.9 40.3 69.8 41 68.2C41.7 66.5 42.7 64.1 43.3 62.8C43.9 61.5 44.7 59.6 45.2 58.5C45.6 57.4 47.4 53.3 49.2 49.3C51 45.4 53 40.7 53.7 38.8C54.5 37 55.3 35.2 55.5 34.8L56 34.2L124.9 34.2L193.8 34.2L197.8 34.9C207.4 36.7 211.7 38.7 216.5 43.5C220.8 47.7 222.3 52.1 221.9 59.2C221.6 64.8 217.4 76.7 212.7 85.3C211.7 87.1 210.5 89.2 210.1 90C202.6 103.7 186.2 114.5 168.3 117.5C166.6 117.8 164.4 118.2 163.4 118.3C162.4 118.5 160.9 118.7 160.2 118.7C155.8 118.7 155.6 119.1 158.3 122.4C161.3 126.2 165.3 131.1 168 134.5C171.8 139.1 177.1 145.7 180.9 150.5C184.6 155.1 186.3 157.1 189.6 160.8C191.7 163.2 192.1 164.2 191.1 164.5C190.3 164.7 132.1 164.7 130.9 164.4C130.3 164.3 129.5 163.7 128.6 162.5C127.8 161.6 123.8 156.8 119.7 151.8C115.5 146.9 111.4 141.9 110.4 140.7C109.4 139.5 106.9 136.6 104.9 134.2C102.8 131.8 100.2 128.7 99.1 127.4C98 126 95.8 123.4 94.3 121.6C92.8 119.8 90.4 117 89 115.3C87.6 113.6 85.8 111.4 84.8 110.3C83.9 109.3 82.2 107.4 81.1 106.1C78.9 103.6 77.9 103 77.2 103.7C76.6 104.3 74.5 109.1 71.8 115.7C70.7 118.5 68.3 124.2 66.6 128.3C64.8 132.5 61.7 139.8 59.7 144.7C57.7 149.6 55.7 154.4 55.2 155.2C54.8 156.1 54.2 157.4 54 158.2C53 161.4 51.4 164.2 50.6 164.4C49 164.8 1.5 164.7 0.9 164.3ZM401.9 164.2C401.3 163.6 402.4 160.1 405.7 151.7C406.6 149.2 407.9 145.7 408.6 143.9C409.2 142.1 410.3 139.3 411 137.7C411.7 136.1 412.9 133.2 413.6 131.2C414.3 129.1 416.5 123.5 418.5 118.5C424.7 102.7 426.7 97.7 426.7 97.5C426.7 97.4 427.8 94.5 429.2 90.9C430.6 87.4 432.2 83.2 432.8 81.7C433.4 80.1 435.2 75.5 436.8 71.5C440.8 61.2 443.6 54 444.7 50.7C445.3 49.1 446.4 46.3 447.2 44.5C447.9 42.7 448.8 40.3 449.2 39.2C449.9 36.6 450.8 34.8 451.6 34.3C452.1 34.1 460.3 34 476 34L499.6 34L501.6 36.6C502.7 38 504.1 40 504.8 41.1C505.5 42.1 506.7 43.8 507.5 44.8C509.3 47.1 513.1 52.3 513.7 53.3C513.9 53.8 515.5 56.1 517.3 58.5C521.9 64.7 521.7 64.5 524.9 68.9C531.4 78 537.2 85.9 538.5 87.7C539.8 89.3 546.7 99 549.5 103C553.9 109.4 553.8 109.4 556.2 103.2C557.9 99 559.4 95.1 561.1 90.7C561.9 88.6 563.2 85.4 563.8 83.7C566.1 77.7 569.1 70.2 570.4 66.8C571.1 65 572.5 61.4 573.5 58.8C574.5 56.3 575.8 52.9 576.5 51.2C577.1 49.6 577.7 48.2 577.7 48C577.7 47.2 582.5 35.3 583.1 34.7L583.7 34L607.5 34C620.6 34 631.5 34.1 631.8 34.2C632.6 34.5 632.6 34.6 628.2 45.6C625.9 51.3 623.9 56.4 623.8 56.9C623.7 57.4 622.7 59.8 621.8 62.2C618.9 69 615.5 77.7 615 79.2C614.8 79.9 613.2 84.1 611.4 88.5C609.7 92.9 607.6 98.3 606.8 100.5C606.1 102.7 604.7 106.3 603.7 108.5C602.8 110.7 601.5 114 600.9 115.8C600.3 117.7 599 120.9 598 123.1C597.1 125.2 596.2 127.6 596 128.4C595.6 129.8 593.9 134.1 590.3 143.5C589.3 145.9 587.9 149.8 587 152.2C583.3 162.3 582.5 164.1 581.8 164.3C581.3 164.5 535 164.6 533.1 164.4C532.9 164.4 532 163.3 531.2 162C530.3 160.8 526.6 155.7 522.9 150.8C519.2 145.9 515.5 140.8 514.6 139.5C512.4 136.3 506 127.7 501 121.2C498.8 118.3 496 114.6 495 113C493.9 111.4 491.8 108.7 490.3 106.8C488.9 105 486.9 102.3 485.9 100.8C483.1 96.8 479.2 92.2 478.6 92.1C478.2 92 477.9 92.3 477.7 92.7C477.5 93.2 476.1 96.6 474.7 100.5C473.2 104.3 471.1 109.5 470.2 112C469.2 114.5 467.8 118.1 467 120C463.3 129.9 461.5 134.4 460.5 137C459.9 138.6 458.8 141.3 458.2 143C455.9 149.5 450.7 162.8 450.2 163.5L449.7 164.2L441.4 164.4C424.3 164.8 402.4 164.7 401.9 164.2ZM741.8 164.1C741.4 163.7 742.9 158.6 745.3 153C745.8 151.6 747.9 146.1 749.8 140.8C751.8 135.5 754.2 128.8 755.3 125.8C756.4 122.9 758.3 117.6 759.6 114.2C764.3 101.6 775.9 70.6 778.2 64.7C779 62.6 780 59.8 780.5 58.5C780.9 57.2 782.1 54.1 783 51.7C783.9 49.2 785.7 44.3 787 40.8C788.3 37.4 789.5 34.4 789.8 34.3C790.3 33.9 837.7 33.9 838.3 34.3C838.9 34.7 838.7 35.3 836.7 40.6C835.8 42.9 834.3 46.9 833.4 49.5C832.5 52.1 830.6 57.2 829.2 60.8C827.8 64.5 826.4 68.2 826.2 69.1C825.9 70.1 824.6 73.5 823.3 76.7C822.1 79.9 820 85.3 818.8 88.8C817.6 92.3 815.7 97.6 814.5 100.7C813.4 103.7 811.4 108.9 810.2 112.3C809 115.7 807.3 120.3 806.4 122.5C803.4 130.4 800.6 138.2 799.3 142C796.8 149.2 791.5 163.1 791 163.7L790.5 164.4L766.4 164.5C747 164.5 742.2 164.5 741.8 164.1ZM812.5 164.4C811.8 164.3 811 164.2 810.9 164C810.7 163.9 812.1 159.7 813.8 154.8C817.2 145.4 817.4 144.9 821.7 133.3C823.2 129.4 825.2 123.9 826.2 121.2C827.1 118.4 828.9 113.6 830.1 110.5C831.3 107.4 832.8 103.2 833.6 101.2C834.3 99.1 836.1 94.3 837.5 90.5C842.1 78.3 844 72.9 844.8 70.5C845.2 69.2 846.4 66.1 847.4 63.5C848.4 60.9 850.4 55.7 851.8 51.8C856.5 39 858.4 34.6 859.3 34.3C860.7 33.8 1009.8 33.9 1010.3 34.4C1010.8 35 1010 37.2 1005.8 47.2C1004 51.4 1001.8 56.9 1000.8 59.3C998.4 65.6 998.4 65.5 997.8 66.1L997.3 66.7L947.5 66.7L897.7 66.7L896.9 67.4C896.2 68 895.2 70.3 893.2 75.7C890.3 83.2 890.1 84.1 890.6 84.5C890.8 84.6 909.8 84.7 932.7 84.7C955.7 84.7 974.7 84.8 974.9 84.9C975.1 85 975.3 85.4 975.3 85.8C975.3 86.8 972.8 93.2 968.3 103.5C964.6 111.9 964.3 112.5 964 113C963.8 113.4 958.6 113.5 921.7 113.7C884.8 113.8 879.6 113.9 879.2 114.3C878.9 114.6 878.3 116 877.8 117.3C877.3 118.7 876 122.3 874.8 125.3C873.1 129.4 872.7 130.9 872.9 131.3C873.2 131.8 878.3 131.9 923 132C950.4 132.1 972.9 132.2 972.9 132.3C973.5 132.8 971.6 138.2 965.9 152.2C964.9 154.5 964 156.9 963.8 157.3C963.4 158.7 961.3 163.8 961 164.1C960.7 164.4 815.7 164.7 812.5 164.4ZM980.9 164.4C978.3 164.2 977.7 166.1 986.7 143.3C994.3 124.2 995.5 121.2 998.1 114.8C999.3 111.7 1001 107.6 1001.7 105.7C1002.4 103.7 1003.8 100.3 1004.8 98C1005.8 95.7 1007.4 91.8 1008.3 89.3C1009.3 86.9 1011.1 82.3 1012.4 79.2C1015.5 71.7 1018.2 65 1019.2 62.5C1020 60.3 1024.7 48.9 1025.5 47C1025.8 46.4 1027 43.4 1028.2 40.5C1029.4 37.6 1030.7 34.9 1031 34.6L1031.7 34L1098.3 34C1140.6 34 1165.9 34.1 1167.8 34.3C1178.6 35.5 1184.6 38 1190 43.3C1197.1 50.3 1197.6 60.2 1191.6 75.1C1184.3 93.5 1175.2 104.4 1161.3 111.3C1152.7 115.6 1143.2 118.2 1134.4 118.8C1133 118.9 1131.8 119.1 1131.6 119.3C1131.4 119.5 1133.6 122.5 1138.5 128.7C1155.3 149.5 1159.3 154.5 1162.8 158.7C1166.4 163.1 1166.9 164.1 1165.6 164.4C1164.3 164.8 1108.6 164.6 1107.5 164.3C1106.8 164 1105.5 162.7 1103.3 159.9C1101.5 157.7 1098.3 153.7 1096.1 151.1C1093.9 148.6 1091 145.1 1089.7 143.5C1088.3 141.8 1086.4 139.6 1085.3 138.5C1084.3 137.4 1082.2 134.9 1080.7 133C1079.1 131.1 1077.2 128.8 1076.3 127.8C1075.5 126.9 1072.7 123.5 1070 120.3C1067.3 117.2 1063.9 113.2 1062.4 111.4C1060.8 109.6 1058.4 106.9 1057.1 105.2C1054.5 102.3 1054 102 1053.4 102.8C1053 103.2 1050.6 109.1 1048.4 114.8C1047.6 117 1045.6 122.3 1043.9 126.5C1042.3 130.7 1040.2 136 1039.3 138.3C1038.4 140.6 1035.9 147.1 1033.7 152.7C1031.5 158.4 1029.7 163.1 1029.7 163.3C1029.7 164.3 1028.5 164.3 1005.6 164.4C992.9 164.5 981.8 164.5 980.9 164.4ZM152 90.3C159.4 88.3 163.1 84.4 166.2 75.5C167.8 70.9 166.5 68 162.3 67C160.4 66.6 94.1 66.5 92.9 67C92.3 67.2 91.8 67.9 91.1 69.9C90.5 71.3 89.1 74.6 88 77.2C84.7 84.7 82.6 90.1 82.8 90.5C83 90.9 88.5 91 116.2 91L149.5 91L152 90.3ZM1126.2 90.3C1133 88.5 1137 85.1 1139.4 79.1C1142.5 71.1 1141.5 68 1135.7 67C1133.3 66.6 1070.9 66.5 1069 66.9C1067.8 67.1 1066.8 68.8 1065.2 73.2C1064.8 74.4 1063.6 77.4 1062.7 79.7C1058.7 89 1058.3 90.2 1058.9 90.8C1059 90.9 1073.6 91 1091.3 91L1123.5 91L1126.2 90.3Z'/%3E%3Cpath fill='%23FA795E' d='M601 202.1C601 201.9 601.8 200.7 602.7 199.5C603.6 198.2 604.9 196.3 605.6 195.3C606.2 194.3 607.9 192.1 609.3 190.3C610.7 188.5 614.5 183.5 617.8 179C624.2 170.5 625 169.4 629.6 163.3C631.2 161.2 633.1 158.7 633.7 157.7C635 155.8 636.1 154.2 641.8 146.6C643.7 144.2 646.8 140 648.8 137.3C650.7 134.7 654.2 130 656.5 127C664.4 116.5 665.3 115.2 665.2 114.7C665.2 114.2 662.1 114.1 641.1 114C627.9 113.9 617 113.7 616.9 113.6C616.5 113.2 617 112.5 618.6 111.3C619.4 110.7 621.4 109.2 622.9 108C624.4 106.8 626.7 105.1 627.9 104.2C629.1 103.2 632.9 100.3 636.3 97.6C639.7 95 643 92.4 643.7 92C644.3 91.5 646.5 89.9 648.5 88.3C653.5 84.4 659.4 79.9 664.2 76.3C666.4 74.7 670.5 71.5 673.3 69.4C676.2 67.2 680.5 63.9 683 62.1C685.5 60.3 689.9 57 692.7 54.8C698.6 50.3 703 47.1 705.3 45.3C706.2 44.7 708.8 42.7 711.1 41C719.1 34.8 723.9 31.2 725.9 29.7C727.1 28.9 729.4 27.1 731.1 25.8C734.1 23.6 736.4 21.8 740.8 18.7C742 17.8 743.9 16.4 745.1 15.5C747.8 13.4 753.1 9.4 756.3 7.1C757.7 6 760.2 4.2 761.9 2.9C766.2 -0.3 766.8 -0.1 763.9 3.7C763 4.9 761 7.6 759.3 9.8C755 15.6 752.3 19.1 747.5 25.2C745.2 28.1 743.1 30.8 742.9 31.2C742.7 31.5 741.1 33.8 739.2 36.1C737.3 38.5 734.1 42.7 732 45.5C727.4 51.6 719.4 62.2 717.6 64.5C715.7 66.9 711.1 73.3 708.1 77.5C706.7 79.5 704.8 82 703.9 83.1C703.1 84.2 702.3 85.2 702.3 85.4C702.3 86.3 704.6 86.3 728.3 86.3C749.6 86.3 753 86.4 753 86.8C753 87.3 751.5 88.5 745.7 92.9C744.3 94 741.5 96.1 739.5 97.7C737.5 99.2 735.5 100.7 735.1 101C734 101.7 709.3 120.6 706.7 122.7C704.2 124.7 698.5 129.1 696.2 130.8C693.9 132.5 691.9 134.1 681.1 142.4C677.8 144.9 672.4 149.1 669 151.7C665.6 154.2 662 156.9 661 157.7C658.4 159.8 653 163.8 649.8 166.2C647.1 168.2 643.9 170.6 633.1 178.9C630.2 181.1 627.1 183.4 626.2 184.2C625.2 184.9 622.3 187.1 619.8 189.1C604.3 201.1 601 203.4 601 202.1Z'/%3E%3C/svg%3E") 0 50%/contain no-repeat}
+#flujo .prog{height:4px;border-radius:999px;background:var(--borde)}
+#flujo .prog i{border-radius:999px;background:var(--coral)}
+#flujo .cerrar{min-width:44px;min-height:44px;padding:0;font:600 16px/1.25 var(--sans);text-decoration-thickness:1px;text-underline-offset:5px}
+
+/* ── textos ── */
+#flujo .paso{gap:20px;padding-top:40px;padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+#flujo #hA,#flujo #hC,#flujo #hD{gap:20px!important}
+#flujo .hora{font:400 14px/1.5 var(--sans);letter-spacing:normal;color:var(--dim)}
+#flujo h2{font:600 28px/1.18 var(--sans);letter-spacing:-.03em;text-wrap:balance}
+#flujo .lead{font:400 18px/1.5 var(--sans);color:var(--dim)}
+#flujo .nota,#flujo .est .s,#flujo .ayuda .resp,#flujo .orig,#flujo .para,#flujo .rev .pq{font:400 16px/1.5 var(--sans);color:var(--dim)}
+#flujo .rev .pq{color:var(--texto)}
+#flujo .campo{gap:8px}
+#flujo .campo label,#flujo .q,#flujo .mandar~label{font:500 16px/1.25 var(--sans);letter-spacing:normal;color:var(--texto)}
+#flujo .campo .nota,#flujo .est form .nota{font-size:14px}
+#flujo .paso>.q{margin-top:20px;font:600 20px/1.3 var(--sans)}
+#flujo :is(.nota,.s,#perQ,#hAyudaTxt) a:not(.btn,.atras){display:inline-block;padding-block:12px;margin-block:-12px;min-width:44px}
+#flujo .nota a.atras{padding-block:0;margin-block:0}
+
+/* ── botones: uno coral por pantalla ── */
+#flujo .btn{min-height:56px;padding:8px 24px;border:0;border-radius:10px;background:var(--coral);color:#211B60;font:600 16px/1.25 var(--sans);letter-spacing:normal;text-align:center}
+#flujo .btn:active{background:var(--coral-toca)}
+#flujo .btn.sec,#flujo .est .btn,#flujo .edita .fila-btn .btn.sec{min-height:56px;padding:8px 24px;border:1px solid var(--control);border-radius:10px;background:transparent;color:var(--texto);font:600 16px/1.25 var(--sans)}
+/* en el perfil, coral solo lo que Runzier necesita de la persona: su permiso o, si ya lo dio, su plan */
+#flujo .est #perQ:not([hidden]) #perSi,
+#flujo .est:not(:has(>#ePer:not([hidden])>#perQ:not([hidden])))>#ePla.primero .btn:not(.sec){border-color:var(--coral);background:var(--coral);color:#211B60}
+#flujo .btn.peligro,#flujo .sale .una,#flujo .pg .dos button{min-height:56px;padding:8px 24px;border:1px solid var(--error);border-radius:10px;background:transparent;color:var(--error);font:600 16px/1.25 var(--sans)}
+#flujo .btn[disabled],#flujo .btn:disabled{opacity:1;border-color:var(--no-fondo);background:var(--no-fondo);color:var(--no-texto);cursor:not-allowed}
+#flujo [aria-busy=true]{cursor:progress}
+#flujo .fila-btn{gap:12px 24px;margin-top:4px}
+#flujo .atras{display:inline-flex;align-items:center;min-width:44px;min-height:44px;padding:0;color:var(--texto);font:600 16px/1.25 var(--sans);text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+#flujo .atras:disabled{color:var(--no-texto)}
+#flujo .iz{justify-self:start;margin-top:4px}
+#flujo .dos-vias{gap:8px 24px}
+#flujo .est .dos-vias{margin:4px 0 0}
+@media(hover:hover){
+  #flujo .btn:not(:disabled):hover{background:var(--coral-sobre)}
+  #flujo :is(.btn.sec,.est .btn,.btn.peligro,.sale .una,.sale .dos button):not(:disabled):hover{background:var(--borde)}
+  #flujo .est #perQ:not([hidden]) #perSi:hover,
+  #flujo .est:not(:has(>#ePer:not([hidden])>#perQ:not([hidden])))>#ePla.primero .btn:not(.sec):hover{background:var(--coral-sobre)}}
+
+/* ── campos ── */
+#flujo :is(input[type=text],input[type=email],select,textarea){width:100%;min-height:56px;padding:12px 16px;border:1px solid var(--control);border-radius:10px;background:var(--card);color:var(--texto);font:400 16px/1.5 var(--sans)}
+#flujo :is(.est,.mandar) :is(input[type=text],select,textarea){background-color:var(--bg)}
+#flujo ::placeholder{color:var(--dim);opacity:1}
+#flujo textarea{min-height:128px}
+#flujo .paso select{appearance:none;-webkit-appearance:none;padding-right:48px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F5E2C8' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:24px}
+#flujo select option{background:#2D2675;color:#F5E2C8}
+#flujo :is(input,select,textarea)[aria-invalid=true]{border-color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}
+#flujo :is(input,select,textarea):focus-visible{border-radius:10px;outline:3px solid var(--foco);outline-offset:2px}
+
+/* ── errores y avisos: con señal, no solo con color ── */
+#flujo .err{min-height:20px;color:var(--error);font:400 14px/1.5 var(--sans)}
+#flujo .err:not(:empty){display:flex;gap:8px;align-items:flex-start}
+#flujo .err:not(:empty)::before,#flujo :is(.k,.mar).falta::before{content:"!";flex:none;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--error);color:#211B60;font:600 14px/1.5 var(--sans)}
+#flujo :is(.k,.mar).falta::before{margin-right:8px;background:var(--ambar)}
+#flujo :is(.k,.mar).falta::before,#flujo .err:not(:empty)::before{content:"!" / ""}
+#flujo .mar.falta>[aria-hidden]{display:none}
+#flujo :is(.est form,.edita,.sale) .err{min-height:0}
+#flujo .ok{font:600 14px/1.5 var(--sans);color:var(--lima)}
+#flujo .ok:not(:empty)::before{content:"✓ ";content:"✓ " / ""}
+#flujo .ok-g,#flujo .ok-g.ok-m{gap:8px;font:600 14px/1.5 var(--sans);letter-spacing:normal;color:var(--lima)}
+#flujo .ok-g::before{width:12px;height:12px}
+#flujo #hFalta{margin:8px 0 0}
+
+/* ── casillas ── */
+#flujo .check{gap:16px;padding:16px;border:1px solid var(--control);border-radius:16px;background:var(--card)}
+#flujo .check:has(input:checked){border-color:var(--lima);box-shadow:inset 0 0 0 1px var(--lima)}
+#flujo .check input{appearance:none;-webkit-appearance:none;display:grid;place-items:center;flex:none;width:24px;height:24px;margin:0;border:2px solid var(--control);border-radius:4px;background:transparent;cursor:inherit}
+#flujo .check input:checked{border-color:var(--lima);background:var(--lima)}
+#flujo .check input:checked::before{content:"";width:12px;height:7px;border:solid #211B60;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+#flujo .check:has(input:disabled){cursor:default}
+#flujo .check span{font:400 16px/1.5 var(--sans);color:var(--dim)}
+#flujo .check b{color:var(--texto);margin-bottom:4px}
+
+/* ── opciones: la elegida lleva marca, borde y fondo ── */
+#flujo .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+#flujo .seg:has(>:nth-child(2):last-child){grid-template-columns:repeat(auto-fit,minmax(min(100%,136px),1fr))}
+#flujo .seg button{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-height:56px;padding:8px 12px;border:1px solid var(--control);border-radius:10px;background:transparent;color:var(--texto);font:500 16px/1.25 var(--sans);text-align:left}
+#flujo .seg button[aria-pressed]::before{content:"";flex:none;width:20px;height:20px;border:2px solid var(--control);border-radius:50%}
+#flujo .seg button[aria-pressed=true]{border-color:var(--lima);box-shadow:inset 0 0 0 1px var(--lima);background:var(--card);color:var(--texto);font-weight:500}
+#flujo .est .seg button[aria-pressed=true]{background:var(--bg)}
+#flujo .seg button[aria-pressed=true]::before{border:6px solid var(--lima)}
+#flujo .seg button:not([aria-pressed]){justify-content:center}
+
+/* ── tarjetas del perfil ── */
+#flujo .est{gap:16px}
+#flujo .est>div{gap:8px;align-content:start;padding:24px;border:0;border-radius:16px;background:var(--card)}
+#flujo .est .k{display:flex;align-items:center;font:400 14px/1.5 var(--sans);letter-spacing:normal;text-transform:none;color:var(--dim)}
+#flujo .est .k.falta{color:var(--ambar)}
+#flujo .est .v{font:600 20px/1.3 var(--sans);letter-spacing:-.01em;overflow-wrap:anywhere}
+#flujo .est .s{font-size:14px}
+#flujo .est form{gap:16px;margin-top:8px}
+#flujo #lLista>div{padding:16px}
+#flujo #lLista .v{font:600 16px/1.25 var(--sans)}
+#flujo #perQ{gap:12px}
+#flujo #perQ .fila-btn{gap:12px 24px}
+#flujo #perQ .btn{min-height:56px}
+#flujo #perQ+.ok:not(:empty){margin-top:8px}
+#flujo :is(#widListo,#widQ){display:grid;gap:12px}
+
+/* ── ayuda ── */
+#flujo .ayuda{gap:8px}
+#flujo .ayuda button:not(.atras,.btn,.seg button){min-height:56px;gap:16px;padding:12px 16px;border:1px solid var(--borde);border-radius:10px;background:var(--card);color:var(--texto);font:500 16px/1.25 var(--sans)}
+#flujo .ayuda button[aria-expanded=true]{border-color:var(--control)}
+#flujo .ayuda button::after{color:var(--dim)}
+#flujo .ayuda .resp{padding:12px 16px 8px}
+#flujo .ayuda button.peligro{color:var(--error)}
+#flujo .ayuda button:disabled{opacity:1;color:var(--no-texto)}
+#flujo .ayuda button:disabled :is(.k,b,.orig,.para,.mar,.no){color:var(--no-texto)}
+
+/* ── avisos en recuadro, desconectar y borrar ── */
+#flujo .pg{gap:12px;padding:24px;border:1px solid var(--control);border-radius:16px}
+#flujo #borrar{border-color:var(--error)}
+#flujo .pg .marca{font:600 14px/1.5 var(--sans);letter-spacing:normal;color:var(--error)}
+#flujo .pgG{gap:20px}
+#flujo .sale{gap:16px}
+#flujo .sale .q1 b{margin-bottom:8px;font:600 20px/1.3 var(--sans)}
+#flujo .sale .dos{gap:12px;max-width:none}
+#flujo .sale .dos button{min-height:80px;padding:12px 16px;border:1px solid var(--control);border-radius:10px;font:400 14px/1.5 var(--sans)}
+#flujo .pg .dos button{border-color:var(--error)}
+#flujo .sale .dos b{font:600 20px/1.3 var(--sans);letter-spacing:normal}
+#flujo .sale button:disabled:not([aria-busy]){opacity:1;border-color:var(--no-fondo);color:var(--no-texto)}
+#flujo .est>#eConC.abierta{gap:12px;padding-bottom:16px;border:1px solid var(--control)}
+@media(max-width:359px){#flujo .sale .dos{grid-template-columns:minmax(0,1fr)}}
+
+/* ── historial ── */
+#flujo .pasos-h{gap:24px}
+#flujo .pasos-h>li{grid-template-columns:32px minmax(0,1fr);gap:12px 16px}
+#flujo .pasos-h>li::before{width:32px;height:32px;border:1px solid var(--control);color:var(--texto);font:600 14px/1.5 var(--sans)}
+#flujo .esq{gap:8px;padding:12px;height:180px;border-radius:16px;border-color:var(--borde)}
+#flujo .esq .bar{gap:8px;margin:-12px -12px 0;padding:12px 12px 4px;font:400 14px/1.5 var(--sans)}
+#flujo .esq .bar b{padding:4px 8px;border-radius:4px;font:400 14px/1.5 var(--sans)}
+#flujo .esq .filas{gap:8px}
+#flujo .suelta{gap:12px;padding:24px 16px;border:1px dashed var(--control);border-radius:16px}
+#flujo .suelta.sobre{border-color:var(--lima);background:var(--card)}
+#flujo .suelta.cerrada{opacity:1;color:var(--no-texto)}
+#flujo .suelta.cerrada .nota{color:var(--no-texto)}
+#flujo .suelta.cerrada .btn.sec,#flujo .suelta.cerrada .btn.sec:hover{border-color:var(--borde);background:transparent;color:var(--no-texto)}
+#flujo .suelta:focus-within{outline:3px solid var(--foco);outline-offset:3px}
+
+/* ── plan ── */
+#flujo .mandar{gap:12px;margin-top:0;padding:24px;border:0;border-radius:16px}
+#flujo .mandar h3{font:600 20px/1.3 var(--sans);letter-spacing:-.01em}
+#flujo .mandar:not([hidden])+label{margin-top:16px}
+#flujo .mio{gap:4px}
+#flujo .mio small{font:400 14px/1.5 var(--sans)}
+#flujo .mio p{padding:12px 16px;border-radius:16px 4px 16px 16px;background:var(--bg);font:400 16px/1.5 var(--sans)}
+#flujo .ayuda .ren{gap:4px}
+#flujo .cab{gap:0 12px;align-items:center}
+#flujo .ayuda .ren .k{display:inline-flex;align-items:center;font:400 14px/1.5 var(--sans);letter-spacing:normal;text-transform:none;color:var(--dim)}
+#flujo .ayuda .ren :is(.k.falta,.no){color:var(--ambar)}
+#flujo .ayuda .ren b{font:600 20px/1.3 var(--sans)}
+#flujo .ayuda .ren small{font:400 14px/1.5 var(--sans);color:var(--dim)}
+#flujo .mar,#flujo .rev .mar{display:inline-flex;align-items:center;gap:4px;font:400 14px/1.5 var(--sans);color:var(--dim)}
+#flujo .mar.falta{color:var(--ambar)}
+#flujo .rev.lista .mar{color:var(--lima)}
+#flujo .rev{gap:4px;padding:16px;border:1px dashed var(--control);border-radius:16px}
+#flujo .rev.lista{border:1px solid var(--borde)}
+#flujo .rev .orig{margin-top:8px;padding-left:12px;border-left:2px solid var(--control)}
+#flujo .rev .pq{margin:8px 0 0}
+#flujo .rev .seg{margin-top:12px}
+#flujo .orig mark{padding:0 4px;border-radius:4px;background:var(--borde);color:var(--texto)}
+#flujo .ayuda.plan button .ren>:not(.cab){padding-right:32px}
+#flujo .ayuda.plan>li>button::after,#flujo .ayuda.plan>li>button.corto::after{top:auto;right:16px;bottom:12px;transform:none}
+#flujo .ejn{margin:4px 0;padding-left:12px;border-left:2px solid var(--control)}
+#flujo .edita{gap:16px;margin-top:8px;padding:16px;border:1px solid var(--control);border-radius:16px}
+#flujo .edita .dos{gap:12px}
+#flujo .edita .tres{gap:8px}
+#flujo .edita .tres :is(input,select){padding-inline:12px}
+#flujo .paso .edita .tres select{padding-right:36px;background-position:right 8px center;background-size:20px}
+#flujo .duda{padding:12px 16px 4px}
+#flujo .afinar{border-color:var(--control);border-radius:10px}
+#flujo .afinar summary{min-height:56px;padding:0 16px;font:500 16px/1.25 var(--sans);color:var(--texto)}
+#flujo .afinar summary::after{font:600 20px/1.3 var(--sans)}
+#flujo .afinar .cuerpo{gap:16px;padding:0 16px 16px}
+#flujo .frase{gap:12px;padding:16px;border:1px solid var(--ambar);border-radius:16px}
+#flujo .frase.dicha{border-color:var(--borde)}
+#flujo .frase .dijo{font:600 20px/1.3 var(--sans)}
+#flujo .fuera{gap:4px}
+#flujo .cuenta{font:400 16px/1.5 var(--sans)}
+#flujo .esq.ej{height:auto;font:400 16px/1.5 var(--sans)}
+#flujo .pend{border-bottom:1px dashed currentColor}
+
+@media(max-width:560px){#flujo .est>div{padding:20px 16px}}
+@media(min-width:960px){
+  #flujo .paso{padding-top:64px;gap:24px}
+  #flujo h2{font-size:40px;line-height:1.14;letter-spacing:-.04em}
+  #flujo .lead{font-size:20px}}
+@media(prefers-reduced-motion:reduce){#flujo *,#flujo *::before,#flujo *::after{transition:none!important}}
