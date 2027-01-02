@@ -1074,7 +1074,7 @@ const tr=k=>{let d='';for(let x=0;x<k;x+=.08)d+=(d?'L':'M')+(x*1000/10.9).toFixe
 const s=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const q=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('r0').setAttribute('d',tr(10.9));let w=0;
-const pinta=k=>{$('r1').setAttribute('d',tr(k));$('rf').setAttribute('d',tr(k)+`V300H0Z`);$('punto').style.left=k/10.9*100+'%';$('punto').style.top=y(k)/3+'%';
+const pinta=k=>{$('r1').setAttribute('d',tr(k));$('rf').setAttribute('d',tr(k)+`V300H0Z`);$('punto').style.left=`clamp(20px,${k/10.9*100}%,100% - 20px)`;$('punto').style.top=y(k)/3+'%';
  const m=Math.round(it(M,k)),h=k<3?'Arrastra la ruta o sigue bajando.':k<6?'En el km 3 llevabas 147 m y 26 min.':k<10.85?'En el km 6 pasaste los 420 m, tu máximo en 6 semanas.':'98 min. Terminas y te escribo.';
  $('m').textContent=m;$('s').textContent=`de subida en ${k.toFixed(1)} km`;if($('hito').textContent!=h)$('hito').textContent=h;R.classList.toggle('paso6',k>=6);
  $('km').value=k;$('km').setAttribute('aria-valuetext',`Kilómetro ${k.toFixed(1)}, ${m} metros de subida`)};
