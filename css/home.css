@@ -234,8 +234,10 @@ body{margin:0;color-scheme:dark;background:var(--color-bg-deep);color:var(--colo
 :where(.h16) #km{position:absolute;inset:0;max-width:none;height:100%;opacity:0;cursor:grab;touch-action:pan-y}
 :where(.h16) #ruta:has(:focus-visible){outline:3px solid var(--color-focus);outline-offset:-4px;border-radius:var(--radius-control)}
 :where(.h16) i.max{position:absolute;left:55.05%;top:20.7%;width:12px;height:12px;margin:-6px;border-radius:50%;border:2px solid var(--color-neutral-sand);background:var(--color-bg)}
-:where(.h16) span.max{position:absolute;right:calc(44.95% + 14px);top:20.7%;transform:translateY(-50%);font:var(--t-caption);white-space:nowrap}
+:where(.h16) span.max{position:absolute;right:calc(44.95% + 14px);top:20.7%;transform:translateY(calc(-100% - 20px));font:var(--t-caption);white-space:nowrap}
 :where(.h16) .paso6 i.max{background:var(--color-neutral-sand)}
+/* el letrero va arriba de la marca para que el punto no lo tape; en celular no cabe arriba y va bajo la ruta */
+@media(max-width:599px),(max-height:500px){:where(.h16) span.max{right:auto;left:56%;top:calc(38% + 24px);transform:none}}
 :where(.h16) .luego{display:grid}
 :where(.h16) .luego>*{grid-area:1/1}
 :where(.h16) .antes{display:grid;gap:12px;align-content:start;opacity:var(--a,1)}
@@ -262,6 +264,6 @@ body{margin:0;color-scheme:dark;background:var(--color-bg-deep);color:var(--colo
 /* donde ni así cabe todo (320 de ancho con la barra): manda el mensaje. Se ocultan el título que lo presenta y el renglón bajo la cifra (#hito) */
 @media(max-height:544px) and (max-width:599px) and (orientation:portrait),(max-height:567px) and (max-width:374px) and (orientation:portrait){:where(.h16) .cuadro{padding-top:16px}:where(.h16) .como h2,:where(.h16) #hito{display:none}}
 /* «Entrar» con contorno en celular y tableta, para que se vea que se toca; los márgenes negativos guardan el tamaño del logo */
-@media(max-width:959px){:where(.h16) .porta nav .lig{min-width:0;margin:0 -12px;padding:0 10px;border:2px solid var(--color-brand-indigo);border-radius:var(--radius-control)}}
+@media(max-width:959px){:where(.h16) .porta nav .lig{min-width:0;white-space:nowrap;margin:0 -12px;padding:0 10px;border:2px solid var(--color-brand-indigo);border-radius:var(--radius-control)}}
 @media(min-width:390px) and (max-width:959px){:where(.h16) .porta nav .lig{margin:0 0 0 -24px}}
 @media(max-width:374px){:where(.h16) .porta nav .lig{margin:0 -20px 0 -4px}}
