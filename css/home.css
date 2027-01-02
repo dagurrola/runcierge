@@ -236,8 +236,11 @@ body{margin:0;color-scheme:dark;background:var(--color-bg-deep);color:var(--colo
 :where(.h16) i.max{position:absolute;left:55.05%;top:20.7%;width:12px;height:12px;margin:-6px;border-radius:50%;border:2px solid var(--color-neutral-sand);background:var(--color-bg)}
 :where(.h16) span.max{position:absolute;right:calc(44.95% + 14px);top:20.7%;transform:translateY(calc(-100% - 20px));font:var(--t-caption);white-space:nowrap}
 :where(.h16) .paso6 i.max{background:var(--color-neutral-sand)}
-/* el letrero va arriba de la marca para que el punto no lo tape; en celular no cabe arriba y va bajo la ruta */
-@media(max-width:599px),(max-height:500px){:where(.h16) span.max{right:auto;left:56%;top:calc(38% + 24px);transform:none}}
+/* el letrero va arriba de la marca para que el punto no lo tape; en celular y en ventanas bajas no cabe arriba y va bajo la ruta */
+@media(max-width:599px),(max-height:720px){:where(.h16) span.max{right:auto;left:56%;top:calc(38% + 24px);transform:none}}
+/* con la ruta muy baja (celular chico) el mensaje llega hasta el letrero: se va junto con el texto de antes */
+:where(.h16) #ruta{container-type:size}
+@container (max-height:84px){:where(.h16) span.max{opacity:var(--a,1)}}
 :where(.h16) .luego{display:grid}
 :where(.h16) .luego>*{grid-area:1/1}
 :where(.h16) .antes{display:grid;gap:12px;align-content:start;opacity:var(--a,1)}
