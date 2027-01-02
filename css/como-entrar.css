@@ -1,0 +1,17 @@
+/* Runzier 1.0 · como-entrar/index.html. Va después de home.css, que trae colores, letra, botones y tarjetas. */
+.h16 .en{display:grid;gap:24px;align-content:start;padding:24px 24px 48px}
+.h16 .en>.marca{width:128px;height:auto;margin-bottom:16px;color:var(--color-logo)}
+.h16 .en h1{max-width:11em}
+.h16 .en h2{font:var(--t-h2)}
+.h16 .en .btn{justify-self:start}
+.h16 .en p a{display:inline-block;min-width:44px;padding-block:12px;margin-block:-12px;font-weight:600;text-underline-offset:4px}
+.h16 .pasos-en{display:grid;gap:40px;margin:16px 0 0;padding:0;list-style:none}
+.h16 .pasos-en li{display:grid;gap:24px;align-content:start}
+.h16 .pasos-en .tx{display:grid;gap:12px;align-content:start;max-width:32em}
+.h16 .pasos-en h3{display:flex;gap:12px;align-items:center}
+.h16 .pasos-en .n{flex:none;display:grid;place-items:center;width:40px;height:40px;border:2px solid;border-radius:50%;font:var(--t-button);letter-spacing:0}
+.h16 .pan{width:100%;max-width:390px;height:auto;border-radius:16px;background:#211B60}
+@media(min-width:960px){
+  .h16 .en{padding:48px 64px 64px}
+  .h16 .pasos-en{grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 48px}
+}
